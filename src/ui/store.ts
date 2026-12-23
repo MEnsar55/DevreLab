@@ -61,6 +61,10 @@ export function openDoc(md: string, ad = '') {
   stop(); const { doc, diags } = parseDoc(md), s = get(), b = build(doc, s.ver); doc.yerlesim = b.yer; const oto = !md.match(/^```(yerlesim|layout)/m); doc.no = ++belgeSay; otoYer = oto ? doc.no : -1; set({ agMod: 'sanal', ...b, doc, past: [...s.past, s.doc], future: [], sel: new Set(), selWire: null, inputs: {}, simDiags: [], test: null, probes: [], fit: s.fit + 1, acilis: false, kodKart: '', tab: s.tab === '3b' || s.tab === 'pcb' ? s.tab : 'devre' }); save()
   if (diags.length) toast(diags[0].msg, true); else if (ad) toast(`${ad} açıldı`); void eksikPaket()
 }
+/** Açık belgenin içeriğini değiştirir: kaydedileceği dosya, parçaların yeri ve PCB çizimi korunur, tek adımda geri alınır */
+export function degistir(md: string) { const { doc, diags } = parseDoc(md); edit(d => ({ devre: doc.devre, kod: doc.kod, kartlar: doc.kartlar.length ? doc.kartlar : d.kartlar, senaryo: doc.senaryo, baslik: doc.baslik, aciklama: doc.aciklama, pcb: doc.pcb || d.pcb })); set({ fit: get().fit + 1, inputs: {}, simDiags: [], kodKart: '', acilis: false }); if (diags.length) toast(diags[0].msg, true) }
+/** Gereken kart paketleri kurulana kadar bekler (en çok 20 sn) */
+export async function paketBekle() { await eksikPaket(); for (let i = 0; i < 200 && get().busy; i++) await new Promise(r => setTimeout(r, 100)) }
 // ---- paketler
 export async function dizin() { try { set({ index: await dizinAl(), indexErr: '' }); await eksikPaket() } catch { set({ indexErr: 'Paket sunucusuna ulaşılamadı. İnternet bağlantını denetle.' }) } }
 export async function kur(id: string) { const p = get().index.find(x => x.id === id); if (!p) return; set({ busy: id }); try { await paketKur(p); set({ packs: [...get().packs.filter(x => x.id !== id), { id, surum: p.surum }] }); refresh(); toast(`${p.ad} paketi kuruldu`) } catch (e: any) { toast(e.message, true) } finally { set({ busy: '' }) } }

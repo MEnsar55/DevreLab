@@ -3,6 +3,7 @@
 mod ag;
 mod kart;
 mod web;
+mod yz;
 
 use serde::Serialize;
 use std::{fs, path::{Path, PathBuf}, sync::Mutex};
@@ -122,7 +123,8 @@ fn main() {
         .manage(Dosyalar::default())
         .manage(web::Web::default())
         .manage(kart::Kart::default())
-        .invoke_handler(tauri::generate_handler![dil, ac, kaydet, indir, ag, tarayicida_ac, web_yanit, telefon_ac, telefon_kapat, telefon_durum, hazir, yakinlik, tam_ekran, kart::kart_durum, kart::kart_klasor, kart::kart_kur, kart::kart_kaldir, kart::kart_yukle, kart::kart_dur, kart::seri_portlar, kart::seri_ac, kart::seri_yaz, kart::seri_kapat])
+        .manage(yz::Yz::default())
+        .invoke_handler(tauri::generate_handler![dil, ac, kaydet, indir, ag, tarayicida_ac, web_yanit, telefon_ac, telefon_kapat, telefon_durum, hazir, yakinlik, tam_ekran, kart::kart_durum, kart::kart_klasor, kart::kart_kur, kart::kart_kaldir, kart::kart_yukle, kart::kart_dur, kart::seri_portlar, kart::seri_ac, kart::seri_yaz, kart::seri_kapat, yz::yz_durum, yz::yz_anahtar, yz::yz_site, yz::yz_dur, yz::yz_iste])
         .setup(|app| {
             let a: Vec<String> = std::env::args().collect();
             app.state::<Dosyalar>().acilis.lock().unwrap().bekleyen = arg_dosya(&a, &std::env::current_dir().unwrap_or_default());

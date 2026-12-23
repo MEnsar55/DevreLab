@@ -1188,7 +1188,6 @@ Simülasyon çalışırken programdaki değişkenlerin canlı değerleri burada 
 {} · satır {} ⇒ {} · line {}
 Ne yapmak istersin? ⇒ What would you like to do?
 Devreyi yapay zekâya yazdır ⇒ Let an AI write the circuit
-Rehberi kopyalayıp yapay zekâya ver, istediğin devreyi anlat. Gelen metni buraya yapıştır; çizim, kablolama ve simülasyon hazır olur. ⇒ Copy the guide, give it to an AI and describe the circuit you want. Paste the answer here and the drawing, wiring and simulation are ready.
 1. Rehberi kopyala ⇒ 1. Copy the guide
 2. Yanıtı yapıştır ⇒ 2. Paste the answer
 Kullanacağın kartlar ⇒ Boards you will use
@@ -1491,3 +1490,65 @@ Devre projesi ⇒ Circuit project
 durdu ⇒ stopped
 devre ⇒ circuit
 ort {} V ⇒ avg {} V
+Anahtar kabul edilmedi. Doğru sağlayıcıyı seçtiğini ve anahtarın tamamını yapıştırdığını denetle. ⇒ The key was not accepted. Check that you chose the right provider and pasted the whole key.
+Hesabının bakiyesi ya da kotası yetmiyor. Sağlayıcının sitesinden denetle. ⇒ Your account does not have enough credit or quota. Check it on the provider's site.
+Çok sık istek gönderildi ya da ücretsiz kota doldu. Biraz bekleyip yeniden dene. ⇒ Too many requests were sent or the free quota is used up. Wait a little and try again.
+Bu model ya da adres bulunamadı. Listeden başka bir model seç. ⇒ This model or address was not found. Choose another model from the list.
+Bu model rehberi alacak kadar büyük değil. Daha büyük bağlamlı bir model seç. ⇒ This model is too small for the guide. Choose a model with a larger context.
+Sağlayıcı şu an yanıt veremiyor. Biraz sonra yeniden dene. ⇒ The provider cannot respond right now. Try again shortly.
+Sağlayıcı isteği kabul etmedi. ⇒ The provider did not accept the request.
+Yanıt dosyasını aç… ⇒ Open the answer file…
+Yanıt dosyasını aç ⇒ Open the answer file
+API anahtarınla bağlan, istediğin devreyi buradan anlat; çizim, kablolama ve simülasyon hazır gelir. ⇒ Connect with your API key and describe the circuit you want here; it arrives drawn, wired and ready to simulate.
+Anahtarın yoksa rehberi kopyalayıp kullandığın yapay zekâya ver, yanıtı yapıştır ya da verdiği .md dosyasını pencereye bırak. ⇒ Without a key, copy the guide, give it to the AI you use, then paste its answer or drop the .md file it gives you onto the window.
+Adres geçersiz. Örnek: http://localhost:11434/v1 ⇒ Invalid address. Example: http://localhost:11434/v1
+Anahtar geçersiz karakter içeriyor. Yalnızca anahtarı yapıştır. ⇒ The key contains invalid characters. Paste only the key.
+Önce anahtarını ekle ⇒ Add your key first
+Sağlayıcıya ulaşılamadı. Bazı sağlayıcılar tarayıcıdan erişime izin vermez; masaüstü uygulamasında bu engel yoktur. ⇒ Could not reach the provider. Some providers do not allow access from a browser; the desktop app does not have this limit.
+Bu adresten model listesi alınamadı. ⇒ Could not get a model list from this address.
+Yapay zekâ bu isteği yanıtlamadı. İsteğini başka sözcüklerle anlat. ⇒ The AI declined this request. Describe it in different words.
+Yanıt yarıda kesildi: model daha uzun yazamıyor. Daha basit bir devre iste ya da başka bir model seç. ⇒ The answer was cut off: the model cannot write any longer. Ask for a simpler circuit or choose another model.
+Aşağıdaki DevreLab projesini isteğe göre değiştir ve dosyanın tamamını ver. ⇒ Change the DevreLab project below as requested and give the whole file.
+İstek: ⇒ Request:
+Yanıtta devre bulunamadı. ⇒ No circuit was found in the answer.
+DevreLab bu dosyada şu sorunları buldu: ⇒ DevreLab found these problems in the file:
+Yapay zekânın devresi hazır ⇒ The AI's circuit is ready
+Yapay zekâ devresi ⇒ AI circuit
+Beklenmeyen hata ⇒ Unexpected error
+OpenAI uyumlu herhangi bir sunucu olur. Rehber uzundur; modelin bağlamını en az 32.000 token yap. ⇒ Any OpenAI-compatible server works. The guide is long; set the model's context to at least 32,000 tokens.
+Sunucu adresi ⇒ Server address
+Anahtar (gerekmiyorsa boş bırak) ⇒ Key (leave empty if not needed)
+API anahtarı ⇒ API key
+Anahtarın yoksa sağlayıcının sitesinden al: ⇒ If you have no key, get one from the provider's site:
+Anahtar bu bilgisayarda, Windows Kimlik Bilgileri Yöneticisi'nde saklanır; proje dosyasına yazılmaz. ⇒ The key is stored on this computer in Windows Credential Manager; it is not written to the project file.
+Anahtar yalnızca bu sekme açıkken tutulur; proje dosyasına yazılmaz. ⇒ The key is kept only while this tab is open; it is not written to the project file.
+Kullanım ücreti ve kotası sağlayıcıdaki hesabına aittir. ⇒ Usage charges and quotas apply to your account with the provider.
+Bağlanıyor… ⇒ Connecting…
+Sağlayıcı ⇒ Provider
+Kendi adresim (Ollama, LM Studio…) ⇒ My own address (Ollama, LM Studio…)
+Anahtarı sil ⇒ Delete key
+İsteğin ⇒ Your request
+Neyi değiştireyim? Örnek: Buzzer ekle, butona basınca iki kez ötsün. ⇒ What should change? Example: Add a buzzer that beeps twice when the button is pressed.
+Nasıl bir devre istiyorsun? Örnek: ESP32 ile sıcaklık 28 dereceyi geçince fanı açan, OLED ekranda gösteren devre. ⇒ What circuit do you want? Example: An ESP32 that turns on a fan above 28 degrees and shows the temperature on an OLED display.
+Açık devreyi değiştir ⇒ Change the open circuit
+Yeni devre yap ⇒ Make a new circuit
+Hataları kendisi düzeltsin ⇒ Fix errors automatically
+Devre denenir; hata çıkarsa en çok iki kez daha istek gönderilir ⇒ The circuit is tried out; if there are errors, up to two more requests are sent
+Devreyi değiştir ⇒ Change the circuit
+Devreyi yap ⇒ Make the circuit
+Devre deneniyor… ⇒ Trying the circuit…
+Hatalar düzeltiliyor ({}/2) ⇒ Fixing errors ({}/2)
+Yazıyor ⇒ Writing
+Düşünüyor ⇒ Thinking
+{} satır ⇒ {} lines
+İsteğin ve açık proje sağlayıcıya gönderilir. ⇒ Your request and the open project are sent to the provider.
+İsteğin sağlayıcıya gönderilir. ⇒ Your request is sent to the provider.
+Devre açıldı ama {} sorun kaldı. ⇒ The circuit was opened, but {} problems remain.
+Devre hazır, senaryosu da geçti. ⇒ The circuit is ready and its test passed.
+Devre hazır. ⇒ The circuit is ready.
+{} parça ⇒ {} parts
+{} kez düzeltildi ⇒ fixed {} times
+Devreyi göster ⇒ Show the circuit
+Göster ve çalıştır ⇒ Show and run
+Yapay zekâ ile yap… ⇒ Make with AI…
+Yapay zekâ ile yap ⇒ Make with AI

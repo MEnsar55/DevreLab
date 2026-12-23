@@ -6,7 +6,8 @@ import { Part } from './draw'
 import { Editor } from './Editor'
 import { runSenaryo } from '../core/senaryo'
 import { u8 } from '../core/mcu/runtime'
-import { rehberKopyala } from './dosya'
+import { ac, rehberKopyala, yapistir } from './dosya'
+import { yzAc } from './yz'
 import { Osilo } from './Osilo'
 import { AgPanel } from './AgPanel'
 import { KartPanel } from './KartPanel'
@@ -77,7 +78,7 @@ function Izle() { const w = useS(s => s.world); useS(s => s.running ? s.tick >> 
 const ORN = () => dil.en ? 'ornekler/en/' : 'ornekler/'
 export function Acilis() {
   const [L, setL] = useState<{ dosya: string; ad: string; aciklama: string }[]>([]), ix = useS(s => s.index), pk = useS(s => s.packs), busy = useS(s => s.busy), d = useRef<HTMLDialogElement>(null); useEffect(() => { d.current?.showModal(); fetch(new URL(ORN() + 'index.json', document.baseURI)).then(r => r.json()).then(setL).catch(() => { }) }, []); const kapat = () => setS({ acilis: false })
-  return <dialog ref={d} className="acilis" onClose={kapat} onClick={e => e.target === d.current && kapat()}><div><header><h1>Ne yapmak istersin?</h1><button className="x" onClick={kapat} aria-label="Kapat">×</button></header><section className="yz"><div><h2>Devreyi yapay zekâya yazdır</h2><p>Rehberi kopyalayıp yapay zekâya ver, istediğin devreyi anlat. Gelen metni buraya yapıştır; çizim, kablolama ve simülasyon hazır olur.</p></div><div className="col"><button className="btn pri" onClick={rehberKopyala}>1. Rehberi kopyala</button><button className="btn" onClick={() => import('./dosya').then(m => m.yapistir())}>2. Yanıtı yapıştır</button></div></section>
+  return <dialog ref={d} className="acilis" onClose={kapat} onClick={e => e.target === d.current && kapat()}><div><header><h1>Ne yapmak istersin?</h1><button className="x" onClick={kapat} aria-label="Kapat">×</button></header><section className="yz"><div><h2>Devreyi yapay zekâya yazdır</h2><p>API anahtarınla bağlan, istediğin devreyi buradan anlat; çizim, kablolama ve simülasyon hazır gelir.</p><p>Anahtarın yoksa rehberi kopyalayıp kullandığın yapay zekâya ver, yanıtı yapıştır ya da verdiği .md dosyasını pencereye bırak.</p></div><div className="col"><button className="btn pri" onClick={() => { kapat(); yzAc() }}>Yapay zekâ ile yap</button><button className="btn" onClick={rehberKopyala}>1. Rehberi kopyala</button><button className="btn" onClick={yapistir}>2. Yanıtı yapıştır</button><button className="btn" onClick={ac}>Yanıt dosyasını aç</button></div></section>
     <h2>Kullanacağın kartlar</h2><div className="pks">{ix.map(p => { const y = pk.some(x => x.id === p.id); return <button key={p.id} className={y ? 'on' : ''} disabled={!!busy} title={p.parcalar.map(x => cev(x.ad)).join(', ')} onClick={() => !y && kur(p.id)}><b>{p.ad}</b><small>{y ? 'Kurulu' : busy === p.id ? 'Kuruluyor…' : `Kur · ${(p.boyut / 1024).toFixed(1)} KB`}</small></button> })}</div>
     <h2>Örneklerden başla</h2><div className="orn">{L.map(o => <button key={o.dosya} onClick={async () => { const r = await fetch(new URL(ORN() + o.dosya, document.baseURI)); if (r.ok) openDoc(await r.text(), o.ad); else toast('Örnek açılamadı', true) }}><b>{o.ad}</b><span>{o.aciklama}</span></button>)}</div></div></dialog>
 }

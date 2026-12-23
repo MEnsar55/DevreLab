@@ -2,7 +2,7 @@
 
 Devreni metinle yaz; çizilsin, kablolansın, çalışsın, test edilsin, PCB'si üretilsin.
 
-**English:** Write your circuit as text; DevreLab draws, wires, simulates and tests it, then makes the PCB. The whole app is available in English. [Download for Windows](https://github.com/MEnsar55/DevreLab/releases/latest) · [AI guide](docs/AI_GUIDE.md) · [License](#lisans)
+**English:** Write your circuit as text; DevreLab draws, wires, simulates and tests it, then makes the PCB. Connect your own AI key (Gemini, Claude, OpenAI, OpenRouter or a local server) and describe the circuit you want. The whole app is available in English. [Download for Windows](https://github.com/MEnsar55/DevreLab/releases/latest) · [AI guide](docs/AI_GUIDE.md) · [License](#lisans)
 
 ![Trafik ışığı devresi simülasyonda çalışıyor](docs/gorseller/devre.png)
 
@@ -37,9 +37,16 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 
 ## Yapay zekâ ile kullanım
 
+**API anahtarınla (uygulamanın içinden):** **Yapay zekâ → Yapay zekâ ile yap**. Sağlayıcını seç (Google Gemini, Claude, OpenAI, OpenRouter ya da Ollama gibi OpenAI uyumlu kendi sunucun), anahtarını yapıştır, istediğin devreyi yaz. Gelen devre doğrudan açılır, denenir; hata çıkarsa yapay zekâya bildirilip en çok iki kez düzelttirilir. Açık devreyi değiştirtmek de mümkündür; parçaların yeri korunur ve tek tıkla geri alınır.
+
+- Anahtar masaüstünde Windows Kimlik Bilgileri Yöneticisi'nde, tarayıcıda yalnız o sekme açıkken durur; proje dosyasına yazılmaz. İsteğin (değiştirirken açık proje de) seçtiğin sağlayıcıya gider; ücreti ve kotası oradaki hesabına aittir.
+- Rehber uzundur: yerel modellerde bağlamı en az 32.000 token yap.
+
+**Anahtarsız (herhangi bir sohbet uygulamasıyla):**
+
 1. Uygulamada **Yapay zekâ → Rehberi kopyala** (dosya hâli: `docs/YAPAY_ZEKA_REHBERI.md`).
 2. Rehberi yapay zekâya ver, istediğin devreyi anlat.
-3. Gelen `.md` dosyasını uygulamaya sürükle ya da **Yanıtı panodan yapıştır**.
+3. Gelen `.md` dosyasını uygulamaya sürükle, **Yanıt dosyasını aç** ya da **Yanıtı panodan yapıştır**. Dosyanın önündeki ve sonundaki sohbet cümleleri, dış kod çerçevesi ve ilgisiz bloklar ayıklanır; kurallar rehberin **Yanıt biçimi** bölümündedir.
 4. Sorun çıkarsa **Projeyi sorunlarıyla kopyala** ile yapay zekâya geri ver.
 
 ## Neler var
@@ -97,7 +104,7 @@ Kart bir web sayfası sunuyorsa **Ağ → Tarayıcıda aç** ile Chrome, Edge gi
 
 ## Yapı
 
-`src/core` arayüzden bağımsız çekirdek (dil, yerleşim, çözücü, derleyici, PCB), `src/ui` arayüz, `src-tauri` masaüstü penceresi (Tauri; kullanıcı istemedikçe sunucu ve açık port yok), `tests` birim ve uçtan uca testler, `scripts/tauri.mjs` ve `scripts/tarayici.mjs` masaüstü testleri ile `scripts/karttest.mjs` (yükleme ve telefon; önce `npm run deneme-derle`), `scripts/etkilesim.mjs` gerçek tarayıcı testleri.
+`src/core` arayüzden bağımsız çekirdek (dil, yerleşim, çözücü, derleyici, PCB), `src/ui` arayüz, `src-tauri` masaüstü penceresi (Tauri; kullanıcı istemedikçe sunucu ve açık port yok), `tests` birim ve uçtan uca testler, `scripts/tauri.mjs` ve `scripts/tarayici.mjs` masaüstü testleri ile `scripts/karttest.mjs` (yükleme ve telefon; önce `npm run deneme-derle`), `scripts/yztest.mjs` (sahte sunucuyla yapay zekâ akışı), `scripts/etkilesim.mjs` gerçek tarayıcı testleri.
 
 ## Yol haritası
 

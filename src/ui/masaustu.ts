@@ -1,5 +1,5 @@
 /** Masaüstü sürümünün (src-tauri/src/main.rs) sunduğu işlemler; tarayıcıda tanımsızdır */
-import { invoke, isTauri } from '@tauri-apps/api/core'
+import { Channel, invoke, isTauri } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import type { AgIstek, AgYanit } from '../core/sim/world'
 export type WebGelen = { method: string; path: string; body: string }; export type WebGiden = { status: number; tur: string; body: string; bas: Record<string, string> }
@@ -18,6 +18,11 @@ export const masaustu = isTauri() ? {
   tarayicidaAc: (ac = true) => cagir<string>('tarayicida_ac', { ac }),
   webDinle: (f: (r: WebGelen) => Promise<WebGiden>) => listen<WebGelen & { id: number }>('web', async e => { const { id, ...r } = e.payload; await cagir('web_yanit', { id, yanit: await f(r) }) }),
   telefonAc: () => cagir<Adres[]>('telefon_ac'), telefonKapat: () => cagir<null>('telefon_kapat'), telefonDurum: () => cagir<Adres[]>('telefon_durum'),
+  /** Yapay zekâ köprüsü: anahtar yalnız gönderilir, geri okunamaz */
+  yz: {
+    durum: () => cagir<{ id: string; adres: string }[]>('yz_durum'), anahtar: (id: string, anahtar: string, adres: string) => cagir<null>('yz_anahtar', { id, anahtar, adres }), site: (id: string) => cagir<null>('yz_site', { id }), dur: () => void cagir('yz_dur'),
+    iste: (id: string, govde: string | null, f: (l: string) => void) => { const kanal = new Channel<string>(); kanal.onmessage = f; return cagir<{ status: number; body: string }>('yz_iste', { id, govde, kanal }) },
+  },
   kart: {
     durum: () => cagir<KartDurum>('kart_durum'), klasor: () => cagir<boolean>('kart_klasor'), kur: (id: string) => cagir<null>('kart_kur', { id }), kaldir: (id: string) => cagir<null>('kart_kaldir', { id }), dur: () => cagir<null>('kart_dur'),
     yukle: (y: { cip: string; fqbn: string; kod: string; kutuphaneler: string[]; port: string | null; portsuz: boolean }) => cagir<string>('kart_yukle', { y }),

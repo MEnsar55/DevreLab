@@ -12,6 +12,21 @@ export function rehber(parts: PartDef[]): string {
 
 Bu belgeyi okuyan yapay zekâ: Kullanıcı senden bir devre istediğinde **tek bir Markdown dosyası** üret. Dosya DevreLab uygulamasına yüklenince devre otomatik çizilir, kablolar otomatik düzenlenir, kod simülasyonda çalışır ve PCB üretilebilir. Koordinat, kablo yolu veya çizim **yazma**; uygulama bunları kendisi yapar.
 
+## Yanıt biçimi
+
+Yanıtını bir program okur. Dosyanın dışında hiçbir şey yazma.
+
+- İlk satır ${'`# Proje adı`'} olsun. Önüne selamlama, "İşte devren" gibi bir giriş ya da düşünme metni koyma.
+- Son satır, son bloğun kapanışı olsun. Sonrasına özet, öneri ya da soru yazma.
+- Kullanıcıya söyleyeceklerini (nasıl çalışır, yaptığın varsayım, güvenlik uyarısı) başlığın altına 1-4 kısa cümleyle yaz.
+- Satıra özel notu yorum olarak yaz: ${'`devre`'}, ${'`senaryo`'} ve ${'`python`'} bloklarında ${'`# not`'}, ${'`cpp`'} bloğunda ${'`// not`'}. ${'`kart`'}, ${'`parca`'} ve ${'`pcb`'} bloklarına yorum yazma.
+- Blok adlarını aşağıdaki tablodaki gibi yaz. Her bloğu satır başında üç ters tırnakla aç, tek başına üç ters tırnakla kapat; blokları iç içe koyma.
+- Her türden tek blok yaz (birden çok kart varsa kart başına bir kod bloğu). Aynı devrenin ikinci sürümünü ya da yalnız değişen satırları verme.
+- Tablo, resim, HTML ve başka türde blok (json, bash, mermaid…) ekleme.
+- Değişiklik ya da düzeltme istenirse yine dosyanın **tamamını** ver.
+- Eksik bilgi varsa soru sorma: en makul seçimi yap ve açıklamada belirt.
+- Sohbet penceresindeysen dosyayı indirilebilir ${'`.md`'} dosyası olarak ver; veremiyorsan tamamını dört ters tırnaklı tek bir ${'`md`'} bloğuna koy. API üzerinden çağrıldıysan çerçevesiz, düz metin olarak yaz.
+
 ## Dosya yapısı
 
 ${T}\`md
@@ -207,6 +222,6 @@ ${'`surgu`'} kullanıcıya bir ayar çubuğu verir, ${'`cikis`'} pin gerilimini 
 - Her parça tanımlı mı, her pin adı listede var mı?
 - Her LED'in direnci, her modülün VCC ve GND bağlantısı var mı?
 - Koddaki pinler devreyle aynı mı?
-- Yanıtın tek bir Markdown dosyası mı?
+- Yanıtın ${'`# Proje adı`'} ile başlayıp son bloğun kapanışıyla bitiyor mu?
 `
 }

@@ -16,6 +16,21 @@ export function rehberEn(parts: PartDef[]): string {
 
 To the AI reading this document: when the user asks you for a circuit, produce **one single Markdown file**. When the file is loaded into DevreLab, the circuit is drawn automatically, the wires are arranged, the code runs in the simulation and a PCB can be made. Do **not** write coordinates, wire paths or drawings; the app does that itself.
 
+## Answer format
+
+A program reads your answer. Write nothing outside the file.
+
+- The first line is ${'`# Project name`'}. Do not put a greeting, an introduction such as "Here is your circuit" or your reasoning before it.
+- The last line is the closing fence of the last block. Do not add a summary, suggestion or question after it.
+- Put what you want to tell the user (how it works, assumptions you made, safety warnings) under the title in 1-4 short sentences.
+- Write notes about a line as comments: ${'`# note`'} in ${'`circuit`'}, ${'`test`'} and ${'`python`'} blocks, ${'`// note`'} in ${'`cpp`'}. Do not write comments in ${'`board`'}, ${'`part`'} or ${'`pcb`'} blocks.
+- Name the blocks exactly as in the table below. Open each block with three backticks at the start of a line and close it with three backticks alone; do not nest blocks.
+- Write one block of each kind (with several boards, one code block per board). Do not give a second version of the circuit or only the changed lines.
+- Do not add tables, images, HTML or other kinds of blocks (json, bash, mermaid…).
+- When asked for a change or a fix, still give the **whole** file.
+- If information is missing, do not ask: make the most sensible choice and mention it in the description.
+- In a chat window, provide the file as a downloadable ${'`.md`'} file; if you cannot, put all of it in a single ${'`md`'} block fenced with four backticks. When called through an API, write it as plain text without a fence.
+
 ## File structure
 
 ${T}\`md
@@ -211,6 +226,6 @@ ${'`slider`'} gives the user an adjustment, ${'`output`'} calculates a pin volta
 - Is every part defined and every pin name in the list?
 - Does every LED have a resistor and every module its VCC and GND?
 - Do the pins in the code match the circuit?
-- Is your answer one single Markdown file?
+- Does your answer start with ${'`# Project name`'} and end with the closing fence of the last block?
 `
 }
