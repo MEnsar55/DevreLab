@@ -1,0 +1,216 @@
+import type { PartDef } from './types'
+import { LIBS } from './mcu/libspec'
+import { KUTUPHANE_OZET } from './mcu/kutuphane'
+import { WIRE_COLORS } from './dsl'
+import { sozEn, tipEn } from './ingilizce'
+import { t } from './ceviri'
+const T = '```'
+const KUT = (s: string) => ([['yalnız BME280', 'BME280 only'], ['Wire ile yazmaç okumak da çalışır', 'Reading registers with Wire works too'], ['(ir-alici)', '(ir-receiver)'], ['eski IRrecv + decode_results da çalışır', 'the old IRrecv + decode_results works too'], ['setPWM(kanal,', 'setPWM(channel,'], ['&nem, &sicaklik', '&humidity, &temperature'], ['&giris, &cikis, &hedef', '&input, &output, &setpoint']] as const).reduce((a, [x, y]) => a.replace(x, y), s)
+/** İngilizce yapay zekâ rehberi; rehber.ts ile aynı içerik, İngilizce sözcüklerle */
+export function rehberEn(parts: PartDef[]): string {
+  const pin = (d: PartDef) => d.id === 'breadboard' ? 'a1…a30, …, j1…j30, `top+` `top-` `bottom+` `bottom-`' : [...new Set(d.pins.map(p => p.g === 'GND' ? 'GND' : p.n))].join(' ')
+  const kat = new Map<string, PartDef[]>(); for (const p of parts) if (!p.board) kat.set(p.kat, [...(kat.get(p.kat) ?? []), p])
+  const TUR: Record<string, string> = { sayi: 'number', metin: 'text', bool: 'yes/no' }
+  const prop = (d: PartDef) => Object.entries(d.props).map(([k, p]) => p.tip === 'secim' ? `${sozEn(k)}=${p.sec!.map(sozEn).join('/')}` : `${sozEn(k)} (${p.birim || TUR[p.tip]}, default ${p.def})`).join('; ')
+  return `# DevreLab AI Guide
+
+To the AI reading this document: when the user asks you for a circuit, produce **one single Markdown file**. When the file is loaded into DevreLab, the circuit is drawn automatically, the wires are arranged, the code runs in the simulation and a PCB can be made. Do **not** write coordinates, wire paths or drawings; the app does that itself.
+
+## File structure
+
+${T}\`md
+# Project name
+
+Short description.
+
+${T}circuit
+uno = arduino-uno
+r1 = resistor 220
+led1 = led red
+
+uno.13 > r1 > led1 > uno.GND
+${T}
+
+${T}cpp
+void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+  delay(500);
+}
+${T}
+
+${T}test
+wait 100ms
+check led1 on
+wait 500ms
+check led1 off
+check no errors
+${T}
+${T}\`
+
+| Block | Required | Content |
+|---|---|---|
+| ${'`circuit`'} | yes | Parts and connections |
+| ${'`cpp`'} | if there is a board | Arduino code. With several boards: ${'`cpp boardname`'} |
+| ${'`python`'} | instead of ${'`cpp`'} | Python on a Raspberry Pi, MicroPython on ESP32 and Pico. With several boards: ${'`python boardname`'} |
+| ${'`test`'} | recommended | A test that tries the circuit automatically |
+| ${'`board`'} / ${'`part`'} | no | Definition of a board or part that is not in the list |
+
+## Circuit language
+
+**Definition:** ${'`name = part value property=value`'}. Names start with a letter and contain no spaces.
+
+${T}circuit
+r1 = resistor 4k7
+c1 = electrolytic 100uF
+led1 = led blue
+bz = buzzer type=active
+lcd = lcd1602-i2c address=0x27
+${T}
+
+**Connection:** ${'`part.pin > part.pin`'}
+
+| Written as | Meaning |
+|---|---|
+| ${'`uno.13 > r1 > led1 > uno.GND`'} | Chain. Two-lead parts need no pin name; for an LED/diode the input is the anode and the output the cathode |
+| ${'`uno.5V > [lcd.VCC, dht.VCC, pot.1]`'} | One end to many |
+| ${'`uno.{5,4,3,2} > lcd.{D4,D5,D6,D7}`'} | Group connection, matched in order |
+| ${'`uno.{2..9} > x.{A,B,C,D,E,F,G,DP}`'} | Range |
+| ${'`net SDA: uno.A4, lcd.SDA, oled.SDA`'} | Ends joined on the same line |
+| ${'`uno.5V > lcd.VCC : red`'} | Wire color (${Object.keys(WIRE_COLORS).map(sozEn).join(', ')}). Chosen automatically if you leave it out |
+| ${'`led1 @ bb.a5`'} | Plugs the first pin of the part into a breadboard hole |
+| ${'`# note`'} | Comment |
+
+Values: ${'`220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`'}. For parts with three or more leads the pin name is **required** (exception: a potentiometer in a chain is 1→3).
+
+## Rules to follow
+
+1. Use only part and pin names from the lists below. If something is not listed, define it with a ${'`part`'} block.
+2. Put a series resistor on every LED (220-330 Ω for 5 V, 100-220 Ω for 3.3 V).
+3. Do not connect loads such as motors or relay coils directly to the board; use a transistor/MOSFET (1k base resistor, flyback diode) or a driver (${'`l293d`, `l298n`, `tb6612`'}). For stepper motors use ${'`a4988`'} (RST and SLP joined) or ${'`uln2003`'}.
+4. If there is an external supply, join all GND pins.
+5. ESP32, Deneyap, STM32 and Pico pins are 3.3 V; connect a sensor with a 5 V output (such as HC-SR04 ECHO) through a 1k + 2k voltage divider. On the ESP32 DevKit and NodeMCU, 5 V comes from the VIN pin while USB is connected.
+6. Use ${'`INPUT_PULLUP`'} for buttons: the button goes between the pin and GND and reads LOW while pressed.
+7. Pin numbers in the code must match the circuit exactly. The code must be complete and compile; do not shorten it with ${'`...`'}.
+8. Put a 4k7 pull-up on DS18B20 DATA and a 10k pull-up on open-collector outputs (lm393, pc817).
+9. Write a ${'`test`'} block that checks the circuit does what was asked.
+10. Use only supported libraries.
+
+## Boards
+
+In connections, use the label printed on the board (${'`uno.13`, `esp.D23`'}). On ESP/STM32/Pico the form ${'`GPIO23`'} is also valid.
+
+| Written as | Board | Voltage | Built-in LED | SDA / SCL (GPIO) | Pins |
+|---|---|---|---|---|---|
+${parts.filter(p => p.board).map(d => `| \`${d.id}\` | ${t(d.ad)} | ${d.board!.vio} V | ${d.board!.led ?? 'none'} | ${d.board!.sda ?? '-'} / ${d.board!.scl ?? '-'} | ${pin(d)} |`).join('\n')}
+
+## Parts
+${[...kat].map(([k, L]) => `
+### ${t(k)}
+
+| Written as | Part | Pins | Properties | Simulation inputs |
+|---|---|---|---|---|
+${L.map(d => `| \`${tipEn(d.id)}\` | ${t(d.ad)}. ${t(d.acik)} | ${pin(d)} | ${prop(d) || '-'} | ${d.inputs?.map(i => i.tip === 'surgu' ? `${sozEn(i.k)} (${i.min}…${i.max}${i.birim ? ' ' + t(i.birim) : ''})` : sozEn(i.k)).join(', ') || '-'} |`).join('\n')}`).join('\n')}
+
+## Supported Arduino libraries
+
+Language: classes, structs, enums, arrays, pointers, references, String, #define and interrupts (attachInterrupt) are supported. ${'`template`'}, ${'`std::vector`'} and FreeRTOS tasks are not.
+
+${Object.entries(LIBS).map(([k, l]) => `- **${k.replace(/_$/, '')}**: ${Object.keys(l.m).join(', ')}`).join('\n')}
+${KUT(KUTUPHANE_OZET)}
+- **Core**: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, millis, micros, delay, delayMicroseconds, tone, noTone, pulseIn, shiftOut, map, constrain, random, attachInterrupt, ledcSetup, ledcAttachPin, ledcAttach, ledcWrite
+
+## Wi-Fi and internet
+
+- Boards with Wi-Fi: ${parts.filter(p => p.board?.kablosuz).map(p => '`' + p.id + '`').join(', ')}
+- Connecting, requests with HTTPClient, parsing with ArduinoJson and serving pages with WebServer/WiFiServer work. MQTT, WebSocket, UDP and Bluetooth do not.
+- The board reaches the internet only if the user allows it in the Network tab. In a test, provide the response yourself: ${'`internet "part of the address" "response"`'}. Choose addresses that need no API key (such as api.open-meteo.com).
+
+## Python
+
+- **Raspberry Pi** (${'`raspberry-pi-4`, `raspberry-pi-5`, `raspberry-pi-zero2w`'}): gpiozero, RPi.GPIO, requests, smbus2, RPLCD.i2c. Write pins as ${'`pi.GPIO17`'} in the circuit and use BCM numbers in the code. There are no analog inputs. Do not write ${'`void setup`'}.
+- **ESP32, Pico** (MicroPython): machine (Pin, PWM, ADC, I2C, Timer), neopixel, dht, ssd1306, network, urequests.
+- Common: ${['time', 'math', 'random', 'json', 'datetime', 'sys'].join(', ')}. numpy, asyncio, threading, socket, flask and file access are not supported.
+
+${T}python
+from gpiozero import LED, Button
+from signal import pause
+
+led = LED(17)
+button = Button(2)
+button.when_pressed = led.on
+button.when_released = led.off
+pause()
+${T}
+
+## Test language
+
+| Line | Meaning |
+|---|---|
+| ${'`wait 500ms`'} | Let time pass (us, ms, s) |
+| ${'`press btn1`'} / ${'`release btn1`'} | Press / release a button |
+| ${'`set pot1.position 75`'} | Change a simulation input |
+| ${'`send "command\\n"`'} | Send data to the board over serial |
+| ${'`check led1 on`'} | on, off, beeping, silent, spinning, stopped, engaged, released |
+| ${'`check led1 current < 20mA`'} | current, voltage, angle, speed with <, >, <=, >=, ~ |
+| ${'`check uno.9 > 4V`'} | Pin voltage |
+| ${'`check lcd "Hello"`'} | Text on a display |
+| ${'`check serial "Ready"`'} | Text in the serial output |
+| ${'`internet "open-meteo" "{\\"t\\":21}"`'} | Response to a request for this address |
+| ${'`request "/on"`'} / ${'`request POST "/set" "v=5"`'} | Send a request to the board's web server |
+| ${'`check web "Open"`'} / ${'`check web 200`'} | Text / status code of the last web response |
+| ${'`check no errors`'} | No error happened in the simulation |
+
+## PCB (optional)
+
+The board places and routes itself; write a ${'`pcb`'} block only for special wishes. Its keywords are fixed:
+
+${T}pcb
+kart 60x40 yaricap=2
+kural iz=0.4 guc=0.8 aralik=0.25
+led1 12,8 90 kilit
+delik 3.2 3,3
+yazi ust 1.5 20,37 "My project v1"
+${T}
+
+Units are mm. ${'`kart`'} is the board size and corner radius; ${'`kural`'} sets signal trace, power trace and clearance; ${'`delik`'} is a mounting hole (diameter, position); ${'`yazi ust`'} / ${'`yazi alt`'} is text on the top / bottom side (height, position). ${'`<name> x,y [angle] [alt] [kilit]`'} fixes a part (${'`alt`'}: bottom side, ${'`kilit`'}: locked). For SMD, write the package on the part: ${'`r1 = resistor 10k package=0805`'}. Use parts such as ${'`connector-2`'} for wires.
+
+## A board that is not in the list
+
+${T}board
+id: my-board
+name: My Board
+mcu: esp32
+color: #1d4ed8
+left: 3V3 GND D0=23 D1=22 A0=36
+right: 5V GND SDA=21 SCL=22 LED=2
+led: 2
+${T}
+
+${'`mcu`'}: avr, esp32, esp32s2, esp32s3, esp32c3, esp8266, rp2040, stm32, ra4m1. If it has Wi-Fi: ${'`wireless: yes`'}. Pins are written as ${'`LABEL=GPIO/alias`'}; ${'`_`'} leaves a gap. Sides: left, right, top, bottom.
+
+## A part that is not in the list
+
+${T}part
+id: my-rain-sensor
+name: Rain Sensor
+top: VCC GND AO
+slider: wetness 0..100 = 20 %
+output: AO = VCC * (1 - wetness/100)
+load: VCC 5mA
+${T}
+
+${'`slider`'} gives the user an adjustment, ${'`output`'} calculates a pin voltage (available: VCC, other pin names, slider names, t, + - * / < > ==, min, max, abs, sin, exp, if(condition,a,b)), ${'`load`'} is the current it draws.
+
+## Check before you answer
+
+- Is every part defined and every pin name in the list?
+- Does every LED have a resistor and every module its VCC and GND?
+- Do the pins in the code match the circuit?
+- Is your answer one single Markdown file?
+`
+}

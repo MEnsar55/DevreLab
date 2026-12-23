@@ -1,0 +1,77 @@
+[
+ {
+  "dosya": "01-led.md",
+  "ad": "LED Yakıp Söndürme",
+  "aciklama": "İlk devre: bir LED ve direnç."
+ },
+ {
+  "dosya": "02-trafik.md",
+  "ad": "Yaya Butonlu Trafik Işığı",
+  "aciklama": "Butona basınca araçlara kırmızı yanar."
+ },
+ {
+  "dosya": "03-lcd.md",
+  "ad": "LCD Ekranlı Voltmetre",
+  "aciklama": "Potansiyometre gerilimini paralel LCD üzerinde gösterir."
+ },
+ {
+  "dosya": "04-park.md",
+  "ad": "Park Sensörü",
+  "aciklama": "Mesafe azaldıkça hızlanan uyarı sesi."
+ },
+ {
+  "dosya": "05-deneyap.md",
+  "ad": "Deneyap Kart Hava İstasyonu",
+  "aciklama": "OLED ekranda sıcaklık ve nem. Kart paketi gerekirse kendiliğinden kurulur."
+ },
+ {
+  "dosya": "06-motor.md",
+  "ad": "İki Yönlü Motor",
+  "aciklama": "L293D ile pilden beslenen motor; toprak hattı ortak."
+ },
+ {
+  "dosya": "07-555.md",
+  "ad": "NE555 Flaşör",
+  "aciklama": "Kart ve kod olmadan, yalnız analog devre."
+ },
+ {
+  "dosya": "08-stm32.md",
+  "ad": "STM32 Karaşimşek",
+  "aciklama": "Blue Pill ile yürüyen ışık."
+ },
+ {
+  "dosya": "09-ozel-kart.md",
+  "ad": "Kendi Kartın, Kendi Sensörün",
+  "aciklama": "Piyasada olmayan bir kart ve sensörü birkaç satırla tanımlar."
+ },
+ {
+  "dosya": "10-raspberry-pi.md",
+  "ad": "Raspberry Pi Alarmı",
+  "aciklama": "Python ve gpiozero ile hareket algılayınca öten alarm."
+ },
+ {
+  "dosya": "11-wifi-hava.md",
+  "ad": "İnternetten Hava Durumu",
+  "aciklama": "ESP32 gerçek sıcaklığı çeker. Ağ sekmesinden bilgisayarın internetini aç."
+ },
+ {
+  "dosya": "12-web-lamba.md",
+  "ad": "Telefondan Lamba Kontrolü",
+  "aciklama": "Kart kendi web sayfasını sunar; sayfayı Ağ sekmesinden aç."
+ },
+ {
+  "dosya": "13-saat.md",
+  "ad": "Dijital Saat ve Hava İstasyonu",
+  "aciklama": "DS3231, TM1637 gösterge, BME280 ve döner kodlayıcı birlikte."
+ },
+ {
+  "dosya": "14-step.md",
+  "ad": "Step Motor Konumlama",
+  "aciklama": "A4988 ile NEMA17'yi ivmeli döndürür, matriste yön gösterir."
+ },
+ {
+  "dosya": "15-kumanda.md",
+  "ad": "Kumandayla Lamba ve Servo",
+  "aciklama": "Kızılötesi alıcı, IRremote ve servo. Tuş kodunu seçip Gönder'e bas."
+ }
+]

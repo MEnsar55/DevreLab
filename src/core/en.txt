@@ -1,0 +1,1493 @@
+D0 (RX) USB seri hattıdır; bağlı parça kod yüklemeyi bozabilir. ⇒ D0 (RX) is the USB serial line; a part connected here can break uploading.
+D1 (TX) USB seri hattıdır; Serial kullanırken bu pini kullanma. ⇒ D1 (TX) is the USB serial line; do not use this pin together with Serial.
+GPIO0 açılış (BOOT) pinidir; açılışta LOW olursa kart programlama moduna girer. ⇒ GPIO0 is the BOOT pin; if it is LOW at power-up the board enters programming mode.
+GPIO2 açılış pinidir; açılışta HIGH çekilirse kod yüklenemeyebilir. ⇒ GPIO2 is a strapping pin; if it is pulled HIGH at power-up, uploading may fail.
+GPIO12 açılışta HIGH olursa flash gerilimi yanlış seçilir ve kart açılmaz. ⇒ If GPIO12 is HIGH at power-up, the wrong flash voltage is selected and the board does not boot.
+GPIO15 açılış pinidir; LOW olursa açılış mesajları kapanır. ⇒ GPIO15 is a strapping pin; if it is LOW, boot messages are turned off.
+GPIO1 USB seri TX hattıdır. ⇒ GPIO1 is the USB serial TX line.
+GPIO3 USB seri RX hattıdır. ⇒ GPIO3 is the USB serial RX line.
+{} açılış (BOOT) pinidir. ⇒ {} is the BOOT pin.
+{} açılış pinidir. ⇒ {} is a strapping pin.
+GPIO0 açılışta LOW olursa kart programlama moduna girer. ⇒ If GPIO0 is LOW at power-up, the board enters programming mode.
+{} açılışta HIGH olmalıdır. ⇒ {} must be HIGH at power-up.
+{} açılışta LOW olmalıdır. ⇒ {} must be LOW at power-up.
+PA13 programlama (SWDIO) hattıdır. ⇒ PA13 is the programming line (SWDIO).
+PA14 programlama (SWCLK) hattıdır. ⇒ PA14 is the programming line (SWCLK).
+PB2 BOOT1 pinidir. ⇒ PB2 is the BOOT1 pin.
+PC13 en fazla 3 mA akıtabilir. ⇒ PC13 can sink 3 mA at most.
+{} HAT kimlik (EEPROM) hattıdır, boş bırak. ⇒ {} is the HAT ID (EEPROM) line, leave it unconnected.
+Satır anlaşılamadı: "{}" ⇒ Could not understand this line: "{}"
+Biçim: anahtar: değer ⇒ Format: key: value
+{} bloğunda "id:" satırı eksik. ⇒ The {} block has no "id:" line.
+Örnek → id: benim-kartim ⇒ Example → id: my-board
+Bilinmeyen mcu: {} ⇒ Unknown mcu: {}
+Seçenekler: ⇒ Options:
+Hiç pin tanımlanmamış. ⇒ No pins are defined.
+sol: / sag: / ust: / alt: satırlarından en az biri gerekli. ⇒ At least one of the left: / right: / top: / bottom: lines is required.
+"{}" için GPIO numarası geçersiz. ⇒ Invalid GPIO number for "{}".
+Örnek: D0=23 ⇒ Example: D0=23
+Kartlar ⇒ Boards
+Özel Parçalar ⇒ Custom Parts
+USB ile besleniyor ⇒ Powered by USB
+cikis: "{}" adlı pin yok. ⇒ output: there is no pin named "{}".
+İfade hatası: {} ⇒ Expression error: {}
+Anlaşılamadı → {}: {} ⇒ Not understood → {}: {}
+surgu: nem 0..100 = 50 % | cikis: OUT = VCC*nem/100 | yuk: VCC 20mA ⇒ slider: humidity 0..100 = 50 %   |   output: OUT = VCC*humidity/100   |   load: VCC 20mA
+"{}" adı zaten kullanılmış (satır {}). ⇒ The name "{}" is already used (line {}).
+Her parçaya farklı bir ad ver. ⇒ Give every part a different name.
+"{}" için "{}" paketi kurulu değil. ⇒ "{}" needs the "{}" pack, which is not installed.
+Paketler bölümünden "{}" paketini kur ({} KB). ⇒ Install the "{}" pack from the Packs tab ({} KB).
+"{}" adında bir parça yok. ⇒ There is no part called "{}".
+Bunu mu demek istedin: {} ⇒ Did you mean: {}
+Parça listesinden bak ya da ```kart / ```parca bloğuyla kendin tanımla. ⇒ Check the parts list or define your own with a ```board / ```part block.
+"{}" geçerli bir değer değil ({}). ⇒ "{}" is not a valid value ({}).
+Örnekler: 220, 4k7, 10k, 100nF, 9V ⇒ Examples: 220, 4k7, 10k, 100nF, 9V
+{} sıfırdan büyük olmalı. ⇒ {} must be greater than zero.
+{} için "{}" seçilemez. ⇒ "{2}" is not an option for {1}.
+"{}" parçasının "{}" özelliği yok. ⇒ The part "{}" has no property "{}".
+Özellikler: ⇒ Properties:
+Bu parçanın ayarı yok. ⇒ This part has no settings.
+"{}" anlaşılamadı ({}). ⇒ Could not understand "{}" ({}).
+"{}" anlaşılamadı. ⇒ Could not understand "{}".
+Biçim: parça.pin > parça.pin ⇒ Format: part.pin > part.pin
+"{}" adında bir parça tanımlanmamış. ⇒ No part named "{}" is defined.
+Önce tanımla: {} = led ⇒ Define it first: {} = led
+{} ({}) üzerinde "{}" pini yok. ⇒ {} ({}) has no pin "{}".
+Pinler: ⇒ Pins:
+{}.{} ile {}.{} zaten bağlı. ⇒ {}.{} and {}.{} are already connected.
+"{}" tanımlanmamış. ⇒ "{}" is not defined.
+net satırında her uç parça.pin biçiminde olmalı. ⇒ In a net line every end must be written as part.pin.
+Tanım: led1 = led kirmizi | Bağlantı: uno.13 > led1.+ | Hat: net SDA: uno.A4, lcd.SDA ⇒ Definition: led1 = led red   |   Connection: uno.13 > led1.+   |   Net: net SDA: uno.A4, lcd.SDA
+Kablo rengi "{}" yok. ⇒ There is no wire color "{}".
+Renkler: ⇒ Colors:
+Bağlantının bir tarafı boş. ⇒ One side of the connection is empty.
+Biçim: uno.13 > r1 > led1 > uno.GND ⇒ Format: uno.13 > r1 > led1 > uno.GND
+Sol tarafta {}, sağ tarafta {} uç var. ⇒ There are {} ends on the left and {} on the right.
+Toplu bağlantıda iki tarafın sayısı eşit olmalı. ⇒ In a group connection both sides must have the same number of ends.
+{} ({}) için pin belirtmelisin. ⇒ You must name a pin for {} ({}).
+Örnek: {}.{} | Pinler: {} ⇒ Example: {}.{}  |  Pins: {}
+Yeni Proje ⇒ New Project
+Aynı kart için birden fazla kod bloğu var; ilki kullanıldı. ⇒ There is more than one code block for the same board; the first one was used.
+Birden çok kart varsa bloğu şöyle başlat: ```cpp kartadi ⇒ With several boards, start the block like this: ```cpp boardname
+Kapatılmamış bir ``` bloğu var. ⇒ A ``` block is not closed.
+Her bloğu tek başına ``` satırıyla kapat. ⇒ Close every block with a line containing only ```.
+Dosyada ```devre bloğu bulunamadı. ⇒ No ```circuit block was found in the file.
+Adsız Proje ⇒ Untitled Project
+{} direnç ekle ⇒ Add a {} resistor
+Kısa devre: {} doğrudan {} ile birleşiyor. ⇒ Short circuit: {} is joined directly to {}.
+Besleme ile toprak arasında direnç olmayınca çok yüksek akım akar; kart veya pil zarar görür. ⇒ With no resistance between supply and ground a very high current flows and damages the board or battery.
+Bu iki hattı birleştiren kabloyu kaldır. ⇒ Remove the wire that joins these two lines.
+Farklı gerilimler aynı hatta: {}. ⇒ Different voltages on the same line: {}.
+Yüksek gerilim düşük gerilimli kaynağa ters akım basar. ⇒ The higher voltage pushes reverse current into the lower one.
+Hatları ayır; yalnızca GND ortak olsun. ⇒ Separate the lines; only GND should be shared.
+Çıkışlar birbirine bağlı: {}. ⇒ Outputs are tied together: {}.
+Biri HIGH diğeri LOW olduğunda aralarında kısa devre oluşur. ⇒ When one is HIGH and the other LOW, they short each other.
+Çıkışları ayrı pinlere bağla. ⇒ Connect the outputs to separate pins.
+{}.{} çıkışı doğrudan {} bağlı. ⇒ Output {}.{} is connected directly to {}.
+toprağa ⇒ ground
+Çıkış aşırı akımla bozulur. ⇒ The output is destroyed by overcurrent.
+{} ({}) hiçbir yere bağlı değil. ⇒ {} ({}) is not connected to anything.
+Pinlerini bağla ya da parçayı sil. ⇒ Connect its pins or delete the part.
+{} LED'inin {} ucu boşta. ⇒ The {2} lead of LED {1} is not connected.
+Devre tamamlanmadığı için yanmaz. ⇒ The circuit is not complete, so it will not light up.
+{} LED'inde seri direnç yok. ⇒ LED {} has no series resistor.
+LED akımı kendisi sınırlamaz; hem LED hem pin zarar görür. ⇒ An LED does not limit its own current; both the LED and the pin get damaged.
+{}.{} ile {} arasına 220 Ω direnç koy. ⇒ Put a 220 Ω resistor between {}.{} and {}.
+{} ters bağlı: anot GND'de, katot artıda. ⇒ {} is reversed: the anode is on GND and the cathode on the positive side.
+LED yalnızca anottan katoda akım geçirir. ⇒ An LED conducts only from anode to cathode.
+İki ucu yer değiştir. ⇒ Swap the two leads.
+{} transistörünün baz ucunda direnç yok. ⇒ Transistor {} has no base resistor.
+Baz-emiter arası diyot gibidir; pin aşırı akımla zarar görür. ⇒ The base-emitter junction acts like a diode; the pin is damaged by overcurrent.
+Pin ile baz arasına 1 kΩ direnç koy. ⇒ Put a 1 kΩ resistor between the pin and the base.
+{} motoru doğrudan {}.{} pinine bağlı. ⇒ Motor {} is connected directly to pin {}.{}.
+Motor yüzlerce mA çeker, pin en fazla 20-40 mA verebilir. ⇒ A motor draws hundreds of mA; a pin can supply only 20-40 mA.
+Transistör/MOSFET veya L293D sürücü kullan. ⇒ Use a transistor/MOSFET or an L293D driver.
+{} motorunda ters diyot yok. ⇒ Motor {} has no flyback diode.
+Motor kapanınca yüksek ters gerilim üretir ve transistörü bozar. ⇒ When switched off, the motor generates a high reverse voltage that destroys the transistor.
+Motora ters paralel 1N4007 bağla. ⇒ Connect a 1N4007 across the motor, reversed.
+Diyot ekle ⇒ Add diode
+{}.{} beslemeye bağlı değil. ⇒ {}.{} is not connected to power.
+Besleme olmadan çalışmaz. ⇒ It does not work without power.
+{}-{} V'luk bir hatta bağla. ⇒ Connect it to a {}-{} V line.
+{} {} V ile besleniyor; {}-{} V ister. ⇒ {} is powered with {} V; it needs {}-{} V.
+Parça bozulur. ⇒ The part will be damaged.
+Kararsız çalışır ya da hiç çalışmaz. ⇒ It works unreliably or not at all.
+Uygun gerilim hattına bağla. ⇒ Connect it to a suitable supply line.
+{}.{} toprağa bağlı değil. ⇒ {}.{} is not connected to ground.
+Akımın dönüş yolu yok. ⇒ The current has no return path.
+GND hattına bağla. ⇒ Connect it to GND.
+Mümkünse başka bir pin kullan. ⇒ Use another pin if possible.
+{}.{} analog çıkış verir ama Raspberry Pi'de analog giriş yoktur. ⇒ {}.{} is an analog output, but the Raspberry Pi has no analog inputs.
+Pi pinleri yalnızca HIGH/LOW okur; ara değerler kaybolur. ⇒ Pi pins only read HIGH/LOW; values in between are lost.
+Analog sensörler için Pico, ESP32 ya da Arduino kullan. ⇒ Use a Pico, ESP32 or Arduino for analog sensors.
+{}.{} 5 V verir, {}.{} en fazla {} V kaldırır. ⇒ {}.{} outputs 5 V, but {}.{} tolerates only {} V.
+Kartın pini zamanla ya da hemen bozulur. ⇒ The board pin fails immediately or over time.
+Araya 1k + 2k gerilim bölücü koy ya da sensörü 3.3 V uyumlu modelle değiştir. ⇒ Add a 1k + 2k voltage divider or use a 3.3 V compatible sensor.
+Koddaki {} numaralı pin {} üzerinde yok. ⇒ Pin {} used in the code does not exist on {}.
+Kod {} pinini kullanıyor ama devrede bu pine bir şey bağlı değil. ⇒ The code uses pin {}, but nothing is connected to it in the circuit.
+Pin numarasını düzelt ya da eksik bağlantıyı yap. ⇒ Fix the pin number or add the missing connection.
+{} ile {} toprakları ortak değil. ⇒ {} and {} do not share a common ground.
+Sinyallerin ortak bir referansı olmadığı için devre çalışmaz ya da rastgele davranır. ⇒ Without a common reference for the signals, the circuit does not work or behaves randomly.
+{}.{} ile {}.{} arasını bağla. ⇒ Connect {}.{} to {}.{}.
+GND hatlarını birleştir ⇒ Join the GND lines
+{} ve {} aynı I2C adresini kullanıyor ({}). ⇒ {} and {} use the same I2C address ({}).
+Birinin adresini değiştir. ⇒ Change the address of one of them.
+ifade eksik ⇒ incomplete expression
+) bekleniyordu ⇒ ) expected
+bilinmeyen işlev: {} ⇒ unknown function: {}
+beklenmeyen "{}" ⇒ unexpected "{}"
+fazladan "{}" ⇒ extra "{}"
+işlev ⇒ function
+{} kütüphanesi simülasyonda yok. ⇒ The {} library is not available in the simulation.
+Kütüphaneye ait komutlar hata verirse bu satır yüzündendir. Desteklenenler: ⇒ If commands from this library fail, this line is the reason. Supported:
+Bu işlev değer döndürmüyor (void), sonucu kullanılamaz. ⇒ This function returns nothing (void), so its result cannot be used.
+{} sayısı {} türüne sığmaz, {} olur. ⇒ The number {} does not fit in {}, it becomes {}.
+Bu kartta int -32768…32767 arasıdır. long veya unsigned long kullan. ⇒ On this board int ranges from -32768 to 32767. Use long or unsigned long.
+Daha büyük bir tür kullan. ⇒ Use a larger type.
+{} değeri {} türüne atanamaz. ⇒ A {} value cannot be assigned to {}.
+Tek karakter için tek tırnak kullan: 'A'. Metni sayıya çevirmek için atoi() veya toInt() kullan. ⇒ Use single quotes for one character: 'A'. To turn text into a number use atoi() or toInt().
+Sayı bir işaretçiye ({}) atanamaz. ⇒ A number cannot be assigned to a pointer ({}).
+String doğrudan char* olarak kullanılamaz. ⇒ A String cannot be used directly as char*.
+metin.c_str() kullan. ⇒ Use text.c_str().
+Tür uyuşmuyor: {} değeri {} olarak kullanılamaz. ⇒ Type mismatch: a {} value cannot be used as {}.
+{} türü sayı olarak kullanılamaz. ⇒ The type {} cannot be used as a number.
+Dizinin bir elemanını seç: dizi[0] ⇒ Pick one element of the array: array[0]
+.{}<…>() yalnızca JSON değerlerinde kullanılır. ⇒ .{}<…>() works only on JSON values.
+Burada { } listesi kullanılamaz. ⇒ A { } list cannot be used here.
+Desteklenmeyen ifade. ⇒ Unsupported expression.
+Dizi boyutu bilinmiyor. ⇒ The array size is not known.
+{} bir işlev; parantezle çağır: {}(...) ⇒ {} is a function; call it with parentheses: {}(...)
+Bu kartın normal bir LED_BUILTIN pini yok. ⇒ This board has no regular LED_BUILTIN pin.
+Harici bir LED bağla ve pin numarasını yaz. ⇒ Connect an external LED and use its pin number.
+Kullanmadan önce tanımla. Örnek: int {} = 0; ⇒ Define it before use. Example: int {} = 0;
+Bu ifadeye değer atanamaz. ⇒ This expression cannot be assigned to.
+Karşılaştırma için == kullan. ⇒ Use == to compare.
+* yalnızca işaretçilerde kullanılır. ⇒ * works only on pointers.
+~ ondalıklı sayılarda kullanılmaz. ⇒ ~ does not work on floating point numbers.
+{} bu türde kullanılamaz. ⇒ {} cannot be used with this type.
+Bu ifade çok karmaşık, iki satıra böl. ⇒ This expression is too complex, split it into two lines.
+String ile {} kullanılamaz. ⇒ {} cannot be used with String.
+char dizileri == ile karşılaştırılamaz; adresler karşılaştırılır. ⇒ char arrays cannot be compared with ==; it compares addresses.
+strcmp(a, b) == 0 kullan ya da String türüne geç. ⇒ Use strcmp(a, b) == 0 or switch to String.
+İki metin + ile doğrudan birleştirilemez. ⇒ Two texts cannot be joined directly with +.
+İlkini String yap: String("...") + "..." ⇒ Make the first one a String: String("...") + "..."
+İşaretçi ile bu işlem yapılamaz. ⇒ This operation is not possible with a pointer.
+Metin + sayı birleştirme yapmaz, metnin başını atlar. ⇒ Text + number does not join them, it skips the start of the text.
+String("...") + sayi yaz. ⇒ Write String("...") + number.
+{} ondalıklı sayılarda kullanılmaz. ⇒ {} does not work on floating point numbers.
+&& veya || mı demek istedin? ⇒ Did you mean && or ||?
+% yalnızca tam sayılarda kullanılır. ⇒ % works only on whole numbers.
+Ondalıklı için fmod(a, b) kullan. ⇒ Use fmod(a, b) for floating point.
+{} {} {} = {}, {} sınırını aşıyor ve {} oluyor. ⇒ {} {} {} = {} exceeds the range of {} and becomes {}.
+Sayının sonuna L veya UL ekle: {}UL {} {} ⇒ Add L or UL to the number: {}UL {} {}
+Bu kartta int 16 bittir (en fazla 32767). ⇒ On this board int is 16 bits (32767 at most).
+{}/{} tam sayı bölmesidir, sonuç 0 olur. ⇒ {}/{} is an integer division, the result is 0.
+Ondalıklı sonuç için {}.0/{} yaz. ⇒ Write {}.0/{} for a fractional result.
+Sıfıra bölme. ⇒ Division by zero.
+JSON değerinde yalnızca = kullanılabilir. ⇒ Only = can be used on a JSON value.
+Sabit bir değere atama yapılamaz. ⇒ A constant cannot be assigned to.
+Karşılaştırma için == kullan; değişecekse const sözcüğünü kaldır. ⇒ Use == to compare; remove const if the value should change.
+Diziye doğrudan atama yapılamaz. ⇒ An array cannot be assigned directly.
+strcpy(dizi, "metin") kullan ya da String türüne geç. ⇒ Use strcpy(array, "text") or switch to String.
+Elemanları tek tek ata. ⇒ Assign the elements one by one.
+Bu atama çok karmaşık, iki satıra böl. ⇒ This assignment is too complex, split it into two lines.
+Dizinin {} elemanı var; [{}] sınırın dışında. ⇒ The array has {} elements; [{}] is out of range.
+Geçerli numaralar 0…{}. ⇒ Valid indexes are 0…{}.
+[ ] yalnızca dizilerde kullanılır. ⇒ [ ] works only on arrays.
+-> yalnızca işaretçilerde kullanılır. ⇒ -> works only on pointers.
+Nokta (.) kullan. ⇒ Use a dot (.).
+İşaretçide nokta yerine -> kullanılır. ⇒ With a pointer use -> instead of a dot.
+{} türünün "{}" üyesi yok. ⇒ The type {} has no member "{}".
+{} içinde "{}" yok. ⇒ {} has no "{}".
+Üyeler: ⇒ Members:
+{}() {} parametre ister, {} verilmiş. ⇒ {}() needs {} arguments, {} given.
+{}() {}. parametresi sayı olmalı. ⇒ {}(): argument {} must be a number.
+{}() {}. parametresi dizi veya işaretçi olmalı. ⇒ {}(): argument {} must be an array or pointer.
+{}() {}. parametresi işlev adı olmalı. ⇒ {}(): argument {} must be a function name.
+Parantezsiz yaz: attachInterrupt(..., islevAdi, ...) ⇒ Write it without parentheses: attachInterrupt(..., functionName, ...)
+{}() bildirilmiş ama gövdesi yazılmamış. ⇒ {}() is declared but has no body.
+{}() adres ister: {}(&dizi[i]) ⇒ {}() needs an address: {}(&array[i])
+deserializeJson(doc, metin) biçiminde yaz. ⇒ Write deserializeJson(doc, text).
+İlk parametre JsonDocument olmalı. ⇒ The first argument must be a JsonDocument.
+serializeJson(doc, hedef) biçiminde yaz. ⇒ Write serializeJson(doc, target).
+serializeJson hedefi String, char dizisi ya da Serial olmalı. ⇒ The serializeJson target must be a String, a char array or Serial.
+attachInterrupt({}, …) kesme numarası bekler, pin numarası değil. ⇒ attachInterrupt({}, …) expects an interrupt number, not a pin number.
+attachInterrupt(digitalPinToInterrupt({}), …) yaz. ⇒ Write attachInterrupt(digitalPinToInterrupt({}), …).
+{} kullanımı hatalı. ⇒ {} is used incorrectly.
+{}() adında bir işlev yok. ⇒ There is no function called {}().
+İşlevi tanımla ya da gerekli kütüphaneyi ekle. ⇒ Define the function or include the library it needs.
+Bu ifade işlev gibi çağrılamaz. ⇒ This expression cannot be called like a function.
+printf içinde String kullanılamaz. ⇒ A String cannot be used in printf.
+String.{}() yok. ⇒ String has no {}().
+{} içinde {}() yok. ⇒ {} has no {}().
+{}() en fazla 2 parametre alır. ⇒ {}() takes 2 arguments at most.
+Birden çok değeri ayrı print satırlarıyla yaz. ⇒ Print several values with separate print lines.
+{} doğrudan yazdırılamaz. ⇒ {} cannot be printed directly.
+Elemanları tek tek yazdır. ⇒ Print the elements one by one.
+{}.{}() simülasyonda yok. ⇒ {}.{}() is not available in the simulation.
+Desteklenenler: ⇒ Supported:
+{} türünde .{}() çağrılamaz. ⇒ .{2}() cannot be called on type {1}.
+{} nesnesi oluşturulamaz, doğrudan kullanılır. ⇒ A {} object cannot be created; use it directly.
+Dizi boyutu belirtilmemiş. ⇒ The array size is not given.
+Örnek: int dizi[10]; ⇒ Example: int values[10];
+Dizi boyutu sabit bir sayı olmalı. ⇒ The array size must be a constant number.
+Dizi çok büyük. ⇒ The array is too large.
+Dizi boyutu en az 1 olmalı. ⇒ The array size must be at least 1.
+"{}" metni {} karakterlik diziye sığmıyor. ⇒ The text "{}" does not fit in an array of {} characters.
+En az {} yap (sondaki 0 karakteri dahil). ⇒ Make it at least {} (including the terminating 0).
+Dizi { } ile başlatılmalı. ⇒ The array must be initialized with { }.
+Dizi {} elemanlı ama {} değer verilmiş. ⇒ The array has {} elements but {} values are given.
+{} {} üyeli, {} değer verilmiş. ⇒ {} has {} members, {} values given.
+{} için liste kullanılamaz. ⇒ A list cannot be used for {}.
+"{}" bu blokta zaten tanımlı. ⇒ "{}" is already defined in this block.
+auto için başlangıç değeri gerekli. ⇒ auto needs an initial value.
+Referans başlatılmalı. ⇒ A reference must be initialized.
+Koşulda = atama yapar, karşılaştırmaz. ⇒ In a condition, = assigns instead of comparing.
+Karşılaştırma için == yaz. ⇒ Write == to compare.
+Bu satır karşılaştırma yapıyor ama sonucu kullanmıyor. ⇒ This line compares but does not use the result.
+Atama için tek = kullan. ⇒ Use a single = to assign.
+{} çağrılmıyor, parantez eksik. ⇒ {} is not being called, the parentheses are missing.
+{}(); yaz. ⇒ Write {}();
+if satırının sonundaki ; koşulu etkisiz bırakıyor. ⇒ The ; at the end of the if line cancels the condition.
+if (...) sonrasındaki ; işaretini sil. ⇒ Delete the ; after if (...).
+for satırının sonundaki ; döngüyü boş bırakıyor. ⇒ The ; at the end of the for line leaves the loop empty.
+Fazladan ; işaretini sil. ⇒ Delete the extra ;
+Bu ifade üzerinde dolaşılamaz. ⇒ This expression cannot be iterated.
+case değeri sabit olmalı. ⇒ The case value must be a constant.
+{}() bir değer döndürmeli. ⇒ {}() must return a value.
+Desteklenmeyen deyim. ⇒ Unsupported statement.
+Bu kartta Wi-Fi yok. ⇒ This board has no Wi-Fi.
+ESP32, ESP8266, Deneyap Kart, Pico W ya da Uno R4 WiFi kullan. ⇒ Use an ESP32, ESP8266, Deneyap Kart, Pico W or Uno R4 WiFi.
+"{}" iki kez tanımlanmış. ⇒ "{}" is defined twice.
+{} içinde "{}" üyesi yok. ⇒ {} has no member "{}".
+{}() {} döndürmeli ama return satırı yok. ⇒ {}() must return {} but has no return line.
+{}() yok. ⇒ {}() is missing.
+Her Arduino programında setup() ve loop() bulunmalı. ⇒ Every Arduino program must have setup() and loop().
+Bu kart Python çalıştıramaz. ⇒ This board cannot run Python.
+Arduino C++ yaz ya da ESP32, Pico veya Raspberry Pi kullan. ⇒ Write Arduino C++ or use an ESP32, Pico or Raspberry Pi.
+Raspberry Pi'de Arduino kodu çalışmaz. ⇒ Arduino code does not run on a Raspberry Pi.
+Python yaz: from gpiozero import LED ⇒ Write Python: from gpiozero import LED
+"{}" adında Türkçe veya özel karakter var. ⇒ The name "{}" contains a non-English or special character.
+Değişken ve işlev adlarında yalnızca İngilizce harf kullan. ⇒ Use only English letters in variable and function names.
+Metin kapanmamış, çift tırnak eksik. ⇒ The text is not closed, a double quote is missing.
+Karakter kapanmamış, tek tırnak eksik. ⇒ The character is not closed, a single quote is missing.
+Metin kapanmamış, tırnak eksik. ⇒ The text is not closed, a quote is missing.
+Beklenmeyen karakter: {} ⇒ Unexpected character: {}
+Kopyalarken tırnaklar bozulmuş; düz tırnak kullan. ⇒ The quotes were changed while copying; use straight quotes.
+/* yorumu kapanmamış. ⇒ The /* comment is not closed.
+Sonuna */ ekle. ⇒ Add */ at the end.
+#{} için #if yok. ⇒ #{} has no matching #if.
+#endif için #if yok. ⇒ #endif has no matching #if.
+#define hatalı. ⇒ Invalid #define.
+#include satırı hatalı. ⇒ Invalid #include line.
+Örnek: #include <Servo.h> ⇒ Example: #include <Servo.h>
+#define {} satırının sonunda noktalı virgül olmamalı. ⇒ There must be no semicolon at the end of #define {}.
+Sondaki ; işaretini sil. ⇒ Delete the ; at the end.
+#define içinde = kullanılmaz. ⇒ #define does not use =.
+Şöyle yaz: #define {} {} ⇒ Write it like this: #define {} {}
+#if bloğu #endif ile kapatılmamış. ⇒ The #if block is not closed with #endif.
+dosyanın sonu ⇒ end of file
+Noktalı virgül (;) eksik. ⇒ A semicolon (;) is missing.
+{}. satırın sonuna ; ekle. ⇒ Add ; at the end of line {}.
+Kapanmamış { bloğu var, } eksik. ⇒ A { block is not closed, } is missing.
+Açtığın her { için bir } olmalı. ⇒ Every { needs a matching }.
+"{}" bekleniyordu, {} bulundu{}. ⇒ Expected "{}", found {}{}.
+"{}" bekleniyordu, {} bulundu. ⇒ Expected "{}", found {}.
+Burada bir {} bekleniyordu, {} bulundu. ⇒ Expected a {} here, found {}.
+Tür bekleniyordu, {} bulundu. ⇒ Expected a type, found {}.
+Parametre türü bekleniyordu, {} bulundu. ⇒ Expected a parameter type, found {}.
+ad ⇒ name
+değişken adı ⇒ variable name
+işlev parametreleri ⇒ function parameters
+Burada && beklenmiyordu. ⇒ && was not expected here.
+üye adı ⇒ member name
+Lambda yakalama listesi desteklenmiyor. ⇒ Lambda capture lists are not supported.
+[] ile boş liste kullan ya da ayrı bir işlev yaz. ⇒ Use an empty list [] or write a separate function.
+Beklenmeyen } — ifade yarım kalmış. ⇒ Unexpected } — the expression is incomplete.
+İfade bekleniyordu, {} bulundu. ⇒ Expected an expression, found {}.
+do bloğundan sonra while bekleniyordu. ⇒ Expected while after the do block.
+for döngüsü ⇒ for loop
+switch içinde önce case yazılmalı. ⇒ Inside switch, a case must come first.
+else için eşleşen if yok. ⇒ else has no matching if.
+Önceki if satırından sonra fazladan ; ya da } olabilir. ⇒ There may be an extra ; or } after the previous if.
+"{}" adında bir tür yok. ⇒ There is no type called "{}".
+Yazımı kontrol et ya da kütüphanenin desteklenenler listesinde olduğuna bak. ⇒ Check the spelling or make sure the library is on the supported list.
+Sabit değer bekleniyordu. ⇒ Expected a constant value.
+Sınıf içinde tür bekleniyordu, {} bulundu. ⇒ Expected a type inside the class, found {}.
+template tanımları desteklenmiyor. ⇒ template definitions are not supported.
+Fazladan } var. ⇒ There is an extra }.
+Açılmamış bir bloğu kapatıyorsun. ⇒ You are closing a block that was never opened.
+"{}" çağrısı işlevlerin dışında. ⇒ The call to "{}" is outside any function.
+Bu satır işlevlerin dışında kalmış. ⇒ This line is outside any function.
+Kod setup() ya da loop() içinde olmalı; yukarıda fazladan } olabilir. ⇒ Code must be inside setup() or loop(); there may be an extra } above.
+Beklenmeyen {}. ⇒ Unexpected {}.
+{}() iki kez tanımlanmış. ⇒ {}() is defined twice.
+İlki {}. satırda. ⇒ The first one is on line {}.
+{} sınıfında "{}" bildirimi yok. ⇒ Class {} has no declaration of "{}".
+Bölmeden önce paydanın 0 olmadığını denetle. ⇒ Check that the divisor is not 0 before dividing.
+Listenin eleman sayısını len() ile denetle. ⇒ Check the length of the list with len().
+Anahtar yoksa hata vermemesi için sozluk.get(anahtar) kullan. ⇒ Use dictionary.get(key) to avoid an error when the key is missing.
+Değişkeni kullanmadan önce tanımla. İşlev içinde değiştiriyorsan global yaz. ⇒ Define the variable before use. Write global if you change it inside a function.
+Traceback (most recent call last): satır {} {}: {} ⇒ Traceback (most recent call last):\n  line {}\n{}: {}
+Program durdu: {}{} ⇒ Program stopped: {}{}
+{} sınıfından türetme desteklenmiyor ⇒ inheriting from {} is not supported
+(değer None; okuma başarısız olmuş olabilir) ⇒ (the value is None; the reading may have failed)
+can only concatenate str (not "{}") to str — sayıyı str() ile çevir ya da f"..." kullan ⇒ can only concatenate str (not "{}") to str — convert the number with str() or use f"..."
+Unknown format code '{}' for object of type 'float' — int() ile çevir ⇒ Unknown format code '{}' for object of type 'float' — convert it with int()
+simülasyonda dosya sistemi yok ⇒ the simulation has no file system
+JSON çözümlenemedi ⇒ could not parse the JSON
+{} adresine ulaşılamadı ⇒ could not reach {}
+bu kartta dahili LED yok ⇒ this board has no built-in LED
+{}: pin numarası tam sayı olmalı ⇒ {}: the pin number must be an integer
+{}: GPIO{} bu kartta yok ⇒ {}: this board has no GPIO{}
+geçersiz nota: {} ⇒ invalid note: {}
+GPIO{} çıkış yapılmadan değer yazılıyor. ⇒ Writing to GPIO{} without making it an output.
+Pin({}, Pin.OUT) yaz. ⇒ Write Pin({}, Pin.OUT).
+GPIO{} PWM desteklemiyor ⇒ GPIO{} does not support PWM
+can't convert float to int — int() kullan ⇒ can't convert float to int — use int()
+GPIO{} analog okuyamaz ⇒ GPIO{} cannot read analog values
+GPIO{} pinine bağlı bir NeoPixel DIN ucu yok. ⇒ No NeoPixel DIN is connected to GPIO{}.
+Veri pinini şeridin DIN ucuna bağla. ⇒ Connect the data pin to the DIN end of the strip.
+[Errno 110] ETIMEDOUT (DHT yanıt vermiyor; DATA, VCC ve GND bağlantılarını denetle) ⇒ [Errno 110] ETIMEDOUT (the DHT does not answer; check DATA, VCC and GND)
+{} HTTP hatası ⇒ HTTP error {}
+GPIOPinInUse: GPIO{} zaten başka bir nesnede kullanılıyor ⇒ GPIOPinInUse: GPIO{} is already used by another object
+OutputDeviceBadValue: değer 0 ile 1 arasında olmalı ⇒ OutputDeviceBadValue: the value must be between 0 and 1
+işlev bekleniyordu, {} verildi — parantezsiz yaz: buton.when_pressed = islev ⇒ expected a function, got {} — write it without parentheses: button.when_pressed = function
+OutputDeviceBadValue: Servo değeri -1 ile 1 arasında olmalı ⇒ OutputDeviceBadValue: the Servo value must be between -1 and 1
+OutputDeviceBadValue: açı {}…{} arasında olmalı (max_angle ile değiştir) ⇒ OutputDeviceBadValue: the angle must be {}…{} (change it with max_angle)
+{}: ECHO yanıtı alınamadı. ⇒ {}: no ECHO response.
+echo ve trigger pinlerini, VCC ve GND bağlantılarını denetle. ⇒ Check the echo and trigger pins and the VCC and GND connections.
+OutputDeviceBadValue: hız 0 ile 1 arasında olmalı ⇒ OutputDeviceBadValue: the speed must be between 0 and 1
+BOARD {} bir GPIO pini değil ⇒ BOARD {} is not a GPIO pin
+The GPIO channel has not been set up as an OUTPUT (GPIO.setup({}, GPIO.OUT) yaz) ⇒ The GPIO channel has not been set up as an OUTPUT (write GPIO.setup({}, GPIO.OUT))
+You must setup() the GPIO channel first (GPIO.setup({}, GPIO.IN) yaz) ⇒ You must setup() the GPIO channel first (write GPIO.setup({}, GPIO.IN))
+Girinti (satır başı boşluğu) önceki satırlarla uyuşmuyor. ⇒ The indentation does not match the previous lines.
+Aynı bloktaki satırlar aynı sayıda boşlukla başlamalı (4 boşluk). ⇒ Lines in the same block must start with the same number of spaces (4 spaces).
+Fazladan ya da yanlış "{}". ⇒ Extra or wrong "{}".
+Açılan "{}" kapatılmamış. ⇒ The opening "{}" is not closed.
+satır sonu ⇒ end of line
+Koşulda = kullanılamaz. ⇒ = cannot be used in a condition.
+{} satırının sonunda iki nokta (:) eksik. ⇒ A colon (:) is missing at the end of the {} line.
+{} satırından sonra girintili blok gelmeli. ⇒ An indented block must follow the {} line.
+Alt satırı 4 boşluk içeriden başlat; boş bırakmak için pass yaz. ⇒ Start the next line 4 spaces in; write pass to leave it empty.
+print parantezle yazılır. ⇒ print needs parentheses.
+Satır anlaşılamadı: {} beklenmiyordu. ⇒ Could not understand this line: {} was not expected.
+print("...") yaz. ⇒ Write print("...").
+Beklenmeyen girinti. ⇒ Unexpected indentation.
+Satır başındaki fazladan boşlukları sil. ⇒ Delete the extra spaces at the start of the line.
+@ satırından sonra def gelmeli. ⇒ def must follow an @ line.
+işlev adı ⇒ function name
+sınıf adı ⇒ class name
+try için except veya finally gerekli. ⇒ try needs except or finally.
+{} için eşleşen if yok. ⇒ {} has no matching if.
+Girintiyi denetle; if ile aynı hizada olmalı. ⇒ Check the indentation; it must line up with the if.
+modül adı ⇒ module name
+parametre adı ⇒ parameter name
+Varsayılan değerli parametreden sonra değersiz parametre gelemez. ⇒ A parameter without a default cannot follow one with a default.
+:= solunda değişken adı olmalı. ⇒ A variable name must be on the left of :=.
+Tek satırlık if ifadesinde else gerekli. ⇒ A one-line if expression needs else.
+Köşeli parantez boş. ⇒ The square brackets are empty.
+Burada = beklenmiyordu. ⇒ = was not expected here.
+f-string içinde } eksik. ⇒ A } is missing in the f-string.
+f-string içinde boş { } var. ⇒ The f-string has empty { }.
+f-string ifadesi anlaşılamadı: {{}} ⇒ Could not understand the f-string expression: {{}}
+Kullanmadan önce bir değer ata. ⇒ Assign a value before using it.
+En üste import {} yaz. ⇒ Add import {} at the top.
+En üste from {} import {} yaz. ⇒ Add from {} import {} at the top.
+super() yalnızca sınıf içinde kullanılır. ⇒ super() can only be used inside a class.
+* burada kullanılamaz. ⇒ * cannot be used here.
+{} yalnızca döngü içinde kullanılır. ⇒ {} can only be used inside a loop.
+İşlev çağrılmıyor, parantez eksik. ⇒ The function is not being called, the parentheses are missing.
+Sonuna () ekle. ⇒ Add () at the end.
+return yalnızca işlev içinde kullanılır. ⇒ return can only be used inside a function.
+Bu ifade silinemez. ⇒ This expression cannot be deleted.
+{} modülünde "{}" yok. ⇒ Module {} has no "{}".
+Desteklenmeyen satır. ⇒ Unsupported line.
+"{}" modülü simülasyonda yok. ⇒ The module "{}" is not available in the simulation.
+{} bir MicroPython modülüdür, Raspberry Pi'de yoktur. ⇒ {} is a MicroPython module and does not exist on the Raspberry Pi.
+from gpiozero import LED kullan. ⇒ Use from gpiozero import LED.
+{} yalnızca Raspberry Pi üzerinde çalışır. ⇒ {} works only on a Raspberry Pi.
+Bu kartta from machine import Pin kullan. ⇒ On this board use from machine import Pin.
+Pico W ya da ESP32 kullan. ⇒ Use a Pico W or an ESP32.
+Sayı taşması: {}, int sınırını (±32767) aştı ve {} oldu. ⇒ Number overflow: {} exceeded the int range (±32767) and became {}.
+Değişkeni long ya da unsigned long yap. ⇒ Make the variable long or unsigned long.
+Bu kartta int 16 bittir. millis() gibi büyüyen değerler int içine sığmaz. ⇒ On this board int is 16 bits. Growing values such as millis() do not fit in an int.
+Sıfıra bölme yapıldı. ⇒ A division by zero happened.
+% işleminde sıfıra bölme yapıldı. ⇒ A division by zero happened in a % operation.
+Dizi sınırı aşıldı: [{}], dizinin {} elemanı var (0…{}). ⇒ Array index out of range: [{}], the array has {} elements (0…{}).
+Döngü koşulunda <= yerine < kullan ya da diziyi büyüt. ⇒ Use < instead of <= in the loop condition or make the array larger.
+Gerçek kartta bu, başka değişkenleri bozar ve kartı kilitleyebilir. ⇒ On a real board this corrupts other variables and can freeze the board.
+char dizisinin sonunda bitiş karakteri (0) yok. ⇒ The char array has no terminating character (0).
+Diziyi bir karakter büyük tanımla. ⇒ Make the array one character larger.
+printf biçiminde eksik parametre var. ⇒ The printf format is missing an argument.
+Arduino Uno/Nano/Mega üzerinde sprintf %f desteklemez, "?" yazar. ⇒ On Arduino Uno/Nano/Mega sprintf does not support %f and prints "?".
+dtostrf() ya da String(deger, 2) kullan. ⇒ Use dtostrf() or String(value, 2).
+sprintf {} bayt yazıyor ama dizi {} bayt. ⇒ sprintf writes {} bytes but the array has {} bytes.
+Diziyi büyüt ya da snprintf(dizi, sizeof(dizi), ...) kullan. ⇒ Make the array larger or use snprintf(array, sizeof(array), ...).
+{}: {} numaralı pin bu kartta ({}) dışarı çıkmıyor. ⇒ {}: pin {} is not available on this board ({}).
+Kartın pin listesine bak. ⇒ Check the pin list of the board.
+GPIO{} yalnızca giriş pinidir; {}. ⇒ GPIO{} is an input-only pin; {}.
+çıkış yapılamaz ⇒ it cannot be an output
+dahili direnci yoktur ⇒ it has no internal resistor
+Başka bir pin seç. ⇒ Choose another pin.
+Harici 10k direnç kullan. ⇒ Use an external 10k resistor.
+{} pini OUTPUT yapılmadan digitalWrite kullanılıyor. ⇒ digitalWrite is used on pin {} before making it an OUTPUT.
+setup() içine pinMode({}, OUTPUT); ekle. ⇒ Add pinMode({}, OUTPUT); to setup().
+Pin çıkış yapılmazsa LED çok sönük yanar ya da hiç yanmaz. ⇒ If the pin is not an output, the LED is very dim or stays off.
+ledcSetup({}, …) çağrılmadan ledcAttachPin kullanılıyor. ⇒ ledcAttachPin is used without calling ledcSetup({}, …).
+ledcAttach() çağrılmadan ledcWrite kullanılıyor. ⇒ ledcWrite is used without calling ledcAttach().
+{} pini analog okuyamaz. ⇒ Pin {} cannot read analog values.
+Analog girişli bir pin kullan (A0, A1…). ⇒ Use a pin with analog input (A0, A1…).
+{} analog girişi boşta; okunan değer anlamsız. ⇒ Analog input {} is not connected; the reading is meaningless.
+Sensörün çıkışını bu pine bağla. ⇒ Connect the sensor output to this pin.
+{} pini PWM desteklemez; yalnızca tam açık/kapalı çalışır. ⇒ Pin {} does not support PWM; it can only be fully on or off.
+~ işaretli pinlerden birini kullan (3, 5, 6, 9, 10, 11). ⇒ Use one of the pins marked with ~ (3, 5, 6, 9, 10, 11).
+PWM destekleyen bir pin seç. ⇒ Choose a pin that supports PWM.
+analogWrite değeri {}, 0…{} aralığının dışında. ⇒ The analogWrite value {} is outside 0…{}.
+GPIO{} DAC çıkışı değil. ⇒ GPIO{} is not a DAC output.
+{} pininde kızılötesi alıcı yok ya da beslenmiyor. ⇒ There is no infrared receiver on pin {} or it has no power.
+Alıcının OUT, VCC ve GND uçlarını denetle. ⇒ Check the OUT, VCC and GND pins of the receiver.
+Bu pin kesme desteklemiyor. ⇒ This pin does not support interrupts.
+GPIO{} kesme için kullanılamıyor. ⇒ GPIO{} cannot be used for interrupts.
+Uno ve Nano'da yalnızca 2 ve 3 numaralı pinler kesme destekler. ⇒ On the Uno and Nano only pins 2 and 3 support interrupts.
+map() giriş aralığı sıfır. ⇒ The input range of map() is zero.
+{} alışılmış bir seri hız değil. ⇒ {} is not a common serial speed.
+Serial.begin() çağrılmadan yazı gönderiliyor; hiçbir şey görünmez. ⇒ Text is sent before Serial.begin(); nothing will appear.
+setup() içine Serial.begin(9600); ekle. ⇒ Add Serial.begin(9600); to setup().
+Seri hızlar farklı: {} {}, {} {}. ⇒ The serial speeds differ: {} {}, {} {}.
+İki tarafta da aynı hızı kullan. ⇒ Use the same speed on both sides.
+Seri alım tamponu doldu, veri kayboldu. ⇒ The serial receive buffer is full, data was lost.
+loop() içinde daha sık Serial.read() çağır. ⇒ Call Serial.read() more often in loop().
+Wire.begin() çağrılmadan I2C kullanılıyor. ⇒ I2C is used without calling Wire.begin().
+setup() içine Wire.begin(); ekle. ⇒ Add Wire.begin(); to setup().
+Servo açısı {}, 0-180 aralığının dışında. ⇒ The servo angle {} is outside 0-180.
+servo.attach(pin) çağrılmadan write kullanılıyor. ⇒ write is used without calling servo.attach(pin).
+setup() içinde attach çağır. ⇒ Call attach in setup().
+setCursor({}, {}) ekranın dışında. ⇒ setCursor({}, {}) is outside the display.
+Sıra: setCursor(sütun 0-15, satır 0-1). ⇒ The order is setCursor(column 0-15, row 0-1).
+NeoPixel begin() çağrılmadan show() kullanılıyor. ⇒ NeoPixel show() is used without calling begin().
+setup() içine begin(); ekle. ⇒ Add begin(); to setup().
+{} pinine bağlı bir NeoPixel DIN ucu yok. ⇒ No NeoPixel DIN is connected to pin {}.
+DHT{}, {} pininden yanıt vermiyor (nan döner). ⇒ The DHT{} on pin {} does not answer (returns nan).
+DATA, VCC ve GND bağlantılarını ve koddaki pin numarasını denetle. ⇒ Check DATA, VCC, GND and the pin number in the code.
+{} pinindeki hatta DS18B20 bulunamadı (-127 döner). ⇒ No DS18B20 was found on pin {} (returns -127).
+VCC, GND, DATA bağlantılarını ve DATA ile VCC arasındaki 4,7 kΩ direnci denetle. ⇒ Check VCC, GND, DATA and the 4.7 kΩ resistor between DATA and VCC.
+setSpeed() çağrılmadan step() kullanılıyor. ⇒ step() is used without calling setSpeed().
+Kart kilitlendi: bir işlev kendini sonsuz kez çağırıyor (yığın taştı). ⇒ The board froze: a function calls itself endlessly (stack overflow).
+Kart durdu: {} ⇒ The board stopped: {}
+Boş (NULL) bir işaretçi kullanılmış olabilir. ⇒ A NULL pointer may have been used.
+Özyinelemeye bir bitiş koşulu ekle. ⇒ Add an end condition to the recursion.
+PCB kılıfı ⇒ PCB package
+Entegreler ⇒ ICs
+Temel ⇒ Basics
+Direnç ⇒ Resistor
+Akımı sınırlar. Renk bantları değere göre çizilir. ⇒ Limits current. The color bands follow the value.
+Değer ⇒ Value
+Güç ⇒ Power
+Seramik Kondansatör ⇒ Ceramic Capacitor
+Kutupsuz kondansatör. ⇒ Non-polarized capacitor.
+Elektrolitik Kondansatör ⇒ Electrolytic Capacitor
+Kutuplu kondansatör; ters bağlanırsa patlar. ⇒ Polarized capacitor; it bursts if connected backwards.
+Dayanım ⇒ Voltage rating
+Bobin ⇒ Inductor
+Endüktans. ⇒ Inductance.
+Potansiyometre ⇒ Potentiometer
+Ayarlı direnç. 1 → GND, 3 → besleme bağlanırsa konum arttıkça OUT gerilimi artar. ⇒ Variable resistor. With 1 → GND and 3 → supply, the OUT voltage rises with the position.
+Konum ⇒ Position
+Buton ⇒ Button
+Basılıyken 1 ve 2 birleşir. ⇒ Joins 1 and 2 while pressed.
+Bas ⇒ Press
+Renk ⇒ Color
+Sürgülü Anahtar ⇒ Slide Switch
+COM ucunu 1 veya 3 numaralı uca bağlar. ⇒ Connects COM to pin 1 or pin 3.
+Konum (sağ) ⇒ Position (right)
+Breadboard (yarım boy) ⇒ Breadboard (half size)
+Lehimsiz deney tahtası. Pin adları: a1…j30, raylar: ust+ ust- alt+ alt- ⇒ Solderless board. Pin names: a1…j30, rails: top+ top- bottom+ bottom-
+Yarı İletken ⇒ Semiconductors
+Diyot 1N4007 ⇒ Diode 1N4007
+Akımı tek yönde geçirir. ⇒ Lets current through in one direction.
+Zener Diyot ⇒ Zener Diode
+Ters yönde sabit gerilim tutar. ⇒ Holds a constant voltage in reverse.
+Zener gerilimi ⇒ Zener voltage
+NPN Transistör (2N2222) ⇒ NPN Transistor (2N2222)
+Küçük akımla büyük akımı anahtarlar. ⇒ Switches a large current with a small one.
+Kazanç (β) ⇒ Gain (β)
+PNP Transistör (2N2907) ⇒ PNP Transistor (2N2907)
+Üst taraf anahtarı. ⇒ High-side switch.
+N-MOSFET (lojik seviyeli, IRLZ44N) ⇒ N-MOSFET (logic level, IRLZ44N)
+Gerilimle sürülen güç anahtarı. ⇒ Voltage-driven power switch.
+Eşik gerilimi ⇒ Threshold voltage
+Işık ve Ekran ⇒ Light and Display
+Işık yayan diyot. Uzun bacak anot (+). ⇒ Light emitting diode. The long leg is the anode (+).
+Üç renkli LED. ⇒ Three-color LED.
+Ortak uç ⇒ Common pin
+LCD 16x2 (paralel) ⇒ LCD 16x2 (parallel)
+HD44780 karakter ekran. Kontrast için VO ucunu 1k dirençle GND hattına bağla. ⇒ HD44780 character display. For contrast, connect VO to GND through a 1k resistor.
+I2C arka kartlı karakter ekran. ⇒ Character display with an I2C backpack.
+I2C adresi ⇒ I2C address
+I2C grafik ekran. ⇒ I2C graphic display.
+7 Segment Gösterge ⇒ 7-Segment Display
+Tek haneli gösterge. ⇒ Single-digit display.
+NeoPixel Şerit (WS2812B) ⇒ NeoPixel Strip (WS2812B)
+Adreslenebilir RGB LED şeridi. ⇒ Addressable RGB LED strip.
+LED sayısı ⇒ Number of LEDs
+Sensörler ⇒ Sensors
+LDR Işık Sensörü ⇒ LDR Light Sensor
+Işık arttıkça direnci düşer. ⇒ Its resistance falls as light increases.
+Işık ⇒ Light
+NTC Termistör 10k ⇒ NTC Thermistor 10k
+Isındıkça direnci düşer (B=3950). ⇒ Its resistance falls as it warms up (B=3950).
+Sıcaklık ⇒ Temperature
+LM35 Sıcaklık Sensörü ⇒ LM35 Temperature Sensor
+Her °C için 10 mV verir. ⇒ Outputs 10 mV per °C.
+TMP36 Sıcaklık Sensörü ⇒ TMP36 Temperature Sensor
+0.5 V + 10 mV/°C verir. ⇒ Outputs 0.5 V + 10 mV/°C.
+HC-SR04 Mesafe Sensörü ⇒ HC-SR04 Distance Sensor
+Ultrasonik mesafe ölçer (2-400 cm). ⇒ Ultrasonic distance meter (2-400 cm).
+Mesafe ⇒ Distance
+DHT11 Sıcaklık/Nem ⇒ DHT11 Temperature/Humidity
+Dijital sıcaklık ve nem. ⇒ Digital temperature and humidity.
+Nem ⇒ Humidity
+DHT22 Sıcaklık/Nem ⇒ DHT22 Temperature/Humidity
+Daha hassas sıcaklık ve nem. ⇒ More accurate temperature and humidity.
+PIR Hareket Sensörü ⇒ PIR Motion Sensor
+Hareket algılayınca 3.3 V verir. ⇒ Outputs 3.3 V when it detects motion.
+Hareket ⇒ Motion
+Toprak Nem Sensörü ⇒ Soil Moisture Sensor
+Nem arttıkça çıkış gerilimi artar. ⇒ The output voltage rises with moisture.
+MQ-2 Gaz Sensörü ⇒ MQ-2 Gas Sensor
+Duman ve yanıcı gaz. DO, %50 üstünde LOW olur. ⇒ Smoke and flammable gas. DO goes LOW above 50%.
+Gaz ⇒ Gas
+Joystick Modülü ⇒ Joystick Module
+İki eksen ve buton. ⇒ Two axes and a button.
+4x4 Tuş Takımı ⇒ 4x4 Keypad
+Matris tuş takımı. ⇒ Matrix keypad.
+Tuş ⇒ Key
+Hareket ve Ses ⇒ Motion and Sound
+0-180° konum motoru. ⇒ 0-180° position motor.
+Doğrudan Arduino pinine bağlanmaz. ⇒ Must not be connected directly to an Arduino pin.
+Sargı direnci ⇒ Winding resistance
+Devir (6V) ⇒ Speed (6V)
+aktif: gerilim verince öter. pasif: tone() ister. ⇒ active: sounds when powered. passive: needs tone().
+Tip ⇒ Type
+Röle Modülü 5V ⇒ Relay Module 5V
+IN aktifken COM-NO birleşir. ⇒ COM and NO are joined while IN is active.
+Tetikleme ⇒ Trigger
+Step Motor + ULN2003 ⇒ Stepper Motor + ULN2003
+2048 adım/tur redüktörlü motor ve sürücüsü. ⇒ Geared motor with 2048 steps/turn and its driver.
+NE555 Zamanlayıcı ⇒ NE555 Timer
+Zamanlayıcı / osilatör. ⇒ Timer / oscillator.
+LM358 Op-Amp (çiftli) ⇒ LM358 Op-Amp (dual)
+İki işlemsel yükselteç. ⇒ Two operational amplifiers.
+74HC595 Kaydırmalı Yazmaç ⇒ 74HC595 Shift Register
+3 pinden 8 çıkış. ⇒ 8 outputs from 3 pins.
+74HC08 VE Kapısı ⇒ 74HC08 AND Gate
+Dört adet 2 girişli VE. ⇒ Four 2-input AND gates.
+74HC32 VEYA Kapısı ⇒ 74HC32 OR Gate
+Dört adet 2 girişli VEYA. ⇒ Four 2-input OR gates.
+74HC00 VE DEĞİL Kapısı ⇒ 74HC00 NAND Gate
+Dört adet NAND. ⇒ Four NAND gates.
+74HC86 ÖZEL VEYA Kapısı ⇒ 74HC86 XOR Gate
+Dört adet XOR. ⇒ Four XOR gates.
+74HC04 DEĞİL Kapısı ⇒ 74HC04 NOT Gate
+Altı adet evirici. ⇒ Six inverters.
+L293D Motor Sürücü ⇒ L293D Motor Driver
+İki DC motoru iki yönde sürer. ⇒ Drives two DC motors in both directions.
+Gerilim ⇒ Voltage
+İç direnç ⇒ Internal resistance
+9V Pil ⇒ 9V Battery
+9 V kare pil. ⇒ 9 V block battery.
+4xAA Pil Yuvası (6V) ⇒ 4xAA Battery Holder (6V)
+Dört adet AA pil. ⇒ Four AA batteries.
+LiPo Pil 3.7V ⇒ LiPo Battery 3.7V
+Tek hücre lityum pil. ⇒ Single-cell lithium battery.
+Ayarlı Güç Kaynağı ⇒ Bench Power Supply
+Akım sınırlı laboratuvar kaynağı. ⇒ Adjustable supply with a current limit.
+Akım sınırı ⇒ Current limit
+7805 5V Regülatör ⇒ 7805 5V Regulator
+7-25 V girişten 5 V üretir. ⇒ Makes 5 V from a 7-25 V input.
+Ölçüm ⇒ Measurement
+Voltmetre ⇒ Voltmeter
+İki nokta arasındaki gerilim. Paralel bağlanır. ⇒ Voltage between two points. Connected in parallel.
+Ampermetre ⇒ Ammeter
+Seri bağlanır, akımı ölçer. ⇒ Connected in series, measures current.
+Sinyal Üreteci ⇒ Signal Generator
+Sinüs, kare, üçgen. ⇒ Sine, square, triangle.
+Dalga ⇒ Waveform
+Frekans ⇒ Frequency
+Genlik (tepe) ⇒ Amplitude (peak)
+Ofset ⇒ Offset
+Schottky Diyot 1N5819 ⇒ Schottky Diode 1N5819
+Düşük gerilim düşümlü (0,3 V) hızlı diyot. ⇒ Fast diode with a low voltage drop (0.3 V).
+Artı hattını anahtarlar; gate LOW olunca iletir. ⇒ Switches the positive line; conducts when the gate is LOW.
+Kızılötesi LED ⇒ Infrared LED
+Gözle görünmeyen ışık. LED gibi seri direnç ister. ⇒ Invisible light. Needs a series resistor like any LED.
+TM1637 4 Haneli Gösterge ⇒ TM1637 4-Digit Display
+4 haneli, iki telli gösterge (TM1637Display). ⇒ 4-digit, two-wire display (TM1637Display).
+8x8 LED Matris (MAX7219) ⇒ 8x8 LED Matrix (MAX7219)
+64 LED, zincirlenebilir (LedControl). ⇒ 64 LEDs, can be chained (LedControl).
+DS18B20 Sıcaklık Sensörü ⇒ DS18B20 Temperature Sensor
+Tek telli dijital sıcaklık. DATA ile VCC arasına 4,7k direnç şart. ⇒ One-wire digital temperature. Needs a 4.7k resistor between DATA and VCC.
+BMP280 Basınç/Sıcaklık ⇒ BMP280 Pressure/Temperature
+Hava basıncı, sıcaklık, yükseklik. Adresi çoğu modülde 0x76. ⇒ Air pressure, temperature, altitude. The address is 0x76 on most modules.
+Basınç ⇒ Pressure
+BME280 Basınç/Sıcaklık/Nem ⇒ BME280 Pressure/Temperature/Humidity
+BMP280 gibi, ayrıca nem ölçer. ⇒ Like the BMP280, also measures humidity.
+MPU6050 İvme ve Jiroskop ⇒ MPU6050 Accelerometer and Gyro
+Eğim ve dönme (GY-521). Adres 0x68. ⇒ Tilt and rotation (GY-521). Address 0x68.
+Yatış ⇒ Roll
+Yunuslama ⇒ Pitch
+Dönme hızı (Z) ⇒ Rotation rate (Z)
+BH1750 Işık Şiddeti ⇒ BH1750 Light Intensity
+Işığı doğrudan lüks olarak verir. ⇒ Reports light directly in lux.
+HX711 + Yük Hücresi (Tartı) ⇒ HX711 + Load Cell (Scale)
+5 kg yük hücresi bağlı ağırlık modülü. Kalibrasyon katsayısı 420. ⇒ Weighing module with a 5 kg load cell. Calibration factor 420.
+Ağırlık ⇒ Weight
+Döner Kodlayıcı (KY-040) ⇒ Rotary Encoder (KY-040)
+Sonsuz dönen düğme; her tıkta CLK ve DT sırayla değişir. ⇒ Endless knob; CLK and DT change in turn on every click.
+tık ⇒ clicks
+DS3231 Hassas Saat (RTC) ⇒ DS3231 Precision Clock (RTC)
+Pilli saat; bilgisayarın saatiyle başlar. ⇒ Battery-backed clock; starts with the computer's time.
+DS1307 Saat (RTC) ⇒ DS1307 Clock (RTC)
+Pilli saat, 5 V ile çalışır. ⇒ Battery-backed clock, runs on 5 V.
+L298N Motor Sürücü Modülü ⇒ L298N Motor Driver Module
+İki motoru iki yönde sürer (2 A). ENA/ENB boşsa sürekli açık. ⇒ Drives two motors in both directions (2 A). Always on if ENA/ENB are not connected.
+TB6612FNG Motor Sürücü ⇒ TB6612FNG Motor Driver
+Verimli, küçük motor sürücü (1,2 A). ⇒ Small, efficient motor driver (1.2 A).
+A4988 Step Motor Sürücü ⇒ A4988 Stepper Driver
+STEP her yükselişte bir adım atar. RST ile SLP birbirine bağlanmalı. ⇒ Takes one step on every rising edge of STEP. RST and SLP must be joined.
+NEMA17 Step Motor ⇒ NEMA17 Stepper Motor
+200 adım/tur, iki bobinli. A4988 gibi sürücü ister. ⇒ 200 steps/turn, two coils. Needs a driver such as the A4988.
+ULN2003 Darlington Dizisi ⇒ ULN2003 Darlington Array
+7 kanal, role ve step motor için akım yükseltici. ⇒ 7 channels, current driver for relays and steppers.
+LM393 Karşılaştırıcı (çiftli) ⇒ LM393 Comparator (dual)
+İki gerilimi karşılaştırır. Çıkışı açık kollektör: pull-up direnci ister. ⇒ Compares two voltages. Open-collector output: needs a pull-up resistor.
+PC817 Optokuplör ⇒ PC817 Optocoupler
+Işıkla yalıtım: iki devreyi elektriksel olarak ayırır. ⇒ Isolation by light: separates two circuits electrically.
+74HC165 Paralel-Seri Yazmaç ⇒ 74HC165 Parallel-In Shift Register
+3 pinle 8 giriş okur. ⇒ Reads 8 inputs with 3 pins.
+LM317 Ayarlı Regülatör ⇒ LM317 Adjustable Regulator
+Çıkış = 1,25 × (1 + R2/R1). R1 OUT-ADJ, R2 ADJ-GND arasında. ⇒ Output = 1.25 × (1 + R2/R1). R1 between OUT-ADJ, R2 between ADJ-GND.
+AMS1117 Regülatör ⇒ AMS1117 Regulator
+5 V hattından 3,3 V üretir. ⇒ Makes 3.3 V from a 5 V line.
+Çıkış (V) ⇒ Output (V)
+Ayarlı çıkış ⇒ Set output
+LM2596 Düşürücü Modül ⇒ LM2596 Buck Module
+Yüksek gerilimi verimli biçimde düşürür (3 A). ⇒ Steps a high voltage down efficiently (3 A).
+MT3608 Yükseltici Modül ⇒ MT3608 Boost Module
+Pil gerilimini yükseltir (2 A). ⇒ Steps a battery voltage up (2 A).
+USB 5V Güç ⇒ USB 5V Power
+USB adaptör veya powerbank. ⇒ USB adapter or power bank.
+12V Adaptör ⇒ 12V Adapter
+12 V 2 A adaptör. ⇒ 12 V 2 A adapter.
+2x18650 Pil (7.4V) ⇒ 2x18650 Battery (7.4V)
+Seri iki lityum pil. ⇒ Two lithium cells in series.
+CR2032 Düğme Pil (3V) ⇒ CR2032 Coin Cell (3V)
+Küçük pil; birkaç mA verir. ⇒ Small battery; supplies a few mA.
+Sigorta ⇒ Fuse
+Aşırı akımda koparak devreyi korur. ⇒ Protects the circuit by breaking at overcurrent.
+Akım ⇒ Current
+Kristal ⇒ Crystal
+Saat kaynağı. Simülasyonda etkisizdir, PCB içindir. ⇒ Clock source. No effect in the simulation, meant for the PCB.
+{} Uçlu Konnektör ⇒ {}-Pin Connector
+Kablo bağlantı noktası. PCB'de pin başlığı ya da klemens olur. ⇒ Wire connection point. Becomes a pin header or screw terminal on the PCB.
+PCB bağlantısı ⇒ PCB connection
+AHT20 Isı ve Nem ⇒ AHT20 Temp/Humidity
+Küçük ve hassas I2C sıcaklık/nem sensörü (Adafruit_AHTX0). ⇒ Small, accurate I2C temperature/humidity sensor (Adafruit_AHTX0).
+SHT31 Isı ve Nem ⇒ SHT31 Temp/Humidity
+Çok hassas sıcaklık ve nem (Adafruit_SHT31). ⇒ Very accurate temperature and humidity (Adafruit_SHT31).
+VL53L0X Lazer Mesafe ⇒ VL53L0X Laser Distance
+Lazerle 3-120 cm arası milimetrik mesafe. ⇒ Millimeter distance by laser, 3-120 cm.
+Kızılötesi Kumanda Alıcısı ⇒ Infrared Remote Receiver
+TV kumandası sinyalini okur (IRremote). Tuş kodunu seç, Gönder ile yolla. ⇒ Reads a TV remote (IRremote). Pick the key code and press Send.
+Tuş kodu ⇒ Key code
+Gönder ⇒ Send
+MAX6675 + K Tipi Isıl Çift ⇒ MAX6675 + K Thermocouple
+Fırın ve havya gibi yüksek sıcaklıklar (0-1024 °C). ⇒ High temperatures such as ovens and soldering irons (0-1024 °C).
+Dört kanal, 16 bit gerilim ölçer (Adafruit_ADS1X15). ⇒ Four-channel, 16-bit voltage meter (Adafruit_ADS1X15).
+INA219 Akım/Gerilim Ölçer ⇒ INA219 Current/Voltage Meter
+Yükle seri bağlanır; gerilim, akım ve gücü I2C ile verir. ⇒ Connected in series with the load; reports voltage, current and power over I2C.
+PCA9685 16 Kanal Servo Sürücü ⇒ PCA9685 16-Channel Servo Driver
+İki telle 16 servo ya da LED. VCC mantık, servoların beslemesi ayrı olmalı. ⇒ 16 servos or LEDs over two wires. VCC is logic power; power the servos separately.
+DRV8833 Motor Sürücü ⇒ DRV8833 Motor Driver
+Küçük robotlar için iki motorlu sürücü (1,5 A, 3-10 V). ⇒ Dual motor driver for small robots (1.5 A, 3-10 V).
+L9110S Motor Sürücü ⇒ L9110S Motor Driver
+Ucuz iki motorlu sürücü (0,8 A). ⇒ Low-cost dual motor driver (0.8 A).
+IRF520 MOSFET Modülü ⇒ IRF520 MOSFET Module
+Küçük sinyalle motor, şerit LED gibi yükleri açıp kapatır. V+ ile VIN aynı hattır. ⇒ Switches loads such as motors and LED strips with a small signal. V+ and VIN are the same line.
+TP4056 Lityum Pil Şarj Modülü ⇒ TP4056 Lithium Charger Module
+5 V USB ile tek lityum pili 1 A akımla şarj eder. ⇒ Charges a single lithium cell at 1 A from 5 V USB.
+Seviye Çevirici ⇒ Level Shifter
+5 V ve 3,3 V kartları çift yönlü bağlar. I2C ile de çalışır. ⇒ Connects 5 V and 3.3 V boards in both directions. Works with I2C too.
+74HC138 3-8 Kod Çözücü ⇒ 74HC138 3-to-8 Decoder
+3 bitle 8 çıkıştan birini LOW yapar. ⇒ Makes one of 8 outputs LOW using 3 bits.
+CD4017 Onlu Sayıcı ⇒ CD4017 Decade Counter
+Her darbede sıradaki çıkış HIGH olur; yürüyen ışık için ideal. ⇒ The next output goes HIGH on every pulse; ideal for running lights.
+CD4051 Analog Çoklayıcı ⇒ CD4051 Analog Multiplexer
+3 pinle 8 analog girişten birini seçer. ⇒ Selects one of 8 analog inputs with 3 pins.
+{} yolu {}.{} pediyle kısa devre. ⇒ The {} trace shorts with pad {}.{}.
+{} yolu {}.{} pedine {} (en az {}). ⇒ The {1} trace is {4} from pad {2}.{3} (minimum {5}).
+{} ile {} yolları kesişiyor. ⇒ The {} and {} traces cross.
+{} ile {} yolları arası {} (en az {}). ⇒ The {} and {} traces are {} apart (minimum {}).
+{} yolu {} geçişine çok yakın. ⇒ The {} trace is too close to the {} via.
+{} yolu montaj deliğine çok yakın. ⇒ The {} trace is too close to a mounting hole.
+{} yolu kart kenarına çok yakın. ⇒ The {} trace is too close to the board edge.
+Tek yüzlü kartta geçiş deliği (via) kullanılamaz. ⇒ Vias cannot be used on a single-sided board.
+Geçiş {}.{} pedine çok yakın. ⇒ The via is too close to pad {}.{}.
+Geçişin deliği {}.{} deliğine çok yakın. ⇒ The via hole is too close to hole {}.{}.
+İki geçiş birbirine çok yakın. ⇒ Two vias are too close together.
+Geçiş {} yoluna çok yakın. ⇒ The via is too close to the {} trace.
+Geçiş montaj deliğine çok yakın. ⇒ The via is too close to a mounting hole.
+Geçiş kart kenarına çok yakın. ⇒ The via is too close to the board edge.
+Geçişin bakır halkası çok ince. ⇒ The copper ring of the via is too thin.
+Geçiş çapını büyüt. ⇒ Increase the via diameter.
+{} yolu {}; çoğu üretici 0,13 mm altını yapamaz. ⇒ The {} trace is {}; most manufacturers cannot go below 0.13 mm.
+{}.{} ile {}.{} pedleri çok yakın. ⇒ Pads {}.{} and {}.{} are too close.
+Parçaları birbirinden uzaklaştır. ⇒ Move the parts apart.
+{}.{} pedi kart kenarına çok yakın. ⇒ Pad {}.{} is too close to the board edge.
+Parçayı içeri al ya da kartı büyüt. ⇒ Move the part in or make the board larger.
+Montaj deliği {}.{} pedine çok yakın. ⇒ A mounting hole is too close to pad {}.{}.
+Montaj deliği kenara çok yakın, kart kırılabilir. ⇒ A mounting hole is too close to the edge, the board may crack.
+{} ({}) kart sınırının dışına taşıyor. ⇒ {} ({}) extends past the board outline.
+Montaj deliği {} parçasının altında kalıyor. ⇒ A mounting hole is under {}.
+{} ile {} gövdeleri üst üste. ⇒ The bodies of {} and {} overlap.
+Parçaları ayır. ⇒ Separate the parts.
+Tek yüzlü kartta üst katmanda yol var. ⇒ There is a trace on the top layer of a single-sided board.
+Kuralları iki katmana çevir ya da yolları alta al. ⇒ Switch the rules to two layers or move the traces to the bottom.
+{} yüzey montaj ama bakırsız üst yüzde. ⇒ {} is surface mount but sits on the top side, which has no copper.
+Parçayı seçip F ile alt yüze al. ⇒ Select the part and press F to move it to the bottom.
+{} bağlantı eksik: {} ⇒ {} connections missing: {}
+Kesik çizgiyi izleyerek elle çiz ya da "Eksikleri çiz"e bas. ⇒ Follow the dashed line and draw it by hand, or press "Route missing".
+{}: hiçbir pede bağlı olmayan yol. ⇒ {}: a trace not connected to any pad.
+Sil ya da bir pede bağla. ⇒ Delete it or connect it to a pad.
+Parçalar {}x{} mm karta sığmadı, kart {}x{} mm yapıldı. ⇒ The parts did not fit on {}x{} mm, so the board is now {}x{} mm.
+Kart boyunu büyüt ya da parçaları elle yerleştir. ⇒ Make the board larger or place the parts by hand.
+sahipsiz ⇒ unassigned
+Fabrika (rahat) ⇒ Factory (relaxed)
+Her üreticide sorunsuz, elle lehimlemesi kolay. ⇒ Works with every manufacturer, easy to hand solder.
+Fabrika (sık) ⇒ Factory (fine)
+Küçük ve yoğun kartlar için ince yol. ⇒ Thin traces for small, dense boards.
+Evde baskı (tek yüz) ⇒ Home etching (single side)
+Ütü veya boya yöntemi: kalın yol, yalnız alt katman, via yok. ⇒ Toner transfer or paint: wide traces, bottom layer only, no vias.
+"{}" adında parça yok. ⇒ There is no part named "{}".
+{} basılabilir bir parça değil. ⇒ {} cannot be pressed.
+{} parçasının "{}" ayarı yok. ⇒ {} has no setting "{}".
+Ayarlar: ⇒ Settings:
+"{}" sayı değil. ⇒ "{}" is not a number.
+Kartta açık bir web sunucusu yok. ⇒ No web server is running on the board.
+Kart yanıt vermedi. ⇒ The board did not answer.
+Önce istek "/" yaz. ⇒ Write request "/" first.
+durum {} ⇒ status {}
+bulundu ⇒ found
+temiz ⇒ clean
+yok ⇒ none
+Yanıt: "{}" ⇒ Response: "{}"
+Seri çıktıda yok. Son satır: "{}" ⇒ Not in the serial output. Last line: "{}"
+Bu parça yazı göstermiyor. ⇒ This part does not show text.
+Ekranda: "{}" ⇒ On the display: "{}"
+parlaklık %{} ⇒ brightness {}%
+frekans {} Hz ⇒ frequency {} Hz
+çekili ⇒ engaged
+bırakılmış ⇒ released
+{} üzerinde "{}" pini yok. ⇒ {} has no pin "{}".
+ölçülen: {} {} ⇒ measured: {} {}
+ölçülen: {} ⇒ measured: {}
+Senaryo satırı anlaşılamadı: "{}" ⇒ Could not understand this test line: "{}"
+Örnekler: bekle 500ms | bas btn1 | ayarla pot1.konum 80 | kontrol led1 yanıyor | kontrol seri "Merhaba" | kontrol uno.A0 > 2V ⇒ Examples: wait 500ms | press btn1 | set pot1.position 80 | check led1 on | check serial "Hello" | check uno.A0 > 2V
+{} direnci {} W harcıyor (dayanımı {} W). ⇒ Resistor {} dissipates {} W (rated {} W).
+Direnç aşırı ısınır ve yanabilir. ⇒ The resistor overheats and may burn.
+Daha büyük değerli ya da daha güçlü direnç kullan. ⇒ Use a higher value or a higher power resistor.
+{} yandı: içinden {} mA geçti. ⇒ {} burned out: {} mA went through it.
+LED en fazla 20 mA için tasarlanmıştır. Seri direnç olmayınca akımı sınırlayan bir şey kalmaz. ⇒ An LED is designed for 20 mA at most. Without a series resistor nothing limits the current.
+LED ile seri 220 Ω direnç bağla. ⇒ Connect a 220 Ω resistor in series with the LED.
+{} üzerinden {} mA geçiyor (önerilen en fazla 20 mA). ⇒ {2} mA is flowing through {1} (20 mA recommended maximum).
+LED ömrü kısalır, uzun sürede yanar. ⇒ The LED's life gets shorter and it eventually burns out.
+Seri direnci büyüt (220-470 Ω). ⇒ Increase the series resistor (220-470 Ω).
+{} ters bağlı ve {} V ters gerilim görüyor. ⇒ {} is reversed and sees {} V of reverse voltage.
+LED ters gerilimde (5 V üstü) bozulur. ⇒ An LED is damaged by reverse voltage above 5 V.
+Anot (+) ile katodu (-) değiştir. ⇒ Swap the anode (+) and cathode (-).
+{} ters bağlı ({} V). ⇒ {} is reversed ({} V).
+Elektrolitik kondansatör ters gerilimde ısınır ve patlar. ⇒ An electrolytic capacitor heats up and bursts under reverse voltage.
+Artı bacağı yüksek gerilime bağla. ⇒ Connect the positive leg to the higher voltage.
+{} üzerinde {} V var, dayanımı {} V. ⇒ {} has {} V across it, rated for {} V.
+Kondansatör patlayabilir. ⇒ The capacitor may burst.
+Daha yüksek gerilimli kondansatör kullan. ⇒ Use a capacitor with a higher voltage rating.
+{} kısa devre: {} A akıyor. ⇒ {} is shorted: {} A is flowing.
+Pil ve kablolar tehlikeli biçimde ısınır. ⇒ The battery and wires get dangerously hot.
++ ve - uçları arasındaki düşük dirençli yolu bul. ⇒ Find the low-resistance path between + and -.
+{} içine ters akım giriyor. ⇒ Reverse current is flowing into {}.
+İki kaynak birbirini besliyor. ⇒ Two sources are feeding each other.
+Kaynakların + uçlarını doğrudan birleştirme. ⇒ Do not join the + ends of the sources directly.
+{} beslemesi {} V, en fazla {} V olmalı. ⇒ {} is supplied with {} V, the maximum is {} V.
+Doğru gerilimli hatta bağla. ⇒ Connect it to a line with the correct voltage.
+{} besleme uçları ters. ⇒ The supply pins of {} are reversed.
+VCC ile GND bağlantılarını değiştir. ⇒ Swap the VCC and GND connections.
+{} beslemesi {} V; en az {} V gerekir. ⇒ {} is supplied with {} V; it needs at least {} V.
+{} baz akımı {} mA; transistör ve süren pin bozulur. ⇒ The base current of {} is {} mA; the transistor and the driving pin will be damaged.
+Baz-emiter arası bir diyottur, akımı kendisi sınırlamaz. ⇒ The base-emitter junction is a diode; it does not limit the current.
+Baz ucuna seri 1 kΩ direnç ekle. ⇒ Add a 1 kΩ resistor in series with the base.
+{} gate ucu boşta. ⇒ The gate of {} is not connected.
+Boştaki gate kendiliğinden iletime geçebilir. ⇒ A floating gate can turn on by itself.
+Gate ile GND arasına 10k direnç koy. ⇒ Put a 10k resistor between gate and GND.
+{}.RW HIGH durumda; ekrana yazılamıyor. ⇒ {}.RW is HIGH; the display cannot be written.
+RW ucunu GND hattına bağla. ⇒ Connect RW to GND.
+{} kontrastı çok düşük, yazılar görünmez. ⇒ The contrast of {} is too low, the text is invisible.
+VO ucu boşta. ⇒ VO is not connected.
+VO gerilimi çok yüksek. ⇒ The VO voltage is too high.
+VO ucunu 10k potansiyometrenin orta ucuna (ya da denemek için GND hattına) bağla. ⇒ Connect VO to the wiper of a 10k potentiometer (or to GND for a quick test).
+{} pasif buzzer; sabit gerilimle ötmez. ⇒ {} is a passive buzzer; it does not sound with a constant voltage.
+tone(pin, 1000) kullan ya da tip=aktif seç. ⇒ Use tone(pin, 1000) or choose type=active.
+{} motoruna {} V geliyor. ⇒ Motor {} gets {} V.
+Küçük DC motorlar 3-12 V arasında çalışır. ⇒ Small DC motors run on 3-12 V.
+{} TRIG darbesi çok kısa. ⇒ The TRIG pulse of {} is too short.
+TRIG en az 10 mikrosaniye HIGH kalmalı. ⇒ TRIG must stay HIGH for at least 10 microseconds.
+{}.OE boşta; çıkışlar kapalı kalabilir. ⇒ {}.OE is not connected; the outputs may stay off.
+OE ucunu GND hattına bağla. ⇒ Connect OE to GND.
+{}.MR boşta; yazmaç rastgele sıfırlanabilir. ⇒ {}.MR is not connected; the register may reset at random.
+MR ucunu VCC hattına bağla. ⇒ Connect MR to VCC.
+{}.VS bağlı değil; motor beslemesi yok. ⇒ {}.VS is not connected; there is no motor supply.
+VS ucuna motor gerilimini (5-12 V) bağla. ⇒ Connect the motor voltage (5-12 V) to VS.
+{} girişi {} V; 5 V üretmek için en az 7 V ister. ⇒ The input of {} is {} V; it needs at least 7 V to make 5 V.
+{} {} W ısı üretiyor. ⇒ {} produces {} W of heat.
+Soğutucu tak ya da giriş gerilimini düşür. ⇒ Add a heat sink or lower the input voltage.
+Kodda DHT{} yazıyor ama {} bir DHT{}. ⇒ The code says DHT{} but {} is a DHT{}.
+DHT dht(pin, DHT{}); yaz. ⇒ Write DHT dht(pin, DHT{});
+{} girişi {} V; {} V üretmek için en az {} V ister. ⇒ The input of {1} is {2} V; it needs at least {4} V to make {3} V.
+{} {} A veriyor, sınırını aşıyor. ⇒ {} supplies {} A, above its limit.
+Aşırı ısınır ve kapanır. ⇒ It overheats and shuts down.
+Daha güçlü bir dönüştürücü kullan. ⇒ Use a stronger converter.
+Giriş gerilimini düşür ya da LM2596 gibi bir dönüştürücü kullan. ⇒ Lower the input voltage or use a converter such as the LM2596.
+{}.GND bağlı değil. ⇒ {}.GND is not connected.
+Kartın GND ucuyla birleştir. ⇒ Join it with the board's GND.
+{} motor beslemesi ({}) yok. ⇒ {} has no motor supply ({}).
+Motor için pil ya da adaptör bağla. ⇒ Connect a battery or adapter for the motor.
+{} attı: içinden {} A geçti ({} A'lık). ⇒ {} blew: {} A went through it (rated {} A).
+Sigorta devreyi korumak için koptu. ⇒ The fuse broke to protect the circuit.
+Aşırı akımın nedenini bul, sonra sigortayı değiştir. ⇒ Find the cause of the overcurrent, then replace the fuse.
+{}.RST boşta. ⇒ {}.RST is not connected.
+Boştaki RST motoru rastgele durdurabilir. ⇒ A floating RST can stop the motor at random.
+RST ile SLP uçlarını birbirine bağla. ⇒ Join RST and SLP.
+{}.VMOT en az 8 V ister. ⇒ {}.VMOT needs at least 8 V.
+12 V adaptör bağla. ⇒ Connect a 12 V adapter.
+{}: DATA hattında pull-up direnci yok. ⇒ {}: the DATA line has no pull-up resistor.
+DS18B20 hattı yalnız LOW yapabilir, HIGH için dışarıdan direnç gerekir. ⇒ The DS18B20 can only pull the line LOW; HIGH needs an external resistor.
+DATA ile VCC arasına 4,7 kΩ direnç bağla. ⇒ Connect a 4.7 kΩ resistor between DATA and VCC.
+{}.A{} girişinde {} V var, besleme gerilimini aşıyor. ⇒ Input {}.A{} has {} V, above the supply voltage.
+Girişler beslemeden en çok 0,3 V yüksek olabilir. ⇒ Inputs may be at most 0.3 V above the supply.
+İki dirençle gerilimi böl. ⇒ Divide the voltage with two resistors.
+{} üzerinden {} A geçiyor; bu modül en çok 3,2 A ölçer. ⇒ {2} A is flowing through {1}; this module measures 3.2 A at most.
+{}: LV, HV ve GND uçlarının üçü de bağlı olmalı. ⇒ {}: LV, HV and GND must all be connected.
+LV ucunu 3,3 V, HV ucunu 5 V hattına bağla. ⇒ Connect LV to 3.3 V and HV to 5 V.
+{}: LV gerilimi HV'den yüksek. ⇒ {}: the LV voltage is higher than HV.
+LV ile HV beslemelerini yer değiştir. ⇒ Swap the LV and HV supplies.
+{} 3,3 V ile tam açılmıyor. ⇒ {} does not turn on fully with 3.3 V.
+IRF520 tam iletim için 5 V üstü kapı gerilimi ister; bu hâlde ısınır ve yük zayıf çalışır. ⇒ The IRF520 needs more than 5 V on the gate to conduct fully; like this it heats up and the load runs weakly.
+5 V sinyal kullan ya da mantık seviyeli MOSFET (nmos) seç. ⇒ Use a 5 V signal or choose a logic-level MOSFET (nmos).
+{} girişi en fazla 8 V olmalı. ⇒ The input of {} must not exceed 8 V.
+Şarj devresi yanar. ⇒ The charging circuit burns out.
+5 V USB ile besle. ⇒ Power it with 5 V USB.
+{} 5V hattından {} mA çekiliyor; USB sigortası attı. ⇒ {2} mA is drawn from the 5V line of {1}; the USB fuse tripped.
+5V ile GND arasında çok düşük direnç var. Gerçekte USB portu kapanır ya da kart ısınır. ⇒ The resistance between 5V and GND is very low. In reality the USB port shuts down or the board heats up.
+5V hattına bağlı parçaları ve kutup yönlerini kontrol et; motorları ayrı güç kaynağından besle. ⇒ Check the parts on the 5V line and their polarity; power motors from a separate supply.
+{} 5V hattından {} mA çekiliyor (sınır {} mA). ⇒ {2} mA is drawn from the 5V line of {1} (limit {3} mA).
+USB portu bu akımı güvenle veremez, kart yeniden başlayabilir. ⇒ A USB port cannot safely supply this current; the board may restart.
+Motor, servo ve LED şeritlerini harici kaynaktan besle; GND hatlarını birleştir. ⇒ Power motors, servos and LED strips from an external supply; join the GND lines.
+{} 3V3 hattından {} mA çekiliyor (sınır {} mA). ⇒ {2} mA is drawn from the 3V3 line of {1} (limit {3} mA).
+Karttaki küçük regülatör bu yükü kaldıramaz. ⇒ The small regulator on the board cannot handle this load.
+Yükü 5V hattına veya ayrı bir kaynağa taşı. ⇒ Move the load to the 5V line or a separate supply.
+{}.{} pininden {} mA geçiyor (sınır {} mA). ⇒ {3} mA is flowing through pin {1}.{2} (limit {4} mA).
+Bu akım mikrodenetleyicinin pinini kalıcı olarak bozabilir. ⇒ This current can permanently damage the microcontroller pin.
+LED ise seri direnç ekle (220 Ω). Motor veya röle ise transistör ya da sürücü kullan. ⇒ For an LED add a series resistor (220 Ω). For a motor or relay use a transistor or driver.
+{}.{} pinine {} V geliyor; bu kart en fazla {} V kaldırır. ⇒ Pin {}.{} gets {} V; this board tolerates {} V at most.
+Pin ve büyük olasılıkla kart bozulur. ⇒ The pin and probably the board will be damaged.
+Gerilim bölücü (ör. 1k + 2k) veya seviye dönüştürücü kullan. ⇒ Use a voltage divider (e.g. 1k + 2k) or a level shifter.
+Devre denklemi bu anda tam çözülemedi; sonuçlar yaklaşık olabilir. ⇒ The circuit equations could not be fully solved at this moment; results may be approximate.
+Kısa devre veya çok hızlı geri besleme olabilir. ⇒ There may be a short circuit or very fast feedback.
+{}.{} girişi boşta: okunan değer rastgele. ⇒ Input {}.{} is floating: the reading is random.
+Buton basılı değilken pin hiçbir yere bağlı değilse havadaki gürültüyü okur. ⇒ If the pin is connected to nothing while the button is up, it reads noise.
+Bu pinde dahili direnç yok; 10k direnç ile GND veya 3V3 hattına bağla. ⇒ This pin has no internal resistor; connect it to GND or 3V3 through 10k.
+Dahili direnci aç (Pin.PULL_UP, pull_up_down=GPIO.PUD_UP ya da gpiozero Button) veya 10k direnç kullan. ⇒ Turn on the internal resistor (Pin.PULL_UP, pull_up_down=GPIO.PUD_UP or gpiozero Button) or use a 10k resistor.
+pinMode(..., INPUT_PULLUP) kullan ya da 10k direnç ile GND'ye bağla. ⇒ Use pinMode(..., INPUT_PULLUP) or connect it to GND through 10k.
+I2C hatları ters: SDA ile SCL yer değiştirmiş. ⇒ The I2C lines are swapped: SDA and SCL are reversed.
+SDA → SDA, SCL → SCL olacak şekilde bağla. ⇒ Connect SDA → SDA and SCL → SCL.
+I2C adresi 0x{} yanıt vermiyor. ⇒ The I2C address 0x{} does not answer.
+Hatta 0x{} adresli bir cihaz var. ⇒ There is a device with address 0x{} on the bus.
+Kart {} (SDA) ve {} (SCL) pinlerini kullanıyor. ⇒ The board uses pins {} (SDA) and {} (SCL).
+Koddaki adresi değiştir. ⇒ Change the address in the code.
+SDA, SCL, VCC ve GND bağlantılarını kontrol et. ⇒ Check the SDA, SCL, VCC and GND connections.
+Yükleme başlamazsa karttaki BOOT düğmesine basılı tut. ⇒ If uploading does not start, hold the BOOT button on the board.
+Arduino Nano (eski önyükleyici) ⇒ Arduino Nano (old bootloader)
+Uygun fiyatlı Nano kopyalarının çoğu bunu ister. ⇒ Most low-cost Nano clones need this one.
+ESP32-S3 (UART girişi) ⇒ ESP32-S3 (UART port)
+ESP32-S3 (USB girişi) ⇒ ESP32-S3 (USB port)
+İlk yüklemede kartı BOOTSEL düğmesine basılı tutarak tak. ⇒ For the first upload, plug the board in while holding BOOTSEL.
+Genel {} ⇒ Generic {}
+{} yeni ESP32 sürümlerinde kaldırıldı. ⇒ {} was removed in recent ESP32 versions.
+ledcAttach(pin, frekans, çözünürlük) ve ledcWrite(pin, değer) kullan. ⇒ Use ledcAttach(pin, frequency, resolution) and ledcWrite(pin, value).
+"{}" tanımlı değil. ⇒ "{}" is not defined.
+Yazımını denetle; değişkense önce tanımla, kütüphane işleviyse #include satırını ekle. ⇒ Check the spelling; define it first if it is a variable, or add the #include line if it is a library function.
+{} kütüphanesi bulunamadı. ⇒ The {} library was not found.
+Kütüphanenin adını denetle ya da desteklenen bir kütüphane kullan. ⇒ Check the library name or use a supported one.
+"{}" eksik. ⇒ "{}" is missing.
+Bu satırı ve bir üstündeki satırın sonunu denetle. ⇒ Check this line and the end of the line above.
+Burada beklenmeyen bir yazım var. ⇒ Something unexpected is written here.
+Üstteki satırlarda eksik ya da fazla ; } ) işareti olabilir. ⇒ A ; } ) may be missing or extra in the lines above.
+{} iki kez tanımlanmış. ⇒ {} is defined twice.
+Birini sil. ⇒ Delete one of them.
+{} bu değerlerle çağrılamaz. ⇒ {} cannot be called with these values.
+Parantez içindeki değerlerin sayısını ve türünü denetle. ⇒ Check the number and types of the values in the parentheses.
+İşlev adını kütüphanenin belgesinden denetle. ⇒ Check the function name in the library documentation.
+{}: {} değer verilmiş. ⇒ {}: {} arguments.
+eksik ⇒ too few
+fazla ⇒ too many
+{} türü {} yerine kullanılamaz. ⇒ Type {} cannot be used in place of {}.
+{} bildirilmiş ama yazılmamış. ⇒ {} is declared but not written.
+İşlevin gövdesini ekle. ⇒ Add the function body.
+Hata {} dosyasında. Kütüphane bu kartla uyumsuz olabilir. ⇒ The error is in {}. The library may not support this board.
+Program bu karta sığmıyor. ⇒ The program does not fit on this board.
+Kullanmadığın kütüphaneleri çıkar, uzun metinleri kısalt ya da belleği daha büyük bir kart seç. ⇒ Remove unused libraries, shorten long texts or choose a board with more memory.
+Doğru kartı ve bağlantı noktasını seçtiğini denetle. Nano kullanıyorsan "eski önyükleyici" seçeneğini dene. 0 ve 1 numaralı pinlere bağlı parça varsa yüklerken çıkar. ⇒ Check that you selected the right board and port. With a Nano, try the "old bootloader" option. Disconnect any part on pins 0 and 1 while uploading.
+ESP yükleme moduna geçmedi. ⇒ The ESP did not enter upload mode.
+Yükleme başlarken karttaki BOOT düğmesine basılı tut, yazma başlayınca bırak. ⇒ Hold the BOOT button when uploading starts and release it once writing begins.
+Bağlantı noktası başka bir programda açık. ⇒ The port is open in another program.
+Arduino IDE gibi seri monitörü açık programları kapatıp yeniden dene. ⇒ Close programs with an open serial monitor, such as the Arduino IDE, and try again.
+ST-Link bulunamadı ya da karta ulaşamıyor. ⇒ The ST-Link was not found or cannot reach the board.
+ST-Link sürücüsünü kur; SWDIO, SWCLK, GND ve 3V3 bağlantılarını denetle. ⇒ Install the ST-Link driver; check SWDIO, SWCLK, GND and 3V3.
+Kart bağlantısı koptu. ⇒ The connection to the board was lost.
+Kabloyu çıkarıp tak. Yalnız şarj için olan kablolar veri taşımaz, başka bir kablo dene. ⇒ Unplug the cable and plug it in again. Charge-only cables carry no data, so try another cable.
+Karta yazılamadı. ⇒ Could not write to the board.
+Kabloyu, kart seçimini ve bağlantı noktasını denetle. Ayrıntı aşağıdaki çıktıda. ⇒ Check the cable, the selected board and the port. Details are in the output below.
+CH340 (kopya Arduino, ESP) ⇒ CH340 (Arduino clone, ESP)
+{} · USB aygıtı ⇒ {} · USB device
+{} · CH340 (kopya Arduino, ESP) ⇒ {} · CH340 (Arduino clone, ESP)
+Yerel ağ adreslerine izin verilmiyor. ⇒ Local network addresses are not allowed.
+Yerel ağ adreslerine izin verilmiyor ⇒ Local network addresses are not allowed
+{} tarayıcıdan erişime izin vermiyor ya da ulaşılamıyor. DevreLab'ı bilgisayarında masaüstü uygulamasıyla açarsan bu engel kalkar. ⇒ {} does not allow access from a browser or cannot be reached. The DevreLab desktop app does not have this restriction.
+Telefonla okutulacak QR kod ⇒ QR code to scan with a phone
+Telefonunun kamerasıyla okut ⇒ Scan with your phone camera
+Telefon bu bilgisayarla aynı Wi-Fi ağında olmalı. Simülasyon çalışırken kartın sayfası telefonda açılır. ⇒ The phone must be on the same Wi-Fi network as this computer. While the simulation runs, the board's page opens on the phone.
+Açılmıyorsa Windows güvenlik duvarı sorusunda "Özel ağlar" için izin ver. Yalnız bu kodu bilen girebilir. ⇒ If it does not open, allow "Private networks" when Windows Firewall asks. Only someone with this code can get in.
+Telefon erişimini kapat ⇒ Turn off phone access
+Kapat ⇒ Close
+Kartın sayfasını telefonda aç ⇒ Open the board's page on a phone
+Bu bilgisayar, kartın sayfasını ev ağındaki telefona sunar. Program kapanınca ya da sen kapatınca erişim biter. Ortak ağlarda (okul, kafe) açma. ⇒ This computer serves the board's page to a phone on your home network. Access ends when you turn it off or close the program. Do not use it on shared networks (school, café).
+Telefona aç ⇒ Open to phone
+Vazgeç ⇒ Cancel
+Kartların Wi-Fi bağlantısı ⇒ Wi-Fi connection of the boards
+Sanal ağ ⇒ Virtual network
+Her ağ adı ve şifreyle bağlanır, internete çıkmaz. ⇒ Connects with any network name and password, no internet access.
+Bilgisayarın interneti ⇒ Computer's internet
+Karttaki kod gerçek adreslere istek gönderir. Bazı siteler tarayıcıdan erişimi engeller; masaüstü uygulamasında engel kalkar. ⇒ The code on the board sends requests to real addresses. Some sites block access from a browser; the desktop app does not have this limit.
+Karttaki kod gerçek adreslere istek gönderir. Güvenmediğin bir projede açma. ⇒ The code on the board sends requests to real addresses. Do not turn this on for a project you do not trust.
+Ağ yok ⇒ No network
+Bağlantı kopunca kodunun ne yaptığını dene. ⇒ Try what your code does when the connection drops.
+Sayfa yolu ⇒ Page path
+Bekleniyor… ⇒ Waiting…
+Yenile ⇒ Refresh
+Kartın sayfasını aç ⇒ Open the board's page
+Tarayıcıda aç ⇒ Open in browser
+Kartın sayfasını Chrome, Edge gibi kendi tarayıcında açar ⇒ Opens the board's page in your own browser, such as Chrome or Edge
+Telefonda aç ⇒ Open on phone
+Kartın sayfasını aynı Wi-Fi'daki telefonda açar ⇒ Opens the board's page on a phone on the same Wi-Fi
+İstekler ⇒ Requests
+Kartın web sayfası ⇒ The board's web page
+{} bir web sayfası sunuyor. ⇒ {} serves a web page.
+Kartın sayfasına dön ⇒ Back to the board's page
+başarısız ⇒ failed
+Kartın gönderdiği internet istekleri ve sunduğu web sayfası burada görünür. ⇒ The internet requests the board sends and the web page it serves appear here.
+Panodaki devre ⇒ Circuit from clipboard
+Yalnızca .md ve .devre dosyaları açılır ⇒ Only .md and .devre files can be opened
+Başlangıç ekranı ⇒ Start screen
+Dosya ⇒ File
+Yeni ⇒ New
+Aç… ⇒ Open…
+Kaydet ⇒ Save
+Farklı kaydet… ⇒ Save as…
+Örnekler… ⇒ Examples…
+Görüntü olarak indir ⇒ Download as image
+Yapay zekâ ⇒ AI
+Rehberi kopyala ⇒ Copy the guide
+Rehberi indir ⇒ Download the guide
+Yanıtı panodan yapıştır ⇒ Paste the answer
+Projeyi sorunlarıyla kopyala ⇒ Copy project with its problems
+Proje ve sorunlar kopyalandı ⇒ Project and problems copied
+Panoya yazılamadı ⇒ Could not write to the clipboard
+Proje adı ⇒ Project name
+Geri al (Ctrl+Z) ⇒ Undo (Ctrl+Z)
+Yinele (Ctrl+Y) ⇒ Redo (Ctrl+Y)
+Sürdür ⇒ Resume
+Duraklat ⇒ Pause
+Durdur ⇒ Stop
+Çalıştır ⇒ Run
+{} sn · {}% hız ⇒ {} s · {}% speed
+{} sn ⇒ {} s
+Simülasyon hızı ⇒ Simulation speed
+Karta yükle ⇒ Upload
+Kodu USB ile gerçek karta yükle ⇒ Upload the code to a real board over USB
+Devre ⇒ Circuit
+Şema ⇒ Schematic
+3B ⇒ 3D
+Uzman ⇒ Expert
+Uzman modunda teknik ayrıntılar ve bilgi notları da gösterilir ⇒ Expert mode also shows technical details and notes
+Açık/koyu tema ⇒ Light/dark theme
+Parça ⇒ Part
+Çizim ⇒ Drawing
+Düzenle ⇒ Tidy up
+Tüm parçaları yeniden yerleştirir ⇒ Places all parts again
+Gerilim renkleri ⇒ Voltage colors
+Yerleştirmek için tıkla · Esc iptal ⇒ Click to place · Esc to cancel
+Yükleniyor… ⇒ Loading…
+Soldan bir parça sürükle, sağa devre metni yaz ya da yapay zekânın ürettiği dosyayı buraya bırak. ⇒ Drag a part from the left, write circuit text on the right or drop a file made by an AI here.
+Örnekleri göster ⇒ Show examples
+Metin ⇒ Text
+Alt panel ⇒ Bottom panel
+Uzaklaştır ⇒ Zoom out
+Sığdır ⇒ Fit
+Yakınlaştır ⇒ Zoom in
+{} kaydedildi ⇒ {} saved
+Kaydedilemedi: ⇒ Could not save:
+Dosya açılamadı: ⇒ Could not open the file:
+Dosya açılamadı ⇒ Could not open the file
+Kaydedildi ⇒ Saved
+Rehber kopyalandı. Yapay zekâya yapıştırıp ne istediğini yaz. ⇒ Guide copied. Paste it into an AI and describe what you want.
+Panoda devre metni bulunamadı ⇒ No circuit text on the clipboard
+Panoya erişim izni verilmedi ⇒ Clipboard access was not allowed
+Görseli Devre veya Şema sekmesinden al ⇒ Take the image from the Circuit or Schematic tab
+ÇEKİLİ ⇒ ON
+{} bölümünde beklenmedik bir hata oldu. Projen güvende, diğer bölümler çalışıyor. ⇒ An unexpected error happened in the {} section. Your project is safe and the other sections keep working.
+Yeniden dene ⇒ Try again
+Derleyici kuruldu. Artık karta yükleyebilirsin. ⇒ The compiler is installed. You can now upload to the board.
+Kurulum durduruldu. ⇒ Installation stopped.
+Derleyici kurulamadı. ⇒ The compiler could not be installed.
+Kaldırılamadı. ⇒ Could not remove it.
+Derleyici kaldırıldı. ⇒ The compiler was removed.
+Kod bu kart için hatasız derlendi. ⇒ The code compiled for this board without errors.
+Kod karta yüklendi, kart çalışıyor. ⇒ The code is on the board and running.
+Program belleğinin %{}'i dolu. ⇒ {}% of program memory is used.
+İşlem durduruldu. ⇒ Stopped.
+Kod gerçek kart için derlenemedi: {} hata. ⇒ The code did not compile for the real board: {} errors.
+İşlem tamamlanamadı. ⇒ The operation could not be completed.
+Karta yüklemek için devreye bir kart ekle. ⇒ Add a board to the circuit to upload code.
+Raspberry Pi bir bilgisayardır: kodu .py dosyası olarak kaydedip kartın kendisinde çalıştır. ⇒ A Raspberry Pi is a computer: save the code as a .py file and run it on the board itself.
+MicroPython kodu buradan yüklenemez. Kodu Thonny programıyla karta kaydet ya da Arduino C++ olarak yaz. ⇒ MicroPython code cannot be uploaded from here. Save it to the board with Thonny or write it in Arduino C++.
+Kodu indir ⇒ Download code
+Karta doğrudan yükleme masaüstü uygulamasında çalışır. Buradan kodu indirip Arduino IDE ile yükleyebilirsin. ⇒ Direct upload works in the desktop app. Here you can download the code and upload it with the Arduino IDE.
+.ino dosyasını indir ⇒ Download .ino file
+.ino indir ⇒ Get .ino
+Kart ⇒ Board
+Kart türü ⇒ Board type
+Derleyici ⇒ Compiler
+Denetleniyor… ⇒ Checking…
+Kurulu ⇒ Installed
+Kaldır ⇒ Remove
+Bir kez kurulur, yalnız bu kart ailesi iner. Yaklaşık {} indirilir, diskte {} kadar yer kaplar. ⇒ Installed once, only for this board family. Downloads about {} and takes about {} of disk space.
+{} · {} boş ⇒ {} · {} free
+Kur ⇒ Install
+Yer seç… ⇒ Choose location…
+Bu diskte yer yetersiz, başka bir yer seç. ⇒ Not enough space on this disk, choose another location.
+Bağlantı ⇒ Connection
+ST-Link programlayıcıyı karta ve bilgisayara bağla. ⇒ Connect the ST-Link programmer to the board and the computer.
+Bağlantı noktası ⇒ Port
+Seç ⇒ Select
+Kartı USB ile bağla. Bağlıysa ama görünmüyorsa veri taşıyan bir kablo dene; CH340 ya da CP210x sürücüsü de gerekebilir. ⇒ Connect the board over USB. If it is connected but not listed, try a cable that carries data; you may also need the CH340 or CP210x driver.
+Yalnız derle ⇒ Compile only
+Kartı bağlamadan, kodun gerçek kart için derlenip derlenmediğini sınar ⇒ Checks whether the code compiles for the real board, without connecting it
+Yükleme ⇒ Upload
+Gerçek kartın seri monitörü ⇒ Real board serial monitor
+Hız ⇒ Speed
+Bağlantıyı kes ⇒ Disconnect
+Bağlan ⇒ Connect
+Temizle ⇒ Clear
+Gerçek karta gönder ⇒ Send to the real board
+Hazırlanıyor ⇒ Preparing
+Hazırlanıyor · %{} ⇒ Preparing · {}%
+{} · %{} ⇒ {} · {}%
+satır {} ⇒ line {}
+Karttan veri bekleniyor. ⇒ Waiting for data from the board.
+Bağlan'a basınca karttan gelen yazılar burada görünür. ⇒ Press Connect to see the text sent by the board here.
+Derleyicinin çıktısı burada görünür. ⇒ The compiler output appears here.
+Ölçmek istediğin kabloya veya pine sağ tıkla; en çok 4 kanal eklenir. ⇒ Right-click the wire or pin you want to measure; up to 4 channels.
+Ekrandaki süre ⇒ Time on screen
+Tetikle ⇒ Trigger
+İlk kanalın yükselen kenarında sabitler, dalga ekranda kaymaz ⇒ Locks to the rising edge of the first channel so the wave stands still
+Dondur ⇒ Freeze
+Ekranı dondurur, simülasyon sürer ⇒ Freezes the screen, the simulation keeps running
+En düşük {} V, en yüksek {} V, ortalama {} V, etkin {} V ⇒ Minimum {} V, maximum {} V, average {} V, RMS {} V
+· ort {} V ⇒ · avg {} V
+Kanalı kaldır ⇒ Remove channel
+{} indirilemedi (HTTP {}). ⇒ Could not download {} (HTTP {}).
+{} doğrulanamadı: dosya beklenenden farklı. ⇒ Could not verify {}: the file is not what was expected.
+Parçalar ⇒ Parts
+Paketler ⇒ Packs
+Parça ara ⇒ Search parts
+Kart paketi kur ⇒ Install a board pack
+"{}" bulunamadı. Kendi parçanı Devre metninde ⇒ "{}" was not found. You can define your own part in the circuit text with a
+bloğuyla tanımlayabilirsin. ⇒ block.
+Yalnızca kullanacağın kartları kur. Kurulan paketler internetsiz de çalışır. ⇒ Install only the boards you will use. Installed packs also work offline.
+Güncelle ⇒ Update
+Kuruluyor… ⇒ Installing…
+Kablo ⇒ Wire
+Sil ⇒ Delete
+{} parça seçili ⇒ {} parts selected
+Döndür ⇒ Rotate
+Çoğalt ⇒ Duplicate
+Devir ⇒ Speed
+Açı ⇒ Angle
+Parça adı ⇒ Part name
+"{}" geçerli bir değer değil ⇒ "{}" is not a valid value
+Bırak ⇒ Release
+Basılı tut ⇒ Hold
+Aç ⇒ Turn on
+Kapalı ⇒ Off
+boşta ⇒ not connected
+R tuşu döndürür ⇒ Press R to rotate
+Döndür (R) ⇒ Rotate (R)
+Çoğalt (Ctrl+D) ⇒ Duplicate (Ctrl+D)
+Sil (Del) ⇒ Delete (Del)
+Başarısız: ⇒ Failed:
+Devre metni ⇒ Circuit text
+Kod ⇒ Code
+Senaryo ⇒ Test
+Bağlantılar ⇒ Connections
+Özel kartlar ({}) ⇒ Custom boards ({})
+Özel kartlar ⇒ Custom boards
+Piyasada olmayan bir kartı ya da sensörü burada tanımla. ⇒ Define a board or sensor that is not in the list here.
+Örnek ekle ⇒ Add example
+Bu örneği kullan ⇒ Use this example
+Boş program oluştur ⇒ Create empty program
+Python programı oluştur ⇒ Create Python program
+MicroPython programı oluştur ⇒ Create MicroPython program
+Kod çalıştırmak için devreye bir kart ekle. ⇒ Add a board to the circuit to run code.
+Devrenin doğru çalıştığını kendiliğinden sınayan adımlar yaz. ⇒ Write steps that automatically check whether the circuit works.
+Senaryoyu çalıştır ⇒ Run test
+Senaryo çalıştırılamadı: ⇒ Could not run the test:
+Simülasyon ⇒ Simulation
+Simülasyon · satır {} ⇒ Simulation · line {}
+Özel kart ⇒ Custom board
+Kod · satır {} ⇒ Code · line {}
+Devre · satır {} ⇒ Circuit · line {}
+Özel kart · satır {} ⇒ Custom board · line {}
+Düzeltildi ⇒ Fixed
+Sorunlar ⇒ Problems
+Seri monitör ⇒ Serial monitor
+Ağ ⇒ Network
+Osiloskop ⇒ Oscilloscope
+Değişkenler ⇒ Variables
+Senaryo sonucu ⇒ Test result
+Paneli aç ⇒ Open panel
+Paneli küçült ⇒ Collapse panel
+Sorun bulunmadı. ⇒ No problems found.
+Senaryo sekmesinden çalıştırdığında adımların sonucu burada görünür. ⇒ When you run it from the Test tab, the result of each step appears here.
+Önce simülasyonu başlat ⇒ Start the simulation first
+Grafik ⇒ Plot
+Karta gönder ⇒ Send to the board
+Serial.print çıktısı burada görünür. ⇒ The output of Serial.print appears here.
+değer {} ⇒ value {}
+Simülasyon çalışırken programdaki değişkenlerin canlı değerleri burada görünür. ⇒ While the simulation runs, the live values of the program's variables appear here.
+{} · durdu ⇒ {} · stopped
+{} · satır {} ⇒ {} · line {}
+Ne yapmak istersin? ⇒ What would you like to do?
+Devreyi yapay zekâya yazdır ⇒ Let an AI write the circuit
+Rehberi kopyalayıp yapay zekâya ver, istediğin devreyi anlat. Gelen metni buraya yapıştır; çizim, kablolama ve simülasyon hazır olur. ⇒ Copy the guide, give it to an AI and describe the circuit you want. Paste the answer here and the drawing, wiring and simulation are ready.
+1. Rehberi kopyala ⇒ 1. Copy the guide
+2. Yanıtı yapıştır ⇒ 2. Paste the answer
+Kullanacağın kartlar ⇒ Boards you will use
+Kur · {} KB ⇒ Install · {} KB
+Örneklerden başla ⇒ Start from an example
+Örnek açılamadı ⇒ Could not open the example
+Bir pedden, geçişten ya da var olan bir yoldan başla ⇒ Start from a pad, a via or an existing trace
+{} devrede hiçbir yere bağlı değil; önce Devre sekmesinde bağla ⇒ {} is not connected to anything in the circuit; connect it in the Circuit tab first
+Tek yüzlü kartta geçiş kullanılamaz ⇒ Vias cannot be used on a single-sided board
+{} bağlantı sığmadı. Kartı büyüt ya da parçaları arala. ⇒ {} connections did not fit. Make the board larger or space the parts out.
+Bütün bağlantılar çizildi ⇒ All connections are routed
+Çizilemedi: ⇒ Could not route:
+Parçalar Devre sekmesinden silinir ⇒ Parts are deleted in the Circuit tab
+Bu değişiklik kuralı bozar: ⇒ This change breaks a rule:
+Yalnız yüzey montaj (SMD) parçalar alt yüze alınabilir. Kılıfını sağdaki kutudan değiştir. ⇒ Only surface-mount (SMD) parts can go on the bottom side. Change the package in the box on the right.
+Geçişi bir yolun üstüne koy ⇒ Place the via on a trace
+Kart hesaplanıyor, birazdan yeniden dene ⇒ The board is being calculated, try again in a moment
+Önce {} hatayı gider: {} ⇒ Fix {} errors first: {}
+Üretim dosyaları kaydedildi. Siparişten önce üreticinin önizlemesine bak. ⇒ Production files saved. Check the manufacturer's preview before you order.
+Geçiş çapı deliğinden en az 0,25 mm büyük olmalı ⇒ The via diameter must be at least 0.25 mm larger than its hole
+{} ile {} mm arası olmalı ⇒ Must be between {} and {} mm
+üst ⇒ top
+alt ⇒ bottom
+(geniş bakır alana bağlı) ⇒ (connected to the copper area)
+{} · {} (geniş bakır alana bağlı) ⇒ {} · {} (connected to the copper area)
+Yolların tamamını otomatik çizime bırakır; elle çizdiklerin silinir (Ctrl+Z geri alır) ⇒ Leaves all traces to automatic routing; hand-drawn ones are deleted (Ctrl+Z undoes it)
+Parçaları oynattıkça yollar kendiliğinden yeniden çizilir ⇒ Traces are routed again whenever you move parts
+Elle düzenleme ⇒ Manual
+Otomatik ⇒ Automatic
+Çiziliyor… ⇒ Routing…
+Eksikleri çiz ({}) ⇒ Route missing ({})
+En ⇒ Width
+Boy ⇒ Height
+Köşe yuvarlaklığı ⇒ Corner radius
+Kartı parçalara sığdır ⇒ Fit board to parts
+Köşelere M3 delik ekle ⇒ Add M3 holes to corners
+Parçaları otomatik yerleştir ⇒ Place parts automatically
+Bütün yolları sil ⇒ Delete all traces
+Kurallar ⇒ Rules
+Sinyal yolu ⇒ Signal trace
+Güç yolu ⇒ Power trace
+En az aralık ⇒ Minimum clearance
+Kenardan uzaklık ⇒ Distance to edge
+Geçiş çapı ⇒ Via diameter
+Geçiş deliği ⇒ Via hole
+Katman ⇒ Layers
+2 (üst + alt) ⇒ 2 (top + bottom)
+1 (yalnız alt) ⇒ 1 (bottom only)
+GND dolgusu ⇒ GND fill
+Yok ⇒ None
+Alt ⇒ Bottom
+Üst ⇒ Top
+İki yüz ⇒ Both sides
+Yazı ⇒ Text
+Dolgu ⇒ Fill
+Çizim ızgarası ⇒ Drawing grid
+Hesaplanamadı ⇒ Calculation failed
+Hesaplanıyor… ⇒ Calculating…
+Kurallar temiz ⇒ Rules OK
+{} hata ⇒ {} errors
+{} uyarı ⇒ {} warnings
+ve {} hata daha ⇒ and {} more errors
+Dışa aktar ⇒ Export
+Üretim dosyaları (Gerber zip) ⇒ Production files (Gerber zip)
+Evde baskı: alt yüz, 1:1 ⇒ Home etching: bottom side, 1:1
+Evde baskı: üst yüz (ayna), 1:1 ⇒ Home etching: top side (mirrored), 1:1
+Malzeme listesi ⇒ Bill of materials
+Dizgi listesi ⇒ Placement list
+PCB araçları ⇒ PCB tools
+parça taşı, yolu bük, seçip sil ⇒ move parts, bend traces, select and delete
+Yol çiz ⇒ Draw trace
+pedden başla, köşelere tıkla, hedef pedde biter ⇒ start at a pad, click corners, ends at the target pad
+Geçiş (via) ⇒ Via
+iki yüzü birleştirir; boş yere koyarsan GND olur ⇒ joins both sides; becomes GND on empty space
+Montaj deliği ⇒ Mounting hole
+3,2 mm vida deliği ⇒ 3.2 mm screw hole
+kart üstüne yazı ⇒ text on the board
+Ölç ⇒ Measure
+iki nokta arası uzaklık ⇒ distance between two points
+Üst katmanda çiz (1) ⇒ Draw on the top layer (1)
+Alt katmanda çiz (2) ⇒ Draw on the bottom layer (2)
+Tıkla: köşe · çift tık: bitir · ⇒ Click: corner · double-click: finish · 
+yüz değiştir · ⇒ change side · 
+yön · ⇒ direction · 
+geri · ⇒ back · 
+vazgeç ⇒ cancel
+Bir pede tıkla ve hedefe doğru çiz. ⇒ Click a pad and draw towards the target.
+Yol genişliği ⇒ Trace width
+Kurala göre ⇒ By rule
+{} GND bakırıdır. GND ayakları ona dört kısa kolla bağlanır, ayrıca yol gerekmez. ⇒ {} is GND copper. GND pads connect to it with four short arms, no extra trace is needed.
+Boyalı alanlar ⇒ The colored area
+Mavi alan ⇒ The blue area
+Kırmızı alan ⇒ The red area
+Yol ⇒ Trace
+Geçiş ⇒ Via
+Yol · {} ⇒ Trace · {}
+Geçiş · {} ⇒ Via · {}
+{} mm · yaklaşık {} A taşır ⇒ {} mm · carries about {} A
+Genişlik ⇒ Width
+karışık ⇒ mixed
+Tamamını seç ⇒ Select all of it
+Çift tık da seçer ⇒ Double-click also selects it
+Ağı seç ⇒ Select net
+Çap ⇒ Diameter
+Yüz ⇒ Side
+Üst yüze al ⇒ Move to top
+Alt yüze al ⇒ Move to bottom
+Kilidi aç ⇒ Unlock
+Kilitle ⇒ Lock
+Yerini göster ⇒ Show location
+{} açıldı ⇒ {} opened
+{} paketi kuruldu ⇒ {} pack installed
+Paket sunucusuna ulaşılamadı. İnternet bağlantını denetle. ⇒ Could not reach the pack server. Check your internet connection.
+Bu iki pin zaten bağlı ⇒ These two pins are already connected
+Ad harfle başlamalı ve boşluk içermemeli ⇒ A name must start with a letter and contain no spaces
+"{}" adı kullanılıyor ⇒ The name "{}" is in use
+Önce kırmızı hataları düzelt: ⇒ Fix the red errors first:
+Önce devreye parça ekle ⇒ Add parts to the circuit first
+Simülasyon başlatılamadı: ⇒ Could not start the simulation:
+Bu bilgisayarda 3B görünüm (WebGL) açılamadı. ⇒ The 3D view (WebGL) could not be opened on this computer.
+Görüntü al ⇒ Take image
+Kart çalışmıyor ya da web sunucusu açık değil. ⇒ The board is not running or its web server is not open.
+Kart 10 saniye içinde yanıt vermedi. loop() içinde server.handleClient() çağrılıyor mu? ⇒ The board did not answer within 10 seconds. Is server.handleClient() called in loop()?
+Kart bekleniyor ⇒ Waiting for the board
+Karta ulaşılamıyor ⇒ The board cannot be reached
+Hazır olunca bu sayfa kendiliğinden açılır. ⇒ This page opens by itself when the board is ready.
+Simülasyon çalışmıyor. DevreLab'da Çalıştır'a bas. ⇒ The simulation is not running. Press Run in DevreLab.
+Simülasyon duraklatıldı. DevreLab'da devam ettir. ⇒ The simulation is paused. Resume it in DevreLab.
+Kart henüz web sunucusunu başlatmadı. ⇒ The board has not started its web server yet.
+Tarayıcıda açıldı: {} ⇒ Opened in the browser: {}
+Tarayıcı açılamadı: ⇒ Could not open the browser:
+Adres geçersiz ⇒ Invalid address
+Arduino derleyici aracı indiriliyor ⇒ Downloading the Arduino compiler tool
+Arşiv açılamadı ⇒ Could not open the archive
+Bağlantı noktası bulunamadı ⇒ The port was not found
+Başka bir işlem sürüyor ⇒ Another operation is in progress
+Bilgisayar bir ev ağına bağlı değil. Telefonla aynı Wi-Fi ağına bağlan. ⇒ The computer is not on a home network. Connect it to the same Wi-Fi as the phone.
+Bu diskte yeterli yer yok. Kurulum sırasında yaklaşık {} GB gerekiyor. Başka bir disk seç. ⇒ Not enough space on this disk. The installation needs about {} GB. Choose another disk.
+Bu kart için derleyici yok ⇒ There is no compiler for this board
+Derleyici aracı başlatılamadı: {} ⇒ Could not start the compiler tool: {}
+Derleyici indiriliyor (yaklaşık {} MB) ⇒ Downloading the compiler (about {} MB)
+Diskte yer kalmadı ⇒ The disk is full
+Dosya beklenenden büyük ⇒ The file is larger than expected
+Dosya çok büyük ⇒ The file is too large
+Dosyalar açılıyor, birkaç dakika sürebilir ⇒ Unpacking files, this can take a few minutes
+Geçersiz içerik ⇒ Invalid content
+Kart dizini indiriliyor ⇒ Downloading the board index
+Kart dizini okunamadı ⇒ Could not read the board index
+Kart tanımı geçersiz ⇒ Invalid board definition
+Karta yazılıyor, kabloyu çıkarma ⇒ Writing to the board, do not unplug the cable
+Karta yükleme sürüyor ⇒ An upload is in progress
+Klasör yolu geçersiz ⇒ Invalid folder path
+Klasör yolu uygun değil, başka bir klasör seç. ⇒ The folder path is not suitable, choose another folder.
+Klasör yolunda Türkçe harf ya da özel işaret olmamalı ve yol kısa olmalı. Örnek: D:\ ⇒ The folder path must be short and contain only English letters and no special characters. Example: D:\
+Kod derleniyor (ilk seferde uzun sürebilir) ⇒ Compiling the code (the first time can take a while)
+Kod çok büyük ⇒ The code is too large
+Kütüphane adı geçersiz ⇒ Invalid library name
+Kütüphane kuruluyor: {} ⇒ Installing library: {}
+Listeler yenileniyor ⇒ Refreshing lists
+Seri bağlantı kapalı ⇒ The serial connection is closed
+Seçilen bağlantı noktası artık yok. Kabloyu denetle. ⇒ The selected port is gone. Check the cable.
+Var olan kurulum genişletiliyor ⇒ Extending the existing installation
+Yalnızca http ve https desteklenir ⇒ Only http and https are supported
+Yanıt çok büyük (2 MB üstü) ⇒ The response is too large (over 2 MB)
+İstek çok büyük (2 MB üstü) ⇒ The request is too large (over 2 MB)
+Yönlendirme adresi geçersiz ⇒ Invalid redirect address
+Yöntem geçersiz ⇒ Invalid method
+Zaman aşımı ⇒ Timed out
+{} açılamadı: {} ⇒ Could not open {}: {}
+{} başka bir programda açık. Arduino IDE gibi programları kapat. ⇒ {} is open in another program. Close programs such as the Arduino IDE.
+Önce bu kartın derleyicisini kur. ⇒ Install the compiler for this board first.
+İndirilemedi. İnternet bağlantını denetle. ⇒ The download failed. Check your internet connection.
+İndirilen araç doğrulanamadı, kurulmadı. ⇒ The downloaded tool could not be verified and was not installed.
+İndirme yarıda kesildi, yeniden dene. ⇒ The download was interrupted, try again.
+Ek Sensörler ⇒ More Sensors
+Deneyap Kart ailesi ⇒ Deneyap Kart family
+10k NTC ve 10k dirençli gerilim bölücü. Sıcaklık arttıkça çıkış düşer. ⇒ Voltage divider with a 10k NTC and 10k resistor. The output falls as temperature rises.
+30 cm içinde engel varsa OUT LOW olur. ⇒ OUT goes LOW if there is an obstacle within 30 cm.
+32 bit işlemcili, Wi-Fi'li yeni Uno. Pin başına en fazla 8 mA ⇒ New Uno with a 32-bit processor and Wi-Fi. 8 mA per pin at most
+45 derecenin üstünde konum değiştirir. ⇒ Changes state above 45 degrees.
+ARM Cortex-M3, 72 MHz. LED'i PC13'te ve ters çalışır (LOW = yanar) ⇒ ARM Cortex-M3, 72 MHz. LED on PC13, active low (LOW = on)
+ARM Cortex-M4F, 100 MHz. LED'i PC13'te ve ters çalışır (LOW = yanar) ⇒ ARM Cortex-M4F, 100 MHz. LED on PC13, active low (LOW = on)
+ATmega2560, bol pinli kart ⇒ ATmega2560, board with many pins
+ATmega328P, breadboard dostu ⇒ ATmega328P, breadboard friendly
+ATmega328P, en yaygın başlangıç kartı ⇒ ATmega328P, the most common starter board
+Alev, ses, engel, çizgi, yağmur, gaz, ışık, dokunmatik, nabız, pH ve benzeri modüller ⇒ Flame, sound, obstacle, line, rain, gas, light, touch, pulse, pH and similar modules
+Alevin kızılötesi ışığını görür. Alev varken DO LOW olur. ⇒ Sees the infrared light of a flame. DO goes LOW when there is a flame.
+Bastıkça çıkış artar. ⇒ The output rises as you press.
+Blue Pill (F103) ve Black Pill (F411) ⇒ Blue Pill (F103) and Black Pill (F411)
+Büküldükçe çıkış düşer. ⇒ The output falls as it bends.
+CO2, amonyak, duman. Isınması gerekir, çok akım çeker. ⇒ CO2, ammonia, smoke. Needs to warm up and draws a lot of current.
+Dokununca SIG HIGH olur. ⇒ SIG goes HIGH when touched.
+Doğalgaz arttıkça AO gerilimi yükselir. Gerçekte 24 saat ön ısıtma ister. ⇒ The AO voltage rises with natural gas. The real one needs 24 hours of preheating.
+Duvar arkasından bile hareket algılar. ⇒ Detects motion even through walls.
+ESP32, ESP32-S3, ESP32-C3 ve ESP8266 ⇒ ESP32, ESP32-S3, ESP32-C3 and ESP8266
+ESP32-C3 tabanlı küçük Deneyap Kart ⇒ Small Deneyap Kart based on ESP32-C3
+ESP32-S2 tabanlı Deneyap Mini ⇒ Deneyap Mini based on ESP32-S2
+ESP32-S2 tabanlı Deneyap Mini, 2. sürüm ⇒ Deneyap Mini based on ESP32-S2, version 2
+ESP32-S3 tabanlı Deneyap Kart ⇒ Deneyap Kart based on ESP32-S3
+En hızlı Raspberry Pi. Analog girişi yoktur ⇒ The fastest Raspberry Pi. No analog inputs
+Gaz arttıkça AO gerilimi yükselir. ⇒ The AO voltage rises with gas.
+Her UV indeksi için 0,1 V. ⇒ 0.1 V per UV index.
+Her kalp atışında çıkışta tepe oluşur. ⇒ The output peaks on every heartbeat.
+Islandıkça AO düşer. ⇒ AO falls as it gets wet.
+Işık arttıkça AO düşer; DO karanlıkta HIGH olur. ⇒ AO falls as light increases; DO is HIGH in the dark.
+Kapı kapalıyken OUT LOW, açılınca HIGH olur. ⇒ OUT is LOW while the door is closed and HIGH when it opens.
+Karbonmonoksit gazı. ⇒ Carbon monoxide gas.
+Küçük boy, Wi-Fi'li Raspberry Pi ⇒ Small Raspberry Pi with Wi-Fi
+Kırmızı lazer. Göze tutma. ⇒ Red laser. Do not point it at eyes.
+Linux çalıştıran mini bilgisayar. Analog girişi yoktur ⇒ Mini computer running Linux. No analog inputs
+Mıknatıs yaklaşınca OUT LOW olur. ⇒ OUT goes LOW near a magnet.
+Mıknatıs yokken VCC/2; kutba göre artar ya da azalır. ⇒ VCC/2 without a magnet; rises or falls with the pole.
+Nefesteki alkol. ⇒ Alcohol in breath.
+Parmak ucu kadar Wi-Fi kartı. LED'i GPIO8'de ve ters çalışır ⇒ Fingertip-sized Wi-Fi board. LED on GPIO8, active low
+Paslanmaz. Nem arttıkça gerilim düşer. ⇒ Does not corrode. The voltage falls as moisture rises.
+Pi 4, Pi 5 ve Zero 2 W. Python (gpiozero, RPi.GPIO) ile programlanır ⇒ Pi 4, Pi 5 and Zero 2 W. Programmed in Python (gpiozero, RPi.GPIO)
+Pico ve Wi-Fi'li Pico W ⇒ Pico and Pico W with Wi-Fi
+RP2040 çift çekirdekli kart ⇒ Dual-core RP2040 board
+Sarsıntıda DO hızla açılıp kapanır. ⇒ DO switches rapidly when shaken.
+Ses dalgasını besleme geriliminin yarısı çevresinde verir. ⇒ Outputs the sound wave around half of the supply voltage.
+Ses şiddeti. Gürültüde DO LOW olur, AO dalgalanır. ⇒ Sound level. In noise DO goes LOW and AO fluctuates.
+Siyah çizgide DO HIGH, beyaz zeminde LOW. ⇒ DO is HIGH on a black line and LOW on white.
+Su bulandıkça gerilim düşer. ⇒ The voltage falls as the water gets cloudy.
+Su yükseldikçe çıkış artar. ⇒ The output rises with the water level.
+Sudaki çözünmüş madde. ⇒ Dissolved solids in water.
+Sıfır akımda VCC/2, amper başına 185 mV. Akım sürgüyle verilir. ⇒ VCC/2 at zero current, 185 mV per ampere. The current is set with the slider.
+Uzaklaştıkça gerilim eğri biçimde düşer. ⇒ The voltage falls in a curve with distance.
+VIN gerilimini 5e böler. Ölçülen devreyle GND ortak olmalı. ⇒ Divides VIN by 5. GND must be shared with the measured circuit.
+Wi-Fi'li Pico. Dahili LED kablosuz çipe bağlıdır ⇒ Pico with Wi-Fi. The built-in LED is connected to the wireless chip
+WiFi'li ekonomik kart ⇒ Low-cost board with WiFi
+WiFi/Bluetooth'lu yaygın ESP32 kartı ⇒ Common ESP32 board with WiFi/Bluetooth
+Yapay zekâ komutlu çift çekirdek, USB destekli ESP32 ⇒ Dual-core ESP32 with AI instructions and USB
+Yerli ESP32 geliştirme kartı (IMU, mikrofon ve RGB LED'li ilk sürüm) ⇒ Turkish ESP32 development board (first version with IMU, microphone and RGB LED)
+Yerli ESP32 geliştirme kartı, 1A sürümü ⇒ Turkish ESP32 development board, version 1A
+Yerli kartlar: Kart, 1A, 1A v2, G, Mini, Mini v2 ⇒ Turkish boards: Kart, 1A, 1A v2, G, Mini, Mini v2
+pH 7 iken 2,5 V; asitte yükselir. ⇒ 2.5 V at pH 7; rises in acid.
+Çizgi izleyen robot için. Çizginin altındaki kanal HIGH olur. ⇒ For line-following robots. The channel over the line goes HIGH.
+5 Kanal Çizgi Sensörü ⇒ 5-Channel Line Sensor
+Akım Sensörü ACS712 (benzetim) ⇒ Current Sensor ACS712 (simulated)
+Alev Sensörü (KY-026) ⇒ Flame Sensor (KY-026)
+Analog Hall Sensörü (49E) ⇒ Analog Hall Sensor (49E)
+Bulanıklık Sensörü ⇒ Turbidity Sensor
+Dokunmatik Düğme (TTP223) ⇒ Touch Button (TTP223)
+Esneklik (Flex) Sensörü ⇒ Flex Sensor
+Eğim Anahtarı (SW-520D) ⇒ Tilt Switch (SW-520D)
+Gerilim Ölçme Modülü (0-25 V) ⇒ Voltage Sensor Module (0-25 V)
+Hall (Manyetik) Sensör ⇒ Hall (Magnetic) Sensor
+Işık Sensörü Modülü (LDR) ⇒ Light Sensor Module (LDR)
+Kapasitif Toprak Nem Sensörü ⇒ Capacitive Soil Moisture Sensor
+Kuvvet Sensörü (FSR) ⇒ Force Sensor (FSR)
+Kızılötesi Engel Sensörü ⇒ Infrared Obstacle Sensor
+Lazer Modülü (KY-008) ⇒ Laser Module (KY-008)
+MQ-135 Hava Kalitesi ⇒ MQ-135 Air Quality
+MQ-3 Alkol Sensörü ⇒ MQ-3 Alcohol Sensor
+MQ-4 Doğalgaz (Metan) ⇒ MQ-4 Natural Gas (Methane)
+MQ-7 Karbonmonoksit ⇒ MQ-7 Carbon Monoxide
+MQ-9 Karbonmonoksit ve Yanıcı Gaz ⇒ MQ-9 Carbon Monoxide and Flammable Gas
+Manyetik Kapı Sensörü Modülü ⇒ Magnetic Door Sensor Module
+Mikrodalga Hareket (RCWL-0516) ⇒ Microwave Motion (RCWL-0516)
+Mikrofon Modülü (MAX4466) ⇒ Microphone Module (MAX4466)
+NTC Sıcaklık Modülü ⇒ NTC Temperature Module
+Nabız Sensörü ⇒ Pulse Sensor
+Ses Sensörü (KY-038) ⇒ Sound Sensor (KY-038)
+Sharp Kızılötesi Mesafe (10-80 cm) ⇒ Sharp Infrared Distance (10-80 cm)
+Su Seviye Sensörü ⇒ Water Level Sensor
+TDS Su Kalitesi ⇒ TDS Water Quality
+Titreşim Sensörü (SW-420) ⇒ Vibration Sensor (SW-420)
+UV Sensörü (GUVA-S12SD) ⇒ UV Sensor (GUVA-S12SD)
+Yağmur Sensörü ⇒ Rain Sensor
+pH Sensörü ⇒ pH Sensor
+Çizgi Sensörü (TCRT5000) ⇒ Line Sensor (TCRT5000)
+atım/dk ⇒ bpm
+Referans;Adet;Parça;Değer;Kılıf ⇒ Reference;Quantity;Part;Value;Package
+Dil ⇒ Language
+Yerleşim ⇒ Layout
+Kullanmadan önce tanımla. Örnek: int ⇒ Define it before use. Example: int
+void türünde değişken olmaz. ⇒ A variable cannot be of type void.
+{}() void türünde, değer döndüremez. ⇒ {}() is void and cannot return a value.
+void setup() işlevi yok. ⇒ There is no void setup() function.
+void loop() işlevi yok. ⇒ There is no void loop() function.
+Boş bile olsa ekle: void loop() { } ⇒ Add it even if it is empty: void loop() { }
+Boş bile olsa ekle: void setup() { } ⇒ Add it even if it is empty: void setup() { }
+Her parametrenin türünü yaz: void f(int x) ⇒ Write the type of every parameter: void f(int x)
+Bu satırı setup() ya da loop() içine taşı; işlev tanımıysa önüne void yaz. ⇒ Move this line into setup() or loop(); if it is a function definition, put void in front of it.
+USB aygıtı ⇒ USB device
+Aşağıdaki DevreLab projesinde şu sorunlar var: ⇒ The DevreLab project below has these problems:
+Öneri: ⇒ Suggestion:
+- Sorun görünmüyor, geliştirme öner. ⇒ - No problems found, suggest improvements.
+Düzeltilmiş dosyanın tamamını ver. ⇒ Give me the complete corrected file.
+{}% hız ⇒ {}% speed
+Özel kartlar{} ⇒ Custom boards{}
+İngilizce sözlük yüklenemedi ⇒ Could not load the English dictionary
+hata ⇒ error
+uyarı ⇒ warning
+uyari ⇒ warning
+bilgi ⇒ note
+{} arka ışığı ⇒ {} backlight
+arka ışığı ⇒ backlight
+Devre projesi ⇒ Circuit project
+durdu ⇒ stopped
+devre ⇒ circuit
+ort {} V ⇒ avg {} V

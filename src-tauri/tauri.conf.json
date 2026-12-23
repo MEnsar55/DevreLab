@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DevreLab",
+  "version": "../package.json",
+  "identifier": "app.devrelab.masaustu",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: ipc: http://ipc.localhost; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "dangerousDisableAssetCspModification": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "DevreLab",
+    "shortDescription": "Devreni yaz, çizilsin, çalışsın, üretilsin.",
+    "icon": ["icons/icon.ico", "icons/128x128.png"],
+    "fileAssociations": [{ "ext": ["devre"], "name": "DevreLab projesi", "role": "Editor" }],
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["Turkish", "English"], "displayLanguageSelector": false } }
+  }
+}

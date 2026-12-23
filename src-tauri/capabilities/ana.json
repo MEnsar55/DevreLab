@@ -1,0 +1,1 @@
+{ "identifier": "ana", "description": "Arayüz yalnızca açılan dosya olayını dinler; diğer her şey src/main.rs içindeki komutlardır", "windows": ["ana"], "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"] }

@@ -1,0 +1,104 @@
+# DevreLab
+
+Devreni metinle yaz; çizilsin, kablolansın, çalışsın, test edilsin, PCB'si üretilsin.
+
+```devre
+uno = arduino-uno
+r1 = direnc 220
+led1 = led kirmizi
+
+uno.13 > r1 > led1 > uno.GND
+```
+
+Bağlantı işareti `>`; eski `->` ve `→` de okunur.
+
+## Başlatma
+
+**Masaüstü (Windows 10/11):** `DevreLab-Kurulum-….exe` dosyasını çalıştır (depoda bulunmaz; aşağıdaki komutla `kurulum` klasöründe oluşur). Yönetici izni ve Node.js gerekmez. `.devre` uzantılı projeler çift tıklayınca açılır; `.md` ile içeriği aynıdır. Program imzasız olduğu için Windows SmartScreen uyarısı çıkabilir. Windows'un kendi WebView2 bileşenini kullanır; eksikse kurulum indirir.
+
+Kurulum dosyasını yeniden üretmek için Node.js, [Rust](https://rustup.rs) ve Visual Studio C++ Derleme Araçları gerekir: `npm install`, `npm run kurulum`.
+
+**Tarayıcı:** `DevreLab.bat` (Node.js gerekir). Geliştirme: `npm run dev`. Masaüstü ve tarayıcı sürümleri verilerini ayrı saklar; projeyi dosya olarak kaydedip diğerinde aç.
+
+## Dil
+
+Sağ üstteki **EN / TR** düğmesi arayüzü değiştirir; ilk açılışta bilgisayarın dili kullanılır. Devre metni, senaryo ve kart tanımları iki dilde de yazılabilir (`direnc` ya da `resistor`, `kontrol led1 yanıyor` ya da `check led1 on`), dosyalar her iki dilde açılır.
+
+Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/core/en.txt` dosyasına `Türkçe ⇒ İngilizce` satırı olarak yaz; eksik kalırsa `npm test` hangisi olduğunu söyler. Devre dilinin sözcükleri `src/core/ingilizce.ts` içindedir. İngilizce ekran denetimi: `node scripts/dil.mjs`.
+
+## Yapay zekâ ile kullanım
+
+1. Uygulamada **Yapay zekâ → Rehberi kopyala** (dosya hâli: `docs/YAPAY_ZEKA_REHBERI.md`).
+2. Rehberi yapay zekâya ver, istediğin devreyi anlat.
+3. Gelen `.md` dosyasını uygulamaya sürükle ya da **Yanıtı panodan yapıştır**.
+4. Sorun çıkarsa **Projeyi sorunlarıyla kopyala** ile yapay zekâya geri ver.
+
+## Neler var
+
+| Bölüm | Kapsam |
+|---|---|
+| Devre dili | Zincir, liste, toplu bağlantı, hat; satır numaralı hata ve öneri |
+| Otomatik çizim | Yerleştirme ve birbirinin üstüne binmeyen dik açılı kablolar, otomatik şema |
+| Devre çözücü | Düğüm analizi + Newton; diyot, transistör, MOSFET, op-amp, 555, motor, RC/RL |
+| Kod | Derleyici kurmadan Arduino C++; 16/32 bit davranışı, kesme, PWM, I2C, seri haberleşme |
+| Python | Raspberry Pi'de gpiozero/RPi.GPIO, ESP32 ve Pico'da MicroPython |
+| Wi-Fi | HTTP istekleri (isteğe bağlı gerçek internet), kartın web sayfası uygulama içinde, ArduinoJson |
+| Denetim | Kısa devre, dirençsiz LED, aşırı akım/gerilim, ortak GND, dizi taşması…; bir kısmı tek tıkla düzelir |
+| Senaryo | Devreyi kendiliğinden sınayan testler |
+| Ölçüm | Osiloskop, seri çizici, canlı değişkenler, kablo gerilimleri |
+| Gerçek kart | USB'den tek tuşla yükleme (Arduino, ESP32/8266, Deneyap, Pico; STM32 için ST-Link), Türkçe derleme hataları, gerçek seri monitör |
+| PCB | Otomatik yerleşim ve yol, elle çizim (canlı kural denetimiyle), SMD, toprak dolgusu, yazı, montaj deliği; Gerber, delik, malzeme ve dizgi listesi, evde baskı |
+| 3B | Devre ve PCB, simülasyonla birlikte canlı |
+
+## Gerçek karta yükleme
+
+**Karta yükle** sekmesi masaüstü sürümünde çalışır (`src-tauri/src/kart.rs`, kart eşlemeleri `src/core/yukle.ts`). Derleyici uygulamayla gelmez: ilk kullanımda Arduino'nun resmî `arduino-cli` aracı (sabit sürüm, SHA-256 ile doğrulanır) ve yalnız seçilen kart ailesi iner.
+
+- ESP32'nin resmî dizini 11 çipin dosyalarını birlikte kurar (yaklaşık 2,4 GB). DevreLab dizinden kullanılmayan çip ve hata ayıklama araçlarını çıkarıp yaklaşık 0,6 GB indirir. Kalan dosyaların adresi ve doğrulama özeti değişmez.
+- Derleyiciler Türkçe harfli klasörlerde çalışmadığı için kurulum yeri buna göre seçilir ve değiştirilebilir (`…\DevreLab-Araclar`). O klasörü silmek her şeyi kaldırır.
+- Kodun kullandığı kütüphaneler Arduino kütüphane listesinden kendiliğinden kurulur.
+- MicroPython ve Raspberry Pi kodları buradan yüklenmez.
+
+## Paketler ve sunucu
+
+Kartlar `public/paketler/*.md` dosyalarıdır ve kullanıcı istedikçe iner. Yeni paket eklemek için dosyayı koyup `npm run paketler` çalıştır. Sunucu sıradan bir statik sitedir; `.github/workflows/yayin.yml` elle başlatılınca GitHub Pages'e ücretsiz yayınlar. Başka bir adres için derlemede `VITE_PAKET_URL` ver.
+
+Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://github.com/deneyapkart/fritzing-parts) deposundan, GPIO eşlemesi [arduino-esp32](https://github.com/espressif/arduino-esp32) çekirdeğinden alınmıştır.
+
+## Bilinen sınırlar
+
+- Kod, işlemci komutu düzeyinde değil dil düzeyinde çalıştırılır; mikrosaniyelik zamanlama yaklaşıktır.
+- `template`, `std::vector`, FreeRTOS ve listede olmayan kütüphaneler desteklenmez. Python tarafında numpy, asyncio, threading, socket ve dosya işlemleri yoktur.
+- Wi-Fi yalnızca HTTP içindir; MQTT, WebSocket ve Bluetooth yoktur. Raspberry Pi'nin Linux'u değil, GPIO kullanan Python programları benzetilir.
+- Sensör kütüphaneleri (BME280, MPU6050, RTClib, HX711, IRremote, INA219, PCA9685…) gerçek arayüzleriyle yeniden yazılmıştır; en sık kullanılan işlevleri içerir. ACS712 akımı devreden değil sürgüden alır.
+- `tests/dogruluk.test.ts` RC, RLC, 555, bölücü ve op-amp sonuçlarını formülle karşılaştırır (sapma %1'in altında). Diyot ve transistör değerleri tipiktir; parçadan parçaya değişir.
+- Mega'nın çift sıralı yan başlığında iç sıranın kabloları dış pinlerin üstünden geçer.
+- Mega, ESP32 DevKit ve NodeMCU'nun PCB pin aralıkları üreticiye göre değişir; üretimden önce elindeki kartla ölç.
+- Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
+
+## Kartların internet erişimi
+
+Varsayılan olarak kapalıdır ve her yeni projede yeniden kapanır. Ağ sekmesinden açılınca istekler, masaüstü uygulamasında ya da `DevreLab.bat` ile çalışırken bilgisayardaki küçük bir köprüden (masaüstünde `src-tauri/src/ag.rs`, tarayıcıda `scripts/ag.mjs`) geçer. Köprü yalnızca uygulamanın kendisinden istek kabul eder, ev ağındaki cihazlara ve bu bilgisayara erişmez. Uygulama bir web sitesinde yayınlanırsa köprü yoktur; yalnız tarayıcı erişimine izin veren adresler çalışır.
+
+Kart bir web sayfası sunuyorsa **Ağ → Tarayıcıda aç** ile Chrome, Edge gibi gerçek bir tarayıcıda açılır (masaüstü sürümü, `http://kart.localhost:8042`). Sayfaya yalnızca bu bilgisayardan erişilir, simülasyon durunca kapanır. **Telefonda aç** dersen aynı sayfa ev ağına da açılır: QR koddaki rastgele anahtarı bilmeyen giremez, kapatınca ya da program bitince erişim sona erer. Kart hem kendi ağını kurabilir (`WiFi.softAP`) hem var olan bir ağa bağlanabilir (`WiFi.begin`).
+
+## Neden TypeScript?
+
+`node scripts/olcum.mts` ile ölçüldü: tipik devrede 1 saniyelik simülasyon yaklaşık 85 ms, 61 parçalı devrede 475 ms sürer (AVR komut süreleri gerçeğe yaklaştırıldığı için `loop()` daha çok döner). Darboğaz dil değil algoritmaydı; seyrek matris çözümü en ağır durumu 4 kat hızlandırdı. İleride yüzlerce düğümlü devreler gerekirse yalnızca `src/core/sim/solver.ts` WebAssembly'ye taşınabilir, geri kalan değişmez.
+
+## Yapı
+
+`src/core` arayüzden bağımsız çekirdek (dil, yerleşim, çözücü, derleyici, PCB), `src/ui` arayüz, `src-tauri` masaüstü penceresi (Tauri; kullanıcı istemedikçe sunucu ve açık port yok), `tests` birim ve uçtan uca testler, `scripts/tauri.mjs` ve `scripts/tarayici.mjs` masaüstü testleri ile `scripts/karttest.mjs` (yükleme ve telefon; önce `npm run deneme-derle`), `scripts/etkilesim.mjs` gerçek tarayıcı testleri.
+
+## Yol haritası
+
+1. HEX yükleme ve komut düzeyinde AVR benzetimi (avr8js)
+2. KiCad'e aktarma
+3. Parça paketleri: daha çok sensör, sürücü ve Deneyap modülleri
+4. Ağ üzerinden paylaşma ve ortak düzenleme
+
+## Lisans
+
+DevreLab'ı kendi bilgisayarında ücretsiz kullanabilir, kodunu inceleyebilirsin; yaptığın devreler senindir. Uygulamanın kopyasını ya da değiştirilmiş hâlini yayınlamak için önceden yazılı izin gerekir. Ticari ürüne dönüştürmek yalnızca hak sahibiyle birlikte, yazılı anlaşmayla mümkündür. Tam metin: [LICENSE](LICENSE). İzin için: [@MEnsar55](https://github.com/MEnsar55).
+
+**English:** Free to use on your own computers. Publishing a copy or a modified version requires prior written permission, and commercial products are possible only together with the copyright holder. See [LICENSE](LICENSE).

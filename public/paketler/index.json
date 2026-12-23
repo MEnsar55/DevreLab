@@ -1,0 +1,506 @@
+{
+ "surum": 1,
+ "paketler": [
+  {
+   "id": "arduino",
+   "ad": "Arduino",
+   "surum": "1.1.0",
+   "aciklama": "Uno R3, Uno R4 WiFi, Nano, Mega 2560",
+   "dosya": "arduino.md",
+   "boyut": 1374,
+   "sha256": "7b849828ea8b738f145b17a0955525ee4560e6b902f24bd7ea61caa10f7efe70",
+   "parcalar": [
+    {
+     "id": "arduino-nano",
+     "ad": "Arduino Nano",
+     "takma": [
+      "nano"
+     ]
+    },
+    {
+     "id": "arduino-uno",
+     "ad": "Arduino Uno R3",
+     "takma": [
+      "uno",
+      "arduino"
+     ]
+    },
+    {
+     "id": "arduino-mega",
+     "ad": "Arduino Mega 2560",
+     "takma": [
+      "mega"
+     ]
+    },
+    {
+     "id": "arduino-uno-r4",
+     "ad": "Arduino Uno R4 WiFi",
+     "takma": [
+      "uno-r4",
+      "unor4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deneyap",
+   "ad": "Deneyap Kart ailesi",
+   "surum": "1.0.0",
+   "aciklama": "Yerli kartlar: Kart, 1A, 1A v2, G, Mini, Mini v2",
+   "dosya": "deneyap.md",
+   "boyut": 2774,
+   "sha256": "8953c0c8b2a255d27182f7c24d585c8891997f617ca7a937df3f1808b31d83d0",
+   "parcalar": [
+    {
+     "id": "deneyap-kart",
+     "ad": "Deneyap Kart",
+     "takma": [
+      "deneyap"
+     ]
+    },
+    {
+     "id": "deneyap-kart-1a",
+     "ad": "Deneyap Kart 1A",
+     "takma": [
+      "deneyap1a"
+     ]
+    },
+    {
+     "id": "deneyap-kart-1a-v2",
+     "ad": "Deneyap Kart 1A v2",
+     "takma": [
+      "deneyap1av2"
+     ]
+    },
+    {
+     "id": "deneyap-kart-g",
+     "ad": "Deneyap Kart G",
+     "takma": [
+      "deneyapg"
+     ]
+    },
+    {
+     "id": "deneyap-mini",
+     "ad": "Deneyap Mini",
+     "takma": [
+      "deneyapmini"
+     ]
+    },
+    {
+     "id": "deneyap-mini-v2",
+     "ad": "Deneyap Mini v2",
+     "takma": [
+      "deneyapminiv2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "esp",
+   "ad": "Espressif ESP",
+   "surum": "1.1.0",
+   "aciklama": "ESP32, ESP32-S3, ESP32-C3 ve ESP8266",
+   "dosya": "esp.md",
+   "boyut": 1856,
+   "sha256": "1e0457f433c004548bc078c88f27989af29c0bc902b23248ab69ff8fd97e0fcc",
+   "parcalar": [
+    {
+     "id": "esp32-devkit",
+     "ad": "ESP32 DevKit V1 (30 pin)",
+     "takma": [
+      "esp32",
+      "esp32dev"
+     ]
+    },
+    {
+     "id": "esp8266-nodemcu",
+     "ad": "NodeMCU ESP8266",
+     "takma": [
+      "nodemcu",
+      "esp8266"
+     ]
+    },
+    {
+     "id": "esp32-s3-devkit",
+     "ad": "ESP32-S3 DevKitC-1",
+     "takma": [
+      "esp32s3",
+      "esp32-s3"
+     ]
+    },
+    {
+     "id": "esp32-c3-supermini",
+     "ad": "ESP32-C3 SuperMini",
+     "takma": [
+      "esp32c3",
+      "esp32-c3",
+      "supermini"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pico",
+   "ad": "Raspberry Pi Pico",
+   "surum": "1.1.0",
+   "aciklama": "Pico ve Wi-Fi'li Pico W",
+   "dosya": "pico.md",
+   "boyut": 1077,
+   "sha256": "718e3e8b71034f48d6edd0b0444b9d7d72ec8a916fbe2a566535dbc403727a6b",
+   "parcalar": [
+    {
+     "id": "raspberry-pico",
+     "ad": "Raspberry Pi Pico",
+     "takma": [
+      "pico"
+     ]
+    },
+    {
+     "id": "raspberry-pico-w",
+     "ad": "Raspberry Pi Pico W",
+     "takma": [
+      "picow",
+      "pico-w"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "raspberrypi",
+   "ad": "Raspberry Pi",
+   "surum": "1.0.0",
+   "aciklama": "Pi 4, Pi 5 ve Zero 2 W. Python (gpiozero, RPi.GPIO) ile programlanır",
+   "dosya": "raspberrypi.md",
+   "boyut": 679,
+   "sha256": "509a28343954294f3a1cffdc9e52d37b67c336d3f53b13eae91b2239d5e1faac",
+   "parcalar": [
+    {
+     "id": "raspberry-pi-4",
+     "ad": "Raspberry Pi 4",
+     "takma": [
+      "rpi4",
+      "raspberry-pi",
+      "rpi",
+      "pi4"
+     ]
+    },
+    {
+     "id": "raspberry-pi-5",
+     "ad": "Raspberry Pi 5",
+     "takma": [
+      "rpi5",
+      "pi5"
+     ]
+    },
+    {
+     "id": "raspberry-pi-zero2w",
+     "ad": "Raspberry Pi Zero 2 W",
+     "takma": [
+      "rpizero",
+      "pizero",
+      "raspberry-pi-zero"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sensorler",
+   "ad": "Ek Sensörler",
+   "surum": "1.1.0",
+   "aciklama": "Alev, ses, engel, çizgi, yağmur, gaz, ışık, dokunmatik, nabız, pH ve benzeri modüller",
+   "dosya": "sensorler.md",
+   "boyut": 9195,
+   "sha256": "2de4f08addcffb2307a1d97f4d4324008097a191ebb3b8e01563c10d4e174dc4",
+   "parcalar": [
+    {
+     "id": "alev-sensoru",
+     "ad": "Alev Sensörü (KY-026)",
+     "takma": [
+      "ky-026",
+      "flame"
+     ]
+    },
+    {
+     "id": "ses-sensoru",
+     "ad": "Ses Sensörü (KY-038)",
+     "takma": [
+      "ky-038",
+      "mikrofon",
+      "sound"
+     ]
+    },
+    {
+     "id": "engel-sensoru",
+     "ad": "Kızılötesi Engel Sensörü",
+     "takma": [
+      "fc-51",
+      "ir-engel"
+     ]
+    },
+    {
+     "id": "cizgi-sensoru",
+     "ad": "Çizgi Sensörü (TCRT5000)",
+     "takma": [
+      "tcrt5000",
+      "line"
+     ]
+    },
+    {
+     "id": "cizgi-sensoru-5",
+     "ad": "5 Kanal Çizgi Sensörü",
+     "takma": [
+      "qtr-5",
+      "cizgi5"
+     ]
+    },
+    {
+     "id": "yagmur-sensoru",
+     "ad": "Yağmur Sensörü",
+     "takma": [
+      "rain"
+     ]
+    },
+    {
+     "id": "su-seviye",
+     "ad": "Su Seviye Sensörü",
+     "takma": [
+      "water-level"
+     ]
+    },
+    {
+     "id": "hall-sensoru",
+     "ad": "Hall (Manyetik) Sensör",
+     "takma": [
+      "a3144",
+      "ky-003"
+     ]
+    },
+    {
+     "id": "titresim-sensoru",
+     "ad": "Titreşim Sensörü (SW-420)",
+     "takma": [
+      "sw-420",
+      "vibration"
+     ]
+    },
+    {
+     "id": "egim-sensoru",
+     "ad": "Eğim Anahtarı (SW-520D)",
+     "takma": [
+      "sw-520d",
+      "tilt"
+     ]
+    },
+    {
+     "id": "dokunmatik",
+     "ad": "Dokunmatik Düğme (TTP223)",
+     "takma": [
+      "ttp223",
+      "touch"
+     ]
+    },
+    {
+     "id": "mq135",
+     "ad": "MQ-135 Hava Kalitesi",
+     "takma": [
+      "hava-kalitesi"
+     ]
+    },
+    {
+     "id": "mq3",
+     "ad": "MQ-3 Alkol Sensörü",
+     "takma": [
+      "alkol"
+     ]
+    },
+    {
+     "id": "mq7",
+     "ad": "MQ-7 Karbonmonoksit",
+     "takma": [
+      "karbonmonoksit",
+      "co"
+     ]
+    },
+    {
+     "id": "uv-sensoru",
+     "ad": "UV Sensörü (GUVA-S12SD)",
+     "takma": [
+      "guva",
+      "ultraviyole"
+     ]
+    },
+    {
+     "id": "nabiz-sensoru",
+     "ad": "Nabız Sensörü",
+     "takma": [
+      "pulse-sensor",
+      "kalp-atisi"
+     ]
+    },
+    {
+     "id": "sharp-mesafe",
+     "ad": "Sharp Kızılötesi Mesafe (10-80 cm)",
+     "takma": [
+      "gp2y0a21",
+      "sharp"
+     ]
+    },
+    {
+     "id": "gerilim-sensoru",
+     "ad": "Gerilim Ölçme Modülü (0-25 V)",
+     "takma": [
+      "voltage-sensor"
+     ]
+    },
+    {
+     "id": "akim-sensoru",
+     "ad": "Akım Sensörü ACS712 (benzetim)",
+     "takma": [
+      "acs712"
+     ]
+    },
+    {
+     "id": "fsr-modul",
+     "ad": "Kuvvet Sensörü (FSR)",
+     "takma": [
+      "fsr",
+      "kuvvet"
+     ]
+    },
+    {
+     "id": "esneklik-sensoru",
+     "ad": "Esneklik (Flex) Sensörü",
+     "takma": [
+      "flex"
+     ]
+    },
+    {
+     "id": "ph-sensoru",
+     "ad": "pH Sensörü",
+     "takma": [
+      "ph"
+     ]
+    },
+    {
+     "id": "tds-sensoru",
+     "ad": "TDS Su Kalitesi",
+     "takma": [
+      "tds"
+     ]
+    },
+    {
+     "id": "bulaniklik",
+     "ad": "Bulanıklık Sensörü",
+     "takma": [
+      "turbidity"
+     ]
+    },
+    {
+     "id": "mikrodalga-hareket",
+     "ad": "Mikrodalga Hareket (RCWL-0516)",
+     "takma": [
+      "rcwl-0516"
+     ]
+    },
+    {
+     "id": "lazer-modul",
+     "ad": "Lazer Modülü (KY-008)",
+     "takma": [
+      "ky-008",
+      "lazer"
+     ]
+    },
+    {
+     "id": "mq4",
+     "ad": "MQ-4 Doğalgaz (Metan)",
+     "takma": [
+      "metan-sensoru"
+     ]
+    },
+    {
+     "id": "mq9",
+     "ad": "MQ-9 Karbonmonoksit ve Yanıcı Gaz",
+     "takma": [
+      "mq-9"
+     ]
+    },
+    {
+     "id": "ldr-modul",
+     "ad": "Işık Sensörü Modülü (LDR)",
+     "takma": [
+      "isik-modul",
+      "fotodirenc-modul"
+     ]
+    },
+    {
+     "id": "kapasitif-nem",
+     "ad": "Kapasitif Toprak Nem Sensörü",
+     "takma": [
+      "capacitive-soil"
+     ]
+    },
+    {
+     "id": "mikrofon-max4466",
+     "ad": "Mikrofon Modülü (MAX4466)",
+     "takma": [
+      "max4466",
+      "mikrofon"
+     ]
+    },
+    {
+     "id": "hall-analog",
+     "ad": "Analog Hall Sensörü (49E)",
+     "takma": [
+      "49e",
+      "ss49e",
+      "manyetik-analog"
+     ]
+    },
+    {
+     "id": "ntc-modul",
+     "ad": "NTC Sıcaklık Modülü",
+     "takma": [
+      "termistor-modul",
+      "ky-013"
+     ]
+    },
+    {
+     "id": "manyetik-kapi",
+     "ad": "Manyetik Kapı Sensörü Modülü",
+     "takma": [
+      "reed",
+      "kapi-sensoru"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stm32",
+   "ad": "STM32",
+   "surum": "1.0.0",
+   "aciklama": "Blue Pill (F103) ve Black Pill (F411)",
+   "dosya": "stm32.md",
+   "boyut": 1493,
+   "sha256": "9dae1a5b1766773addd00e5b71ca4043aa1907d56eb92c83c318c370aadccb8f",
+   "parcalar": [
+    {
+     "id": "stm32-bluepill",
+     "ad": "STM32F103C8 Blue Pill",
+     "takma": [
+      "bluepill",
+      "stm32",
+      "stm32f103"
+     ]
+    },
+    {
+     "id": "stm32-blackpill",
+     "ad": "STM32F411 Black Pill",
+     "takma": [
+      "blackpill",
+      "stm32f411"
+     ]
+    }
+   ]
+  }
+ ]
+}

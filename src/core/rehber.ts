@@ -1,0 +1,212 @@
+import type { PartDef } from './types'
+import { LIBS } from './mcu/libspec'
+import { KUTUPHANE_OZET } from './mcu/kutuphane'
+import { WIRE_COLORS } from './dsl'
+const T = '```'
+/** Yapay zekâya verilecek rehber. Kurulu parça kütüphanesinden üretildiği için hep günceldir. */
+export function rehber(parts: PartDef[]): string {
+  const pin = (d: PartDef) => d.id === 'breadboard' ? 'a1…a30, …, j1…j30, `ust+` `ust-` `alt+` `alt-`' : [...new Set(d.pins.map(p => p.g === 'GND' ? 'GND' : p.n))].join(' ')
+  const kat = new Map<string, PartDef[]>(); for (const p of parts) if (!p.board) kat.set(p.kat, [...(kat.get(p.kat) ?? []), p])
+  const prop = (d: PartDef) => Object.entries(d.props).map(([k, p]) => p.tip === 'secim' ? `${k}=${p.sec!.join('/')}` : `${k} (${p.birim || p.tip}, varsayılan ${p.def})`).join('; ')
+  return `# DevreLab Yapay Zekâ Rehberi
+
+Bu belgeyi okuyan yapay zekâ: Kullanıcı senden bir devre istediğinde **tek bir Markdown dosyası** üret. Dosya DevreLab uygulamasına yüklenince devre otomatik çizilir, kablolar otomatik düzenlenir, kod simülasyonda çalışır ve PCB üretilebilir. Koordinat, kablo yolu veya çizim **yazma**; uygulama bunları kendisi yapar.
+
+## Dosya yapısı
+
+${T}\`md
+# Proje adı
+
+Kısa açıklama.
+
+${T}devre
+uno = arduino-uno
+r1 = direnc 220
+led1 = led kirmizi
+
+uno.13 > r1 > led1 > uno.GND
+${T}
+
+${T}cpp
+void setup() {
+  pinMode(13, OUTPUT);
+}
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(500);
+  digitalWrite(13, LOW);
+  delay(500);
+}
+${T}
+
+${T}senaryo
+bekle 100ms
+kontrol led1 yanıyor
+bekle 500ms
+kontrol led1 sönük
+kontrol hata yok
+${T}
+${T}\`
+
+| Blok | Zorunlu | İçerik |
+|---|---|---|
+| ${'`devre`'} | evet | Parçalar ve bağlantılar |
+| ${'`cpp`'} | kart varsa | Arduino kodu. Birden çok kart varsa: ${'`cpp kartadi`'} |
+| ${'`python`'} | ${'`cpp`'} yerine | Raspberry Pi'de Python, ESP32 ve Pico'da MicroPython. Birden çok kart: ${'`python kartadi`'} |
+| ${'`senaryo`'} | önerilir | Devreyi kendiliğinden deneyen test |
+| ${'`kart`'} / ${'`parca`'} | hayır | Listede olmayan kart veya parça tanımı |
+
+## Devre dili
+
+**Tanım:** ${'`ad = parça değer ayar=değer`'}. Adlar harfle başlar, boşluk içermez.
+
+${T}devre
+r1 = direnc 4k7
+c1 = elektrolitik 100uF
+led1 = led mavi
+bz = buzzer tip=aktif
+lcd = lcd1602-i2c adres=0x27
+${T}
+
+**Bağlantı:** ${'`parça.pin > parça.pin`'}
+
+| Yazım | Anlamı |
+|---|---|
+| ${'`uno.13 > r1 > led1 > uno.GND`'} | Zincir. İki uçlu parçalar pin yazmadan geçilir; LED/diyotta giriş anot, çıkış katottur |
+| ${'`uno.5V > [lcd.VCC, dht.VCC, pot.1]`'} | Bir uçtan çok uca |
+| ${'`uno.{5,4,3,2} > lcd.{D4,D5,D6,D7}`'} | Sırayla eşleşen toplu bağlantı |
+| ${'`uno.{2..9} > x.{A,B,C,D,E,F,G,DP}`'} | Aralık |
+| ${'`net SDA: uno.A4, lcd.SDA, oled.SDA`'} | Aynı hatta birleşen uçlar |
+| ${'`uno.5V > lcd.VCC : kirmizi`'} | Kablo rengi (${Object.keys(WIRE_COLORS).join(', ')}). Yazmazsan otomatik seçilir |
+| ${'`led1 @ bb.a5`'} | Parçanın ilk pinini breadboard deliğine takar |
+| ${'`# açıklama`'} | Yorum |
+
+Değerler: ${'`220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`'}. Üç uçlu ve daha büyük parçalarda pin adı **zorunludur** (istisna: potansiyometre zincirde 1→3).
+
+## Uyman gereken kurallar
+
+1. Yalnızca aşağıdaki listelerde bulunan parça ve pin adlarını kullan. Listede yoksa ${'`parca`'} bloğuyla tanımla.
+2. Her LED'e seri direnç koy (5 V için 220-330 Ω, 3.3 V için 100-220 Ω).
+3. Motor, röle bobini gibi yükleri doğrudan karta bağlama; transistör/MOSFET (baz direnci 1k, ters diyot) ya da sürücü (${'`l293d`, `l298n`, `tb6612`'}) kullan. Step motor için ${'`a4988`'} (RST ile SLP birleşik) veya ${'`uln2003`'}.
+4. Harici kaynak varsa tüm GND uçlarını birleştir.
+5. ESP32, Deneyap, STM32 ve Pico pinleri 3.3 V'tur; 5 V çıkışlı sensörü (ör. HC-SR04 ECHO) 1k + 2k gerilim bölücüyle bağla. ESP32 DevKit ve NodeMCU'da 5 V, USB takılıyken VIN pininden alınır.
+6. Butonlarda ${'`INPUT_PULLUP`'} kullan: buton pin ile GND arasında, basılıyken LOW.
+7. Koddaki pin numaraları devredekiyle birebir aynı olsun. Kod tam ve derlenebilir olsun, ${'`...`'} ile kısaltma.
+8. DS18B20'nin DATA ucuna 4k7, açık kollektörlü çıkışlara (lm393, pc817) 10k pull-up direnci koy.
+9. ${'`senaryo`'} bloğu yazarak devrenin istenen işi yaptığını sına.
+10. Yalnızca desteklenen kütüphaneleri kullan.
+
+## Kartlar
+
+Bağlantıda karttaki etiketi yaz (${'`uno.13`, `esp.D23`'}). ESP/STM32/Pico'da ${'`GPIO23`'} biçimi de geçerlidir.
+
+| Yazım | Kart | Gerilim | Dahili LED | SDA / SCL (GPIO) | Pinler |
+|---|---|---|---|---|---|
+${parts.filter(p => p.board).map(d => `| \`${d.id}\` | ${d.ad} | ${d.board!.vio} V | ${d.board!.led ?? 'yok'} | ${d.board!.sda ?? '-'} / ${d.board!.scl ?? '-'} | ${pin(d)} |`).join('\n')}
+
+## Parçalar
+${[...kat].map(([k, L]) => `
+### ${k}
+
+| Yazım | Parça | Pinler | Ayarlar | Simülasyon girdileri |
+|---|---|---|---|---|
+${L.map(d => `| \`${d.id}\` | ${d.ad}. ${d.acik} | ${pin(d)} | ${prop(d) || '-'} | ${d.inputs?.map(i => i.tip === 'surgu' ? `${i.k} (${i.min}…${i.max}${i.birim ? ' ' + i.birim : ''})` : i.k).join(', ') || '-'} |`).join('\n')}`).join('\n')}
+
+## Desteklenen Arduino kütüphaneleri
+
+Dil: sınıf, struct, enum, dizi, işaretçi, referans, String, #define, kesme (attachInterrupt) desteklenir. ${'`template`'}, ${'`std::vector`'} ve FreeRTOS görevleri desteklenmez.
+
+${Object.entries(LIBS).map(([k, l]) => `- **${k.replace(/_$/, '')}**: ${Object.keys(l.m).join(', ')}`).join('\n')}
+${KUTUPHANE_OZET}
+- **Çekirdek**: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, millis, micros, delay, delayMicroseconds, tone, noTone, pulseIn, shiftOut, map, constrain, random, attachInterrupt, ledcSetup, ledcAttachPin, ledcAttach, ledcWrite
+
+## Wi-Fi ve internet
+
+- Wi-Fi'li kartlar: ${parts.filter(p => p.board?.kablosuz).map(p => '`' + p.id + '`').join(', ')}
+- Bağlanma, HTTPClient ile istek, ArduinoJson ile çözümleme ve WebServer/WiFiServer ile sayfa sunma çalışır. MQTT, WebSocket, UDP ve Bluetooth çalışmaz.
+- Kart internete ancak kullanıcı Ağ sekmesinden izin verirse çıkar. Senaryoda yanıtı kendin ver: ${'`internet "adres parçası" "yanıt"`'}. API anahtarı gerektirmeyen adresleri seç (ör. api.open-meteo.com).
+
+## Python
+
+- **Raspberry Pi** (${'`raspberry-pi-4`, `raspberry-pi-5`, `raspberry-pi-zero2w`'}): gpiozero, RPi.GPIO, requests, smbus2, RPLCD.i2c. Pinleri devrede ${'`pi.GPIO17`'} biçiminde yaz, kodda BCM numarası kullan. Analog giriş yoktur. ${'`void setup`'} yazılmaz.
+- **ESP32, Pico** (MicroPython): machine (Pin, PWM, ADC, I2C, Timer), neopixel, dht, ssd1306, network, urequests.
+- Ortak: ${['time', 'math', 'random', 'json', 'datetime', 'sys'].join(', ')}. numpy, asyncio, threading, socket, flask ve dosya işlemleri desteklenmez.
+
+${T}python
+from gpiozero import LED, Button
+from signal import pause
+
+led = LED(17)
+buton = Button(2)
+buton.when_pressed = led.on
+buton.when_released = led.off
+pause()
+${T}
+
+## Senaryo dili
+
+| Satır | Anlamı |
+|---|---|
+| ${'`bekle 500ms`'} | Süre geçir (us, ms, sn) |
+| ${'`bas btn1`'} / ${'`bırak btn1`'} | Butona bas / bırak |
+| ${'`ayarla pot1.konum 75`'} | Simülasyon girdisini değiştir |
+| ${'`yaz "komut\\n"`'} | Seri porttan karta veri gönder |
+| ${'`kontrol led1 yanıyor`'} | yanıyor, sönük, ötüyor, sessiz, dönüyor, duruyor, çekili, bırakılmış |
+| ${'`kontrol led1 akım < 20mA`'} | akım, gerilim, açı, devir ile <, >, <=, >=, ~ |
+| ${'`kontrol uno.9 > 4V`'} | Pin gerilimi |
+| ${'`kontrol lcd "Merhaba"`'} | Ekranda yazı |
+| ${'`kontrol seri "Hazır"`'} | Seri çıktıda yazı |
+| ${'`internet "open-meteo" "{\\"t\\":21}"`'} | Bu adrese giden isteğe verilecek yanıt |
+| ${'`istek "/ac"`'} / ${'`istek POST "/ayar" "v=5"`'} | Kartın web sunucusuna istek gönder |
+| ${'`kontrol web "Açık"`'} / ${'`kontrol web 200`'} | Son web yanıtında yazı / durum kodu |
+| ${'`kontrol hata yok`'} | Simülasyonda hata oluşmadı |
+
+## PCB (isteğe bağlı)
+
+Kart kendiliğinden yerleşir ve çizilir; ${'`pcb`'} bloğu yalnız özel istek varsa yazılır.
+
+${T}pcb
+kart 60x40 yaricap=2
+kural iz=0.4 guc=0.8 aralik=0.25
+led1 12,8 90 kilit
+delik 3.2 3,3
+yazi ust 1.5 20,37 "Projem v1"
+${T}
+
+Birim mm'dir. ${'`<ad> x,y [açı] [alt] [kilit]`'} parçayı sabitler. SMD için parçaya kılıf yaz: ${'`r1 = direnc 10k kilif=0805`'}. Kablolar için ${'`konnektor-2`'} gibi parçalar kullan.
+
+## Listede olmayan kart
+
+${T}kart
+id: ozel-kartim
+ad: Özel Kartım
+mcu: esp32
+renk: #1d4ed8
+sol: 3V3 GND D0=23 D1=22 A0=36
+sag: 5V GND SDA=21 SCL=22 LED=2
+led: 2
+${T}
+
+${'`mcu`'}: avr, esp32, esp32s2, esp32s3, esp32c3, esp8266, rp2040, stm32, ra4m1. Wi-Fi varsa ${'`kablosuz: evet`'}. Pinler ${'`ETİKET=GPIO/takma`'} biçimindedir; ${'`_`'} boşluk bırakır. Kenarlar: sol, sag, ust, alt.
+
+## Listede olmayan parça
+
+${T}parca
+id: yagmur-sensoru
+ad: Yağmur Sensörü
+ust: VCC GND AO
+surgu: yagmur 0..100 = 20 %
+cikis: AO = VCC * (1 - yagmur/100)
+yuk: VCC 5mA
+${T}
+
+${'`surgu`'} kullanıcıya bir ayar çubuğu verir, ${'`cikis`'} pin gerilimini hesaplar (kullanılabilir: VCC, diğer pin adları, sürgü adları, t, + - * / < > ==, min, max, abs, sin, exp, eger(koşul,a,b)), ${'`yuk`'} çekilen akımdır.
+
+## Göndermeden önce denetle
+
+- Her parça tanımlı mı, her pin adı listede var mı?
+- Her LED'in direnci, her modülün VCC ve GND bağlantısı var mı?
+- Koddaki pinler devreyle aynı mı?
+- Yanıtın tek bir Markdown dosyası mı?
+`
+}

@@ -1,0 +1,107 @@
+DevreLab Kullanım Lisansı, sürüm 1.0
+Telif hakkı (c) 2026 Muhammed Ensar AKTAŞ (github.com/MEnsar55). Tüm hakları saklıdır.
+(English version below.)
+
+Bu lisans açık kaynak lisansı değildir. "Yazılım", bu depodaki kaynak kodu,
+belgeleri, görselleri ve bunlardan üretilen programı ifade eder. Yazılımı
+kullanan, kopyalayan veya değiştiren kişi bu koşulları kabul etmiş sayılır.
+
+1. İzin gerektirmeyen kullanım
+   a) Yazılımı kendi bilgisayarlarınızda ücretsiz kurabilir ve
+      kullanabilirsiniz; evde, okulda veya iş yerinde.
+   b) Kaynak kodu inceleyebilir, derleyebilir ve yalnızca kendi kullanımınız
+      için değiştirebilirsiniz.
+   c) Yazılımla hazırladığınız devreler, kodlar, PCB ve üretim dosyaları
+      sizindir. Bunları ticari olarak da dilediğiniz gibi kullanabilirsiniz.
+
+2. Önceden yazılı izin gerektiren işler
+   a) Yazılımı, bir bölümünü veya değiştirilmiş hâlini yayınlamak, dağıtmak,
+      başkalarına sunmak ya da internet üzerinden hizmet olarak çalıştırmak.
+   b) Yazılımın kodundan, belgelerinden veya görsellerinden türetilen bir
+      ürünü, adı değiştirilmiş olsa bile yayınlamak.
+   c) "DevreLab" adını veya simgesini başka bir üründe kullanmak.
+
+3. Ticari ürün
+   Yazılımı veya ondan türetilen bir ürünü satmak, kiralamak, ücretli bir ürüne
+   ya da hizmete katmak veya başka bir yolla ondan ticari ürün oluşturmak,
+   yalnızca hak sahibiyle birlikte ve onunla yapılmış yazılı bir anlaşmayla
+   mümkündür.
+
+4. İzin isteme
+   İzin ve iş birliği için github.com/MEnsar55 üzerinden hak sahibine ulaşın.
+   Yanıt verilmemesi izin anlamına gelmez.
+
+5. Bildirimler
+   Telif hakkı bildirimleri ve bu lisans metni kaldırılamaz. İzinle yapılan her
+   dağıtım bu metni içermelidir.
+
+6. Üçüncü taraf bileşenler ve yasal haklar
+   Üçüncü taraf bileşenler kendi lisanslarına tabidir. Bu lisans, yasaların veya
+   GitHub Hizmet Koşulları'nın tanıdığı ve sözleşmeyle kaldırılamayan hakları
+   sınırlamaz.
+
+7. Sona erme
+   Koşullara aykırı davranılırsa bu lisansın verdiği haklar kendiliğinden sona
+   erer. 1(c) maddesi kapsamındaki çalışmalarınız sizin kalır.
+
+8. Garanti ve sorumluluk
+   Yazılım "olduğu gibi" sunulur; hiçbir garanti verilmez. Yasaların izin verdiği
+   ölçüde hak sahibi, kullanımdan doğan zararlardan sorumlu değildir. Devreleri
+   üretmeden veya enerji vermeden önce kendiniz denetleyin.
+
+Türkçe ve İngilizce metin arasında fark olursa Türkçe metin geçerlidir.
+
+
+------------------------------------------------------------------------------
+
+
+DevreLab Use License, version 1.0
+Copyright (c) 2026 Muhammed Ensar AKTAŞ (github.com/MEnsar55). All rights reserved.
+
+This is not an open source license. "Software" means the source code,
+documentation and artwork in this repository and any program built from them.
+By using, copying or modifying the Software you accept these terms.
+
+1. Allowed without asking
+   a) You may install and use the Software free of charge on your own computers,
+      at home, at school or at work.
+   b) You may read and build the source code, and modify it for your own use only.
+   c) The circuits, code, PCB and manufacturing files you make with the Software
+      are yours. You may use them as you wish, including commercially.
+
+2. Requires prior written permission
+   a) Publishing, distributing or offering to others the Software, any part of
+      it or a modified version, or running it as an online service.
+   b) Publishing a product derived from the Software's code, documentation or
+      artwork, even under a different name.
+   c) Using the "DevreLab" name or icon for another product.
+
+3. Commercial products
+   Selling or renting the Software or a product derived from it, including it in
+   a paid product or service, or otherwise turning it into a commercial product
+   is possible only together with the copyright holder, under a written
+   agreement with them.
+
+4. Asking for permission
+   Contact the copyright holder through github.com/MEnsar55 for permission or
+   partnership. No reply does not mean permission.
+
+5. Notices
+   Copyright notices and this license text may not be removed. Every permitted
+   distribution must include this text.
+
+6. Third-party components and statutory rights
+   Third-party components are covered by their own licenses. This license does
+   not limit rights granted by law or by the GitHub Terms of Service that cannot
+   be waived by contract.
+
+7. Termination
+   Your rights under this license end automatically if you breach its terms. Your
+   own work under section 1(c) remains yours.
+
+8. Warranty and liability
+   The Software is provided "as is", without warranty of any kind. To the extent
+   permitted by law, the copyright holder is not liable for damages arising from
+   its use. Check circuits yourself before manufacturing or powering them.
+
+If the Turkish and English texts differ, the Turkish text prevails.

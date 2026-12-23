@@ -1,0 +1,115 @@
+import { create } from 'zustand'
+import { appendLines, baglantiMi, compText, emptyDoc, parseCircuit, parseCustoms, parseDoc, parsePlacement, removeFrom, setLine, tipYaz, writeDoc, writePlacement, type Doc } from '../core/dsl'
+import { registry, type PaketBilgi } from '../core/registry'
+import { autoLayout } from '../core/layout'
+import { applyPlugs, pinPos } from '../core/geom'
+import { buildNets, type Netlist } from '../core/netlist'
+import { routeWires, type Route } from '../core/router'
+import type { Compiled } from '../core/mcu/codegen'
+import { derle } from '../core/mcu/derle'
+import { erc, nextId } from '../core/erc'
+import { World } from '../core/sim/world'
+import type { Circuit, Diag, PartDef, Wire } from '../core/types'
+import { dizinAl, paketKur, paketSil, yukluPaketler } from './paket'
+import type { Adim } from '../core/senaryo'
+import type { Ag } from '../core/sim/world'
+import { tarayiciKullaniyor } from './web'
+import { agIste } from './ag'
+import { dil, t as cev } from '../core/ceviri'
+import { dilUygula, type Dil } from './dil/dil'
+
+export interface Built { cc: Circuit; nl: Netlist; routes: Route[]; customs: PartDef[]; diags: Diag[]; compiled: Map<string, Compiled> }
+export type Tab = 'devre' | 'sema' | 'pcb' | '3b'
+interface S extends Built {
+  doc: Doc; past: Doc[]; future: Doc[]; tab: Tab; right: 'devre' | 'kod' | 'senaryo'; bottom: 'sorun' | 'seri' | 'osilo' | 'izle' | 'test' | 'ag' | 'kart'; agMod: Ag['mod']; left: 'parca' | 'paket'; sel: Set<string>; selWire: Wire | null; hoverNet: number
+  kodKart: string; world: World | null; running: boolean; paused: boolean; speed: number; rate: number; tick: number; inputs: Record<string, Record<string, any>>; simDiags: Diag[]
+  packs: { id: string; surum: string }[]; index: PaketBilgi[]; indexErr: string; busy: string; toast: { msg: string; err?: boolean } | null; uzman: boolean; tema: 'koyu' | 'acik'; ghost: string | null; test: { adimlar: Adim[]; diags: Diag[]; ok: boolean } | null; goLine: { t: 'devre' | 'kod' | 'senaryo'; n: number; k: number } | null; volt: boolean; fit: number; probes: { net: number; name: string; col: string }[]; acilis: boolean; ver: number; dil: Dil
+}
+const cCache = new Map<string, Compiled>(); let gKey = '', gVal: Pick<Built, 'cc' | 'nl' | 'routes' | 'customs'> & { d: Diag[]; yer: string } | null = null
+function build(doc: Doc, ver: number): Built & { yer: string } {
+  const key = [ver, doc.devre, doc.yerlesim, ...doc.kartlar].join('\u0001')
+  if (key !== gKey || !gVal) {
+    const d: Diag[] = [], customs = parseCustoms(doc, d), cc = parseCircuit(doc.devre, registry, customs); d.push(...cc.diags); parsePlacement(doc.yerlesim, cc.comps); applyPlugs(cc); if (cc.comps.some(c => !c.placed)) autoLayout(cc)
+    const nl = buildNets(cc), routes = routeWires(cc, nl); gVal = { cc, nl, routes, customs, d, yer: writePlacement(cc.comps) }; gKey = [ver, doc.devre, gVal.yer, ...doc.kartlar].join('\u0001')
+  }
+  const { cc, nl, routes, customs, d } = gVal, compiled = new Map<string, Compiled>(), boards = cc.comps.filter(c => cc.defs.get(c.id)!.board)
+  boards.forEach((b, i) => { const src = doc.kod[b.id] ?? (i === 0 ? doc.kod[''] : ''); if (!src?.trim()) return; const def = cc.defs.get(b.id)!, k = def.id + ver + '\u0001' + src; let c = cCache.get(k); if (!c) { c = derle(src, def.board!); if (cCache.size > 40) cCache.clear(); cCache.set(k, c) } compiled.set(b.id, c) })
+  const diags = [...d, ...[...compiled].flatMap(([id, c]) => c.diags.map(x => ({ ...x, comps: [id] }))), ...erc(cc, nl, compiled)]; const R = { hata: 0, uyari: 1, bilgi: 2 }; diags.sort((a, b) => R[a.sev] - R[b.sev])
+  return { cc, nl, routes, customs, diags, compiled, yer: gVal.yer }
+}
+const saved = localStorage.getItem('devrelab:doc'); const packs0 = yukluPaketler()
+const doc0 = saved ? parseDoc(saved).doc : emptyDoc(); const b0 = build(doc0, 0); doc0.yerlesim = b0.yer
+export const useS = create<S>(() => ({ ...b0, doc: doc0, past: [], future: [], tab: 'devre', right: 'devre', bottom: 'sorun', left: 'parca', sel: new Set(), selWire: null, hoverNet: -1, kodKart: '', world: null, running: false, paused: false, speed: 1, rate: 1, tick: 0, inputs: {}, simDiags: [], packs: packs0, index: [], indexErr: '', busy: '', toast: null, uzman: localStorage.getItem('devrelab:uzman') === '1', tema: (localStorage.getItem('devrelab:tema') as any) ?? 'koyu', ghost: null, test: null, goLine: null, volt: false, agMod: 'sanal', fit: 0, probes: [], acilis: !saved, ver: 0, dil: dil.en ? 'en' : 'tr' }))
+const get = useS.getState, set = useS.setState
+let tt = 0; export const toast = (msg: string, err = false) => { set({ toast: { msg: cev(msg), err } }); clearTimeout(tt); tt = window.setTimeout(() => set({ toast: null }), err ? 7000 : 3200) }
+let st = 0; const save = () => { clearTimeout(st); st = window.setTimeout(() => localStorage.setItem('devrelab:doc', writeDoc(get().doc)), 300) }
+window.addEventListener('beforeunload', () => localStorage.setItem('devrelab:doc', writeDoc(get().doc)))
+let coT = 0, coK = ''
+/** Tüm değişikliklerin tek kapısı. merge: ardışık yazımları tek geri-al adımında toplar */
+export function edit(f: (d: Doc) => Partial<Doc>, merge = '') {
+  const s = get(), p = f(s.doc), doc = { ...s.doc, ...p }, now = Date.now(), co = merge && merge === coK && now - coT < 1200; coK = merge; coT = now
+  if ('yerlesim' in p) otoYer = -1
+  const past = co ? s.past : [...s.past.slice(-199), s.doc]; if (s.world && ('devre' in p || 'kod' in p || 'kartlar' in p)) stop()
+  let b = build(doc, s.ver); doc.yerlesim = b.yer; const ids = new Set(b.cc.comps.map(c => c.id)); set({ ...b, doc, past, future: [], sel: new Set([...s.sel].filter(x => ids.has(x))), selWire: null, probes: s.probes.filter(x => x.net < b.nl.nets.length), test: 'devre' in p || 'kod' in p || 'senaryo' in p ? null : s.test }); save(); void eksikPaket()
+}
+const restore = (doc: Doc, past: Doc[], future: Doc[]) => { stop(); const b = build(doc, get().ver); set({ ...b, doc: { ...doc, yerlesim: b.yer }, past, future, selWire: null, test: null, probes: [] }); coK = ''; save() }
+export const undo = () => { const s = get(), d = s.past.at(-1); if (d) restore(d, s.past.slice(0, -1), [s.doc, ...s.future]) }
+export const redo = () => { const s = get(), d = s.future[0]; if (d) restore(d, [...s.past, s.doc], s.future.slice(1)) }
+export function refresh() { const s = get(), ver = s.ver + 1, b = build(s.doc, ver); set({ ...b, ver, doc: { ...s.doc, yerlesim: b.yer } }) }
+let belgeSay = 0, otoYer = -1 // yerleşimi uygulamanın seçtiği belge: eksik paket kurulunca baştan yerleşir
+export function openDoc(md: string, ad = '') {
+  stop(); const { doc, diags } = parseDoc(md), s = get(), b = build(doc, s.ver); doc.yerlesim = b.yer; const oto = !md.match(/^```(yerlesim|layout)/m); doc.no = ++belgeSay; otoYer = oto ? doc.no : -1; set({ agMod: 'sanal', ...b, doc, past: [...s.past, s.doc], future: [], sel: new Set(), selWire: null, inputs: {}, simDiags: [], test: null, probes: [], fit: s.fit + 1, acilis: false, kodKart: '', tab: s.tab === '3b' || s.tab === 'pcb' ? s.tab : 'devre' }); save()
+  if (diags.length) toast(diags[0].msg, true); else if (ad) toast(`${ad} açıldı`); void eksikPaket()
+}
+// ---- paketler
+export async function dizin() { try { set({ index: await dizinAl(), indexErr: '' }); await eksikPaket() } catch { set({ indexErr: 'Paket sunucusuna ulaşılamadı. İnternet bağlantını denetle.' }) } }
+export async function kur(id: string) { const p = get().index.find(x => x.id === id); if (!p) return; set({ busy: id }); try { await paketKur(p); set({ packs: [...get().packs.filter(x => x.id !== id), { id, surum: p.surum }] }); refresh(); toast(`${p.ad} paketi kuruldu`) } catch (e: any) { toast(e.message, true) } finally { set({ busy: '' }) } }
+export function kaldir(id: string) { stop(); paketSil(id); set({ packs: get().packs.filter(x => x.id !== id) }); denendi.add(id); refresh() }
+const denendi = new Set<string>()
+async function eksikPaket() { const s = get(); if (!s.index.length || s.busy) return; for (const d of s.cc.diags) if (d.kod === 'PAKET_GEREKLI') { const m = d.msg.match(/^"(.+?)"/)?.[1]; const p = m && registry.whichPack(m); if (p && !denendi.has(p.id)) { denendi.add(p.id); await kur(p.id); { const t = get(); if (t.doc.no === otoYer && !t.running) { const doc = { ...t.doc, yerlesim: '' }, b = build(doc, t.ver); doc.yerlesim = b.yer; set({ ...b, doc }) } } set({ fit: get().fit + 1 }); return void eksikPaket() } } }
+// ---- düzenleme
+const pfx: Record<string, string> = { direnc: 'r', kondansator: 'c', elektrolitik: 'c', bobin: 'l', potansiyometre: 'pot', buton: 'btn', anahtar: 'sw', breadboard: 'bb', diyot: 'd', zener: 'z', npn: 'q', pnp: 'q', nmos: 'q', 'arduino-uno': 'uno', 'raspberry-pi-4': 'pi', 'raspberry-pi-5': 'pi', 'raspberry-pi-zero2w': 'pi', 'arduino-nano': 'nano', 'arduino-mega': 'mega' }
+export function addPart(def: PartDef, x?: number, y?: number) {
+  const { cc, doc } = get(); let id = pfx[def.id] ?? tipYaz(def.id).split('-')[0].replace(/^\d+/, 'ic'); id = def.board && !cc.comps.some(c => c.id === id) ? id : nextId(cc, id)
+  edit(d => ({ devre: insertDecl(d.devre, `${id} = ${tipYaz(def.id)}`), yerlesim: x === undefined ? doc.yerlesim : appendLines(doc.yerlesim, [`${id} ${Math.round(x / 10) * 10},${Math.round(y! / 10) * 10}`]) })); set({ sel: new Set([id]) }); return id
+}
+const insertDecl = (s: string, l: string) => { const L = s.split('\n'); let i = -1; L.forEach((x, k) => { if (/^\s*[^\s#]+\s*=/.test(x) && !baglantiMi(x)) i = k }); if (i < 0) return l + (s.trim() ? '\n\n' + s : ''); L.splice(i + 1, 0, l); return L.join('\n') }
+export function connect(a: { c: string; p: string }, b: { c: string; p: string }) { const { cc, nl } = get(); if (nl.at(a.c, a.p) === nl.at(b.c, b.p)) return toast('Bu iki pin zaten bağlı'); const L = cc.wires.length; edit(d => ({ devre: (L || !d.devre.trim() ? d.devre : d.devre.trimEnd() + '\n').trimEnd() + `${L ? '' : '\n'}\n${a.c}.${a.p} > ${b.c}.${b.p}` })) }
+export function del() { const s = get(); if (!s.sel.size && !s.selWire) return; edit(d => ({ devre: removeFrom(d.devre, s.cc, s.sel, new Set(s.selWire ? [s.selWire] : [])) })); set({ sel: new Set(), selWire: null }) }
+export function move(pos: Map<string, { x: number; y: number; rot?: number }>) {
+  const { cc } = get(), unplug = new Set<string>(), add: string[] = []
+  for (const [id, p] of pos) { const c = cc.comps.find(c => c.id === id)!; if (c.plug) unplug.add(id); const d = cc.defs.get(id)!; if (d.id === 'breadboard') continue; const n = { ...c, ...p, rot: (p.rot ?? c.rot) as any }, [hx, hy] = pinPos(n, d, d.pins[0]); for (const b of cc.comps) if (b.type === 'breadboard' && !pos.has(b.id)) { const bd = cc.defs.get(b.id)!, h = bd.pins.find(q => { const [x, y] = pinPos(b, bd, q); return x === hx && y === hy }); if (h) { unplug.add(id); add.push(`${id} @ ${b.id}.${h.n}${n.rot ? ' ' + n.rot : ''}`) } } }
+  const cs = cc.comps.map(c => { const p = pos.get(c.id); return p ? { ...c, ...p, rot: (p.rot ?? c.rot) as any, plug: undefined, placed: true } : c })
+  edit(d => ({ yerlesim: writePlacement(cs), ...(unplug.size ? { devre: [...d.devre.split('\n').filter(l => { const m = l.match(/^\s*(\S+)\s*(?:@|takılı|takili)\s/); return !m || !unplug.has(m[1]) }), ...add].join('\n') } : {}) }), 'move' + [...pos.keys()].join())
+}
+export function rotate() { const { sel, cc } = get(); const m = new Map<string, any>(); for (const id of sel) { const c = cc.comps.find(c => c.id === id)!; m.set(id, { x: c.x, y: c.y, rot: (c.rot + 90) % 360 }) } if (m.size) move(m) }
+export function duplicate() { const { sel, cc } = get(); let last = ''; for (const id of sel) { const c = get().cc.comps.find(c => c.id === id)!, d = cc.defs.get(id)!, n = nextId(get().cc, id.replace(/\d+$/, '')); edit(q => ({ devre: insertDecl(q.devre, compText(n, c.type, c.props, d)), yerlesim: appendLines(q.yerlesim, [`${n} ${c.x + 30},${c.y + d.h + 30}`]) })); last = n } if (last) set({ sel: new Set([last]) }) }
+export function setProp(id: string, k: string, v: any) { const { cc } = get(), c = cc.comps.find(c => c.id === id)!, d = cc.defs.get(id)!; edit(q => ({ devre: setLine(q.devre, c.line, compText(id, c.type, { ...c.props, [k]: v }, d)) }), 'prop' + id + k) }
+export function rename(id: string, n: string) { n = n.trim(); const { cc, doc } = get(); if (n === id) return; if (!/^[\p{L}_][\p{L}\w-]*$/u.test(n)) return toast('Ad harfle başlamalı ve boşluk içermemeli', true); if (cc.comps.some(c => c.id.toLowerCase() === n.toLowerCase())) return toast(`"${n}" adı kullanılıyor`, true); const re = new RegExp(`(^|[^\\p{L}\\w.-])${id.replace(/[-]/g, '\\-')}(?=$|[^\\p{L}\\w-])`, 'gu'), rp = (s: string) => s.replace(re, `$1${n}`); const kod = { ...doc.kod }; if (kod[id] !== undefined) { kod[n] = kod[id]; delete kod[id] } edit(d => ({ devre: rp(d.devre), yerlesim: rp(d.yerlesim), senaryo: rp(d.senaryo), pcb: rp(d.pcb), kod })); set({ sel: new Set([n]) }) }
+export const tidy = () => { edit(() => ({ yerlesim: '' })); set({ fit: get().fit + 1 }) }
+export const setInput = (id: string, k: string, v: any) => { const s = get(), i = { ...s.inputs, [id]: { ...s.inputs[id], [k]: v } }; set({ inputs: i }); s.world?.setInput(id, k, v) }
+export const goto = (d: Diag) => { const t = d.src === 'kod' || (d.src === 'sim' && d.line) ? 'kod' : d.src === 'senaryo' ? 'senaryo' : 'devre'; const ids = (d.comps ?? []).map(c => c.split('.')[0]).filter(c => get().cc.comps.some(x => x.id === c)); set({ ...(d.line ? { right: t, goLine: { t, n: d.line, k: Math.random() } } : {}), ...(ids.length && d.src !== 'kod' ? { sel: new Set(ids), selWire: null } : {}) }) }
+// ---- simülasyon
+let raf = 0, arka: Worker | null = null, isciUrl: string | undefined
+export function start() {
+  const s = get(); stop(); const bad = s.diags.find(d => d.sev === 'hata' && (d.src === 'kod' || d.src === 'kart' || ['AYNI_AD', 'PARCA_YOK', 'PAKET_GEREKLI', 'SOZDIZIMI', 'PIN_YOK', 'AD_YOK'].includes(d.kod)))
+  if (bad) { set({ bottom: 'sorun' }); goto(bad); return toast('Önce kırmızı hataları düzelt: ' + bad.msg, true) } if (!s.cc.comps.length) return toast('Önce devreye parça ekle')
+  let w: World; try { w = new World(s.cc, s.doc.kod, JSON.parse(JSON.stringify(s.inputs))) } catch (e: any) { return toast('Simülasyon başlatılamadı: ' + e.message, true) }
+  w.ag.mod = s.agMod; w.ag.iste = agIste
+  set({ world: w, running: true, paused: false, simDiags: [], bottom: [...s.compiled.keys()].length && s.bottom === 'sorun' && /Serial|print/.test(s.doc.kod[''] ?? '') ? 'seri' : s.bottom }); let last = performance.now(), nd = 0, acc = 0, sim = 0, lt = last
+  const adim = (now: number) => { const s = get(); if (s.paused) { last = now; return } const dt = Math.min(50, now - last); last = now; const r = w.run(dt * 1000 * s.speed, 13); sim += r; acc += dt; if (now - lt > 500) { set({ rate: acc ? sim / 1000 / acc : 1 }); sim = acc = 0; lt = now } if (w.diags.length !== nd) { nd = w.diags.length; set({ simDiags: [...w.diags] }) } set({ tick: s.tick + 1 }) }
+  let cizim = last; const loop = (now: number) => { raf = requestAnimationFrame(loop); cizim = performance.now(); adim(now) }
+  raf = requestAnimationFrame(loop)
+  // Pencere arkadayken çizim döngüsü durur. Kartın sayfası tarayıcıda açıksa adımları bir işçi zamanlayıcısı sürdürür.
+  arka = new Worker(isciUrl ??= URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),40)'], { type: 'text/javascript' }))); arka.onmessage = () => { const now = performance.now(); if (now - cizim > 100 && tarayiciKullaniyor()) adim(now) }
+}
+export function stop() { cancelAnimationFrame(raf); arka?.terminate(); arka = null; if (get().world) { get().world!.onSample = null; set({ world: null, running: false, paused: false, tick: 0 }) } }
+/** Dil değişince arayüz baştan çizilir; belge, geri alma geçmişi ve simülasyon durur */
+export async function dilSec(d: Dil) {
+  try { await dilUygula(d) } catch { return toast('İngilizce sözlük yüklenemedi', true) }
+  localStorage.setItem('devrelab:dil', d); const s = get(), bos = !s.doc.devre.trim() && ['Yeni Proje', 'New Project'].includes(s.doc.baslik); set({ dil: d, toast: null, ...(bos ? { doc: { ...s.doc, baslik: cev('Yeni Proje') } } : {}) }); save()
+}
+export const setAg = (m: Ag['mod']) => { const w = get().world; if (w) w.ag.mod = m; set({ agMod: m }) }
+export const pause = () => set({ paused: !get().paused })
+export const viewOf = (id: string) => get().world?.views.get(id) ?? {}
+export { get as getS, set as setS, appendLines }

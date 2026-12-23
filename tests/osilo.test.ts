@@ -1,0 +1,6 @@
+import { expect, it } from 'vitest'
+import { Kayit } from '../src/core/sim/kayit'
+const dalga = (f: (t: number) => number, dt: number, sure: number, basamak = false, ara = 0, N = 1 << 12) => { const k = new Kayit(1, N), d = new Float32Array(1); for (let t = 0; t <= sure; t += dt) { d[0] = f(t); k.ekle(t, d, ara, basamak) } return k }
+it('kare dalga: frekans, doluluk, ortalama', () => { const k = dalga(t => t % 2000 < 500 ? 5 : 0, 1, 50000, true, 100), m = k.olc(0, 10000, 50000)!; expect(m.f).toBeCloseTo(500, 0); expect(m.doluluk).toBeCloseTo(25, 0); expect(m.ort).toBeCloseTo(1.25, 1); expect(m.etkin).toBeCloseTo(2.5, 1); expect(k.n).toBeLessThan(700) })
+it('sinüs: etkin değer ve frekans', () => { const m = dalga(t => 2.5 + 2 * Math.sin(2 * Math.PI * t / 1000), 5, 15000).olc(0, 2000, 14000)!; expect(m.f).toBeCloseTo(1000, 0); expect(m.max).toBeCloseTo(4.5, 2); expect(m.etkin).toBeCloseTo(Math.sqrt(2.5 ** 2 + 2), 2) })
+it('bellek sabit kalır, eski veri düşer, tetik kenarı bulunur', () => { const k = dalga(t => t % 100 < 50 ? 0 : 5, 1, 100000, true); expect(k.t.length).toBe(1 << 12); expect(k.T(k.ilk)).toBeGreaterThan(90000); const e = k.kenar(0, 2.5, 99000, 99990); expect(e % 100).toBeCloseTo(50, 0); expect(k.olc(0, 99000, 99990)!.f).toBeCloseTo(10000, -1) })

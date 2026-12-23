@@ -1,0 +1,77 @@
+[
+ {
+  "dosya": "01-led.md",
+  "ad": "Blinking LED",
+  "aciklama": "A first circuit: one LED and a resistor."
+ },
+ {
+  "dosya": "02-trafik.md",
+  "ad": "Traffic Light with Pedestrian Button",
+  "aciklama": "Pressing the button turns the light red for cars."
+ },
+ {
+  "dosya": "03-lcd.md",
+  "ad": "Voltmeter with LCD",
+  "aciklama": "Shows the potentiometer voltage on a parallel LCD."
+ },
+ {
+  "dosya": "04-park.md",
+  "ad": "Parking Sensor",
+  "aciklama": "Warning beeps that get faster as the distance shrinks."
+ },
+ {
+  "dosya": "05-deneyap.md",
+  "ad": "Deneyap Kart Weather Station",
+  "aciklama": "Temperature and humidity on an OLED. The board pack installs itself if needed."
+ },
+ {
+  "dosya": "06-motor.md",
+  "ad": "Two-Way Motor",
+  "aciklama": "A battery-powered motor driven by an L293D; the grounds are joined."
+ },
+ {
+  "dosya": "07-555.md",
+  "ad": "NE555 Flasher",
+  "aciklama": "A purely analog circuit, with no board and no code."
+ },
+ {
+  "dosya": "08-stm32.md",
+  "ad": "STM32 Running Light",
+  "aciklama": "A running light on the Blue Pill."
+ },
+ {
+  "dosya": "09-ozel-kart.md",
+  "ad": "Your Own Board, Your Own Sensor",
+  "aciklama": "Defines a board and a sensor that are not in the list, in a few lines."
+ },
+ {
+  "dosya": "10-raspberry-pi.md",
+  "ad": "Raspberry Pi Alarm",
+  "aciklama": "An alarm in Python and gpiozero that sounds when it detects motion."
+ },
+ {
+  "dosya": "11-wifi-hava.md",
+  "ad": "Weather from the Internet",
+  "aciklama": "An ESP32 fetches the real temperature. Turn on the computer's internet in the Network tab."
+ },
+ {
+  "dosya": "12-web-lamba.md",
+  "ad": "Control a Lamp from Your Phone",
+  "aciklama": "The board serves its own web page; open it from the Network tab."
+ },
+ {
+  "dosya": "13-saat.md",
+  "ad": "Digital Clock and Weather Station",
+  "aciklama": "DS3231, TM1637 display, BME280 and rotary encoder together."
+ },
+ {
+  "dosya": "14-step.md",
+  "ad": "Stepper Motor Positioning",
+  "aciklama": "Turns a NEMA17 with acceleration using an A4988 and shows the direction on a matrix."
+ },
+ {
+  "dosya": "15-kumanda.md",
+  "ad": "Lamp and Servo by Remote",
+  "aciklama": "Infrared receiver, IRremote and a servo. Pick a key code and press Send."
+ }
+]

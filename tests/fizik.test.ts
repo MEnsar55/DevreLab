@@ -1,0 +1,16 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { kur, sim, kodlar, dv } from './util'
+beforeAll(kur)
+describe('analog çözücü', () => {
+  it('gerilim bölücü', () => { const w = sim('p = pil-9v icdirenc=0.001\na = direnc 1k\nb = direnc 2k\np.+ -> a -> b -> p.-'); expect(dv(w, 'b.1', 'p.-')).toBeCloseTo(6, 2) })
+  it('RC dolması τ', () => { const w = sim('p = guc-kaynagi 5\ns = anahtar\nr = direnc 10k\nc = elektrolitik 100uF\np.+ -> s.3\ns.COM -> r -> c -> p.-'); w.run(1000); expect(Math.abs(dv(w, 'c.+', 'c.-'))).toBeLessThan(0.01); w.setInput('s', 'konum', 1); w.run(1e6); expect(dv(w, 'c.+', 'c.-')).toBeCloseTo(5 * (1 - Math.exp(-1)), 1) })
+  it('LED akımı: 5V, 220Ω, kırmızı ≈ 14 mA', () => { const w = sim('p = guc-kaynagi 5\nr = direnc 220\nl = led kirmizi\np.+ -> r -> l -> p.-'); w.run(50000); expect(w.views.get('l').on_i * 1000).toBeGreaterThan(12.5); expect(w.views.get('l').on_i * 1000).toBeLessThan(15); expect(w.diags).toEqual([]) })
+  it('dirençsiz LED yanar', () => { const w = sim('p = pil-9v\nl = led\np.+ -> l -> p.-'); w.run(100000); expect(kodlar(w)).toContain('LED_YANDI') })
+  it('zener 5.1 V', () => { const w = sim('p = guc-kaynagi 12\nr = direnc 1k\nz = zener 5.1\np.+ -> r.1\nr.2 -> z.K\nz.A -> p.-'); expect(dv(w, 'z.K', 'z.A')).toBeGreaterThan(4.9); expect(dv(w, 'z.K', 'z.A')).toBeLessThan(5.35) })
+  it('NPN doyum ve kesim', () => { const w = sim('p = guc-kaynagi 5\nq = npn\nrb = direnc 1k\nrc = direnc 220\ns = anahtar\np.+ -> [s.3, rc.1]\np.- -> [s.1, q.E]\ns.COM -> rb -> q.B\nrc.2 -> q.C'); expect(dv(w, 'q.C', 'q.E')).toBeGreaterThan(4.9); w.setInput('s', 'konum', 1); w.run(1000); expect(dv(w, 'q.C', 'q.E')).toBeLessThan(0.25); expect(dv(w, 'q.B', 'q.E')).toBeGreaterThan(0.6) })
+  it('opamp 11x', () => { const w = sim('p = guc-kaynagi 12\nu = lm358\na = direnc 100k\nb = direnc 1k\nf = direnc 10k\ng = direnc 1k\np.+ -> [u.VCC, a.1]\np.- -> [u.GND, b.2, g.2]\na.2 -> [b.1, u.1IN+]\ng.1 -> [u.1IN-, f.1]\nf.2 -> u.1OUT'); expect(dv(w, 'u.1OUT', 'p.-')).toBeCloseTo(12 / 101 * 11, 1) })
+  it('NE555 astable frekansı', () => { const w = sim('p = guc-kaynagi 9\nu = ne555\nra = direnc 10k\nrb = direnc 47k\nc = kondansator 1uF\np.+ -> [u.VCC, u.RESET, ra.1]\nra.2 -> [u.DIS, rb.1]\nrb.2 -> [u.THR, u.TRIG, c.1]\np.- -> [u.GND, c.2]\ny = direnc 10k\nu.OUT -> y -> p.-'); let n = 0, l = 0; w.run(200000); w.onSample = () => { const h = dv(w, 'u.OUT', 'p.-') > 4 ? 1 : 0; if (h && !l) n++; l = h }; w.run(2e6); const f = 1.44 / ((10e3 + 94e3) * 1e-6); expect(n / 2).toBeGreaterThan(f * 0.93); expect(n / 2).toBeLessThan(f * 1.07) })
+  it('7805', () => { const w = sim('p = pil-9v\nu = 7805\nr = direnc 100\np.+ -> u.IN\nu.OUT -> r -> p.-\nu.GND -> p.-'); expect(dv(w, 'u.OUT', 'p.-')).toBeCloseTo(5, 1) })
+  it('kısa devre', () => { const w = sim('p = pil-9v\nr = direnc 0.01\np.+ -> r -> p.-'); w.run(100000); expect(kodlar(w)).toContain('KISA_DEVRE') })
+  it('mantık kapıları', () => { const w = sim('p = guc-kaynagi 5\nu = 74hc00\np.+ -> [u.VCC, u.1A, u.1B, u.2A]\np.- -> [u.GND, u.2B]\nr = direnc 10k\nu.1Y -> r -> p.-\nq = direnc 10k\nu.2Y -> q -> p.-'); expect(dv(w, 'u.1Y', 'p.-')).toBeLessThan(0.1); expect(dv(w, 'u.2Y', 'p.-')).toBeGreaterThan(4.8) })
+})
