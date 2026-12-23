@@ -11,7 +11,8 @@
     "check": "tsc --noEmit",
     "test": "vitest run",
     "deneme-derle": "npm run build && node scripts/deneme-derle.mjs",
-    "kurulum": "npm run build && tauri build && node scripts/kurulum.mjs"
+    "lisanslar": "node scripts/lisanslar.mjs",
+    "kurulum": "npm run build && npm run lisanslar && tauri build && node scripts/kurulum.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",

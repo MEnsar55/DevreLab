@@ -2,6 +2,15 @@
 
 Devreni metinle yaz; çizilsin, kablolansın, çalışsın, test edilsin, PCB'si üretilsin.
 
+**English:** Write your circuit as text; DevreLab draws, wires, simulates and tests it, then makes the PCB. The whole app is available in English. [Download for Windows](https://github.com/MEnsar55/DevreLab/releases/latest) · [AI guide](docs/AI_GUIDE.md) · [License](#lisans)
+
+![Trafik ışığı devresi simülasyonda çalışıyor](docs/gorseller/devre.png)
+
+| | |
+|---|---|
+| ![PCB görünümü](docs/gorseller/pcb.png)<br>Otomatik yerleşen ve yolları çizilen PCB | ![3B görünüm](docs/gorseller/3b.png)<br>Aynı devrenin 3B görünümü |
+| ![Osiloskop](docs/gorseller/osiloskop.png)<br>NE555 devresi ve osiloskop | ![English interface](docs/gorseller/english.png)<br>İngilizce arayüz / English interface |
+
 ```devre
 uno = arduino-uno
 r1 = direnc 220
@@ -14,7 +23,7 @@ Bağlantı işareti `>`; eski `->` ve `→` de okunur.
 
 ## Başlatma
 
-**Masaüstü (Windows 10/11):** `DevreLab-Kurulum-….exe` dosyasını çalıştır (depoda bulunmaz; aşağıdaki komutla `kurulum` klasöründe oluşur). Yönetici izni ve Node.js gerekmez. `.devre` uzantılı projeler çift tıklayınca açılır; `.md` ile içeriği aynıdır. Program imzasız olduğu için Windows SmartScreen uyarısı çıkabilir. Windows'un kendi WebView2 bileşenini kullanır; eksikse kurulum indirir.
+**Masaüstü (Windows 10/11):** [Sürümler](https://github.com/MEnsar55/DevreLab/releases/latest) sayfasından `DevreLab-Kurulum-….exe` dosyasını indirip çalıştır. Yönetici izni ve Node.js gerekmez. `.devre` uzantılı projeler çift tıklayınca açılır; `.md` ile içeriği aynıdır. Program imzasız olduğu için Windows SmartScreen uyarısı çıkabilir. Windows'un kendi WebView2 bileşenini kullanır; eksikse kurulum indirir.
 
 Kurulum dosyasını yeniden üretmek için Node.js, [Rust](https://rustup.rs) ve Visual Studio C++ Derleme Araçları gerekir: `npm install`, `npm run kurulum`.
 
@@ -102,3 +111,5 @@ Kart bir web sayfası sunuyorsa **Ağ → Tarayıcıda aç** ile Chrome, Edge gi
 DevreLab'ı kendi bilgisayarında ücretsiz kullanabilir, kodunu inceleyebilirsin; yaptığın devreler senindir. Uygulamanın kopyasını ya da değiştirilmiş hâlini yayınlamak için önceden yazılı izin gerekir. Ticari ürüne dönüştürmek yalnızca hak sahibiyle birlikte, yazılı anlaşmayla mümkündür. Tam metin: [LICENSE](LICENSE). İzin için: [@MEnsar55](https://github.com/MEnsar55).
 
 **English:** Free to use on your own computers. Publishing a copy or a modified version requires prior written permission, and commercial products are possible only together with the copyright holder. See [LICENSE](LICENSE).
+
+Kullanılan açık kaynak parçalar / third-party components: [UCUNCU_TARAF_LISANSLARI.txt](UCUNCU_TARAF_LISANSLARI.txt) (`npm run lisanslar`).
