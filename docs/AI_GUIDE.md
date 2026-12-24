@@ -93,7 +93,7 @@ Values: `220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`. For parts with three o
 1. Use only part and pin names from the lists below. If something is not listed, define it with a `part` block.
 2. Put a series resistor on every LED (220-330 Ω for 5 V, 100-220 Ω for 3.3 V).
 3. Do not connect loads such as motors or relay coils directly to the board; use a transistor/MOSFET (1k base resistor, flyback diode) or a driver (`l293d`, `l298n`, `tb6612`). For stepper motors use `a4988` (RST and SLP joined) or `uln2003`.
-4. If there is an external supply, join all GND pins.
+4. If there is an external supply, join all GND pins. If the board is powered through 5V or VIN from an external source, write `usb=no`. The source must supply more current than all loads together; never join the positives of two sources directly.
 5. ESP32, Deneyap, STM32 and Pico pins are 3.3 V; connect a sensor with a 5 V output (such as HC-SR04 ECHO) through a 1k + 2k voltage divider. On the ESP32 DevKit and NodeMCU, 5 V comes from the VIN pin while USB is connected.
 6. Use `INPUT_PULLUP` for buttons: the button goes between the pin and GND and reads LOW while pressed.
 7. Pin numbers in the code must match the circuit exactly. The code must be complete and compile; do not shorten it with `...`.
@@ -169,94 +169,100 @@ In connections, use the label printed on the board (`uno.13`, `esp.D23`). On ESP
 |---|---|---|---|---|
 | `led` | LED. Light emitting diode. The long leg is the anode (+). | A K | package=tht/0805/0603/1206; color=red/green/blue/yellow/white/orange/pink/purple | - |
 | `rgb-led` | RGB LED. Three-color LED. | R COM G B | type=cathode/anode | - |
-| `lcd1602` | LCD 16x2 (parallel). HD44780 character display. For contrast, connect VO to GND through a 1k resistor. | VSS VDD VO RS RW E D0 D1 D2 D3 D4 D5 D6 D7 LED+ LED- | - | - |
-| `lcd1602-i2c` | LCD 16x2 (I2C). Character display with an I2C backpack. | GND VCC SDA SCL | address (text, default 0x27) | - |
-| `oled` | OLED 128x64 (SSD1306). I2C graphic display. | GND VCC SCL SDA | address (text, default 0x3C) | - |
+| `lcd1602` | LCD 16x2 (parallel). HD44780 character display. For contrast, connect VO to GND through a 1k resistor. | VSS VDD VO RS RW E D0 D1 D2 D3 D4 D5 D6 D7 LED+ LED- | package=module/wired/terminal | - |
+| `lcd1602-i2c` | LCD 16x2 (I2C). Character display with an I2C backpack. | GND VCC SDA SCL | address (text, default 0x27); package=module/wired/terminal | - |
+| `oled` | OLED 128x64 (SSD1306). I2C graphic display. | GND VCC SCL SDA | address (text, default 0x3C); package=module/wired/terminal | - |
 | `seven-segment` | 7-Segment Display. Single-digit display. | G F COM A B E D COM2 C DP | type=cathode/anode | - |
 | `neopixel` | NeoPixel Strip (WS2812B). Addressable RGB LED strip. | VCC DIN GND DOUT | count (number, default 8); package=pin/terminal | - |
 | `ir-led` | Infrared LED. Invisible light. Needs a series resistor like any LED. | A K | - | - |
-| `tm1637` | TM1637 4-Digit Display. 4-digit, two-wire display (TM1637Display). | CLK DIO VCC GND | - | - |
-| `max7219-matrix` | 8x8 LED Matrix (MAX7219). 64 LEDs, can be chained (LedControl). | VCC GND DIN CS CLK VCC2 GND2 DOUT CS2 CLK2 | - | - |
+| `tm1637` | TM1637 4-Digit Display. 4-digit, two-wire display (TM1637Display). | CLK DIO VCC GND | package=module/wired/terminal | - |
+| `max7219-matrix` | 8x8 LED Matrix (MAX7219). 64 LEDs, can be chained (LedControl). | VCC GND DIN CS CLK VCC2 GND2 DOUT CS2 CLK2 | package=module/wired/terminal | - |
 
 ### Sensors
 
 | Written as | Part | Pins | Properties | Simulation inputs |
 |---|---|---|---|---|
-| `photoresistor` | LDR Light Sensor. Its resistance falls as light increases. | 1 2 | - | light (1…2000 lx) |
-| `thermistor` | NTC Thermistor 10k. Its resistance falls as it warms up (B=3950). | 1 2 | - | temperature (-20…100 °C) |
-| `lm35` | LM35 Temperature Sensor. Outputs 10 mV per °C. | VCC OUT GND | - | temperature (2…150 °C) |
-| `tmp36` | TMP36 Temperature Sensor. Outputs 0.5 V + 10 mV/°C. | VCC OUT GND | - | temperature (-40…125 °C) |
-| `hc-sr04` | HC-SR04 Distance Sensor. Ultrasonic distance meter (2-400 cm). | VCC TRIG ECHO GND | - | distance (2…400 cm) |
-| `dht11` | DHT11 Temperature/Humidity. Digital temperature and humidity. | VCC DATA NC GND | - | temperature (0…50 °C), humidity (20…90 %) |
-| `dht22` | DHT22 Temperature/Humidity. More accurate temperature and humidity. | VCC DATA NC GND | - | temperature (-40…80 °C), humidity (0…100 %) |
-| `pir` | PIR Motion Sensor. Outputs 3.3 V when it detects motion. | VCC OUT GND | - | motion |
+| `photoresistor` | LDR Light Sensor. Its resistance falls as light increases. | 1 2 | package=module/wired/terminal | light (1…2000 lx) |
+| `thermistor` | NTC Thermistor 10k. Its resistance falls as it warms up (B=3950). | 1 2 | package=module/wired/terminal | temperature (-20…100 °C) |
+| `lm35` | LM35 Temperature Sensor. Outputs 10 mV per °C. | VCC OUT GND | package=module/wired/terminal | temperature (2…150 °C) |
+| `tmp36` | TMP36 Temperature Sensor. Outputs 0.5 V + 10 mV/°C. | VCC OUT GND | package=module/wired/terminal | temperature (-40…125 °C) |
+| `hc-sr04` | HC-SR04 Distance Sensor. Ultrasonic distance meter (2-400 cm). | VCC TRIG ECHO GND | package=module/wired/terminal | distance (2…400 cm) |
+| `dht11` | DHT11 Temperature/Humidity. Digital temperature and humidity. | VCC DATA NC GND | package=module/wired/terminal | temperature (0…50 °C), humidity (20…90 %) |
+| `dht22` | DHT22 Temperature/Humidity. More accurate temperature and humidity. | VCC DATA NC GND | package=module/wired/terminal | temperature (-40…80 °C), humidity (0…100 %) |
+| `pir` | PIR Motion Sensor. Outputs 3.3 V when it detects motion. | VCC OUT GND | package=module/wired/terminal | motion |
 | `soil-moisture` | Soil Moisture Sensor. The output voltage rises with moisture. | VCC GND AO | package=pin/terminal | humidity (0…100 %) |
-| `gas-mq2` | MQ-2 Gas Sensor. Smoke and flammable gas. DO goes LOW above 50%. | VCC GND DO AO | - | gas (0…100 %) |
-| `joystick` | Joystick Module. Two axes and a button. | GND VCC VRX VRY SW | - | x (-100…100), y (-100…100), pressed |
-| `keypad` | 4x4 Keypad. Matrix keypad. | R1 R2 R3 R4 C1 C2 C3 C4 | - | key |
-| `ds18b20` | DS18B20 Temperature Sensor. One-wire digital temperature. Needs a 4.7k resistor between DATA and VCC. | GND DATA VCC | - | temperature (-55…125 °C) |
-| `bmp280` | BMP280 Pressure/Temperature. Air pressure, temperature, altitude. The address is 0x76 on most modules. | VCC GND SCL SDA | address (text, default 0x76) | temperature (-40…85 °C), pressure (300…1100 hPa) |
-| `bme280` | BME280 Pressure/Temperature/Humidity. Like the BMP280, also measures humidity. | VCC GND SCL SDA | address (text, default 0x76) | temperature (-40…85 °C), pressure (300…1100 hPa), humidity (0…100 %) |
-| `mpu6050` | MPU6050 Accelerometer and Gyro. Tilt and rotation (GY-521). Address 0x68. | VCC GND SCL SDA XDA XCL AD0 INT | address (text, default 0x68) | roll (-90…90 °), pitch (-90…90 °), rotation (-250…250 °/s), temperature (-40…85 °C) |
-| `bh1750` | BH1750 Light Intensity. Reports light directly in lux. | VCC GND SCL SDA ADDR | address (text, default 0x23) | light (0…54000 lx) |
-| `hx711` | HX711 + Load Cell (Scale). Weighing module with a 5 kg load cell. Calibration factor 420. | GND DT SCK VCC | - | weight (0…5000 g) |
-| `encoder` | Rotary Encoder (KY-040). Endless knob; CLK and DT change in turn on every click. | CLK DT SW VCC GND | - | position (-100…100 clicks), pressed |
-| `aht20` | AHT20 Temp/Humidity. Small, accurate I2C temperature/humidity sensor (Adafruit_AHTX0). | VCC GND SCL SDA | - | temperature (-40…85 °C), humidity (0…100 %) |
-| `sht31` | SHT31 Temp/Humidity. Very accurate temperature and humidity (Adafruit_SHT31). | VCC GND SCL SDA | address (text, default 0x44) | temperature (-40…125 °C), humidity (0…100 %) |
-| `vl53l0x` | VL53L0X Laser Distance. Millimeter distance by laser, 3-120 cm. | VCC GND SCL SDA XSHUT INT | - | distance (30…1500 mm) |
-| `ir-receiver` | Infrared Remote Receiver. Reads a TV remote (IRremote). Pick the key code and press Send. | OUT GND VCC | - | code (0…255), send |
-| `max6675` | MAX6675 + K Thermocouple. High temperatures such as ovens and soldering irons (0-1024 °C). | GND VCC SCK CS SO | - | temperature (0…1000 °C) |
-| `flame-sensor` | Flame Sensor (KY-026). Sees the infrared light of a flame. DO goes LOW when there is a flame. | VCC GND DO AO | - | flame (0…100 %) |
-| `sound-sensor` | Sound Sensor (KY-038). Sound level. In noise DO goes LOW and AO fluctuates. | VCC GND DO AO | - | sound (0…100 %) |
-| `obstacle-sensor` | Infrared Obstacle Sensor. OUT goes LOW if there is an obstacle within 30 cm. | VCC GND OUT | - | distance (1…80 cm) |
-| `line-sensor` | Line Sensor (TCRT5000). DO is HIGH on a black line and LOW on white. | VCC GND DO AO | - | black (0…100 %) |
-| `line-sensor-5` | 5-Channel Line Sensor. For line-following robots. The channel over the line goes HIGH. | VCC GND S1 S2 S3 S4 S5 | - | line (-100…100 %) |
-| `rain-sensor` | Rain Sensor. AO falls as it gets wet. | VCC GND DO AO | - | rain (0…100 %) |
-| `water-level` | Water Level Sensor. The output rises with the water level. | VCC GND S | - | water (0…100 %) |
-| `hall-sensor` | Hall (Magnetic) Sensor. OUT goes LOW near a magnet. | VCC GND OUT | - | magnet (0…100 %) |
-| `vibration-sensor` | Vibration Sensor (SW-420). DO switches rapidly when shaken. | VCC GND DO | - | vibration (0…100 %) |
-| `tilt-sensor` | Tilt Switch (SW-520D). Changes state above 45 degrees. | VCC GND DO | - | tilt (0…90 °) |
-| `touch-sensor` | Touch Button (TTP223). SIG goes HIGH when touched. | VCC GND SIG | - | touch (0…1) |
-| `mq135` | MQ-135 Air Quality. CO2, ammonia, smoke. Needs to warm up and draws a lot of current. | VCC GND DO AO | - | pollution (0…100 %) |
-| `mq3` | MQ-3 Alcohol Sensor. Alcohol in breath. | VCC GND DO AO | - | alcohol (0…100 %) |
-| `mq7` | MQ-7 Carbon Monoxide. Carbon monoxide gas. | VCC GND DO AO | - | co (0…100 %) |
-| `uv-sensor` | UV Sensor (GUVA-S12SD). 0.1 V per UV index. | VCC GND OUT | - | uv (0…11) |
-| `pulse-sensor` | Pulse Sensor. The output peaks on every heartbeat. | VCC GND S | - | pulse (40…180 bpm) |
-| `sharp-distance` | Sharp Infrared Distance (10-80 cm). The voltage falls in a curve with distance. | VCC GND OUT | - | distance (10…80 cm) |
-| `voltage-sensor` | Voltage Sensor Module (0-25 V). Divides VIN by 5. GND must be shared with the measured circuit. | VCC GND S VIN | - | - |
-| `current-sensor` | Current Sensor ACS712 (simulated). VCC/2 at zero current, 185 mV per ampere. The current is set with the slider. | VCC GND OUT | - | current (-5…5 A) |
-| `fsr-module` | Force Sensor (FSR). The output rises as you press. | VCC GND AO | - | force (0…100 N) |
-| `flex-sensor` | Flex Sensor. The output falls as it bends. | VCC GND AO | - | bend (0…90 °) |
-| `ph-sensor` | pH Sensor. 2.5 V at pH 7; rises in acid. | VCC GND PO | - | ph (0…14) |
-| `tds-sensor` | TDS Water Quality. Dissolved solids in water. | VCC GND A | - | tds (0…1000 ppm) |
-| `turbidity-sensor` | Turbidity Sensor. The voltage falls as the water gets cloudy. | VCC GND A | - | turbidity (0…100 %) |
-| `microwave-motion` | Microwave Motion (RCWL-0516). Detects motion even through walls. | VCC GND OUT | - | motion (0…1) |
-| `laser-module` | Laser Module (KY-008). Red laser. Do not point it at eyes. | VCC GND S | - | - |
-| `mq4` | MQ-4 Natural Gas (Methane). The AO voltage rises with natural gas. The real one needs 24 hours of preheating. | VCC GND DO AO | - | gas (0…100 %) |
-| `mq9` | MQ-9 Carbon Monoxide and Flammable Gas. The AO voltage rises with gas. | VCC GND DO AO | - | gas (0…100 %) |
-| `ldr-module` | Light Sensor Module (LDR). AO falls as light increases; DO is HIGH in the dark. | VCC GND DO AO | - | light (0…100 %) |
-| `capacitive-moisture` | Capacitive Soil Moisture Sensor. Does not corrode. The voltage falls as moisture rises. | GND VCC AOUT | - | humidity (0…100 %) |
-| `microphone-max4466` | Microphone Module (MAX4466). Outputs the sound wave around half of the supply voltage. | VCC GND OUT | - | sound (0…100 %) |
-| `hall-analog` | Analog Hall Sensor (49E). VCC/2 without a magnet; rises or falls with the pole. | VCC GND OUT | - | field (-100…100 mT) |
-| `ntc-module` | NTC Temperature Module. Voltage divider with a 10k NTC and 10k resistor. The output falls as temperature rises. | VCC GND AO | - | temperature (-20…100 °C) |
-| `door-sensor` | Magnetic Door Sensor Module. OUT is LOW while the door is closed and HIGH when it opens. | VCC GND OUT | - | open (0…1) |
+| `gas-mq2` | MQ-2 Gas Sensor. Smoke and flammable gas. DO goes LOW above 50%. | VCC GND DO AO | package=module/wired/terminal | gas (0…100 %) |
+| `joystick` | Joystick Module. Two axes and a button. | GND VCC VRX VRY SW | package=module/wired/terminal | x (-100…100), y (-100…100), pressed |
+| `keypad` | 4x4 Keypad. Matrix keypad. | R1 R2 R3 R4 C1 C2 C3 C4 | package=module/wired/terminal | key |
+| `ds18b20` | DS18B20 Temperature Sensor. One-wire digital temperature. Needs a 4.7k resistor between DATA and VCC. | GND DATA VCC | package=module/wired/terminal | temperature (-55…125 °C) |
+| `bmp280` | BMP280 Pressure/Temperature. Air pressure, temperature, altitude. The address is 0x76 on most modules. | VCC GND SCL SDA | address (text, default 0x76); package=module/wired/terminal | temperature (-40…85 °C), pressure (300…1100 hPa) |
+| `bme280` | BME280 Pressure/Temperature/Humidity. Like the BMP280, also measures humidity. | VCC GND SCL SDA | address (text, default 0x76); package=module/wired/terminal | temperature (-40…85 °C), pressure (300…1100 hPa), humidity (0…100 %) |
+| `mpu6050` | MPU6050 Accelerometer and Gyro. Tilt and rotation (GY-521). Address 0x68. | VCC GND SCL SDA XDA XCL AD0 INT | address (text, default 0x68); package=module/wired/terminal | roll (-90…90 °), pitch (-90…90 °), rotation (-250…250 °/s), temperature (-40…85 °C) |
+| `bh1750` | BH1750 Light Intensity. Reports light directly in lux. | VCC GND SCL SDA ADDR | address (text, default 0x23); package=module/wired/terminal | light (0…54000 lx) |
+| `hx711` | HX711 + Load Cell (Scale). Weighing module with a 5 kg load cell. Calibration factor 420. | GND DT SCK VCC | package=module/wired/terminal | weight (0…5000 g) |
+| `encoder` | Rotary Encoder (KY-040). Endless knob; CLK and DT change in turn on every click. | CLK DT SW VCC GND | package=module/wired/terminal | position (-100…100 clicks), pressed |
+| `aht20` | AHT20 Temp/Humidity. Small, accurate I2C temperature/humidity sensor (Adafruit_AHTX0). | VCC GND SCL SDA | package=module/wired/terminal | temperature (-40…85 °C), humidity (0…100 %) |
+| `sht31` | SHT31 Temp/Humidity. Very accurate temperature and humidity (Adafruit_SHT31). | VCC GND SCL SDA | address (text, default 0x44); package=module/wired/terminal | temperature (-40…125 °C), humidity (0…100 %) |
+| `vl53l0x` | VL53L0X Laser Distance. Millimeter distance by laser, 3-120 cm. | VCC GND SCL SDA XSHUT INT | package=module/wired/terminal | distance (30…1500 mm) |
+| `ir-receiver` | Infrared Remote Receiver. Reads a TV remote (IRremote). Pick the key code and press Send. | OUT GND VCC | package=module/wired/terminal | code (0…255), send |
+| `max6675` | MAX6675 + K Thermocouple. High temperatures such as ovens and soldering irons (0-1024 °C). | GND VCC SCK CS SO | package=module/wired/terminal | temperature (0…1000 °C) |
+| `pressure-sensor` | Pressure Sensor (0.5-4.5 V). Screw-in liquid/air pressure sensor. Powered from 5 V; gives 0.5 V at zero and 4.5 V at full pressure. | VCC GND OUT | range (bar, default 12); package=pin/terminal | pressure (0…100 %) |
+| `as5600` | AS5600 Magnetic Angle Sensor. Measures a magnet's angle with 12 bits. The I2C address is always 0x36; OUT also gives the angle as a voltage. | VCC GND SCL SDA DIR OUT GPO | package=module/wired/terminal | angle (0…360 °) |
+| `flame-sensor` | Flame Sensor (KY-026). Sees the infrared light of a flame. DO goes LOW when there is a flame. | VCC GND DO AO | package=module/wired/terminal | flame (0…100 %) |
+| `sound-sensor` | Sound Sensor (KY-038). Sound level. In noise DO goes LOW and AO fluctuates. | VCC GND DO AO | package=module/wired/terminal | sound (0…100 %) |
+| `obstacle-sensor` | Infrared Obstacle Sensor. OUT goes LOW if there is an obstacle within 30 cm. | VCC GND OUT | package=module/wired/terminal | distance (1…80 cm) |
+| `line-sensor` | Line Sensor (TCRT5000). DO is HIGH on a black line and LOW on white. | VCC GND DO AO | package=module/wired/terminal | black (0…100 %) |
+| `line-sensor-5` | 5-Channel Line Sensor. For line-following robots. The channel over the line goes HIGH. | VCC GND S1 S2 S3 S4 S5 | package=module/wired/terminal | line (-100…100 %) |
+| `rain-sensor` | Rain Sensor. AO falls as it gets wet. | VCC GND DO AO | package=module/wired/terminal | rain (0…100 %) |
+| `water-level` | Water Level Sensor. The output rises with the water level. | VCC GND S | package=module/wired/terminal | water (0…100 %) |
+| `hall-sensor` | Hall (Magnetic) Sensor. OUT goes LOW near a magnet. | VCC GND OUT | package=module/wired/terminal | magnet (0…100 %) |
+| `vibration-sensor` | Vibration Sensor (SW-420). DO switches rapidly when shaken. | VCC GND DO | package=module/wired/terminal | vibration (0…100 %) |
+| `tilt-sensor` | Tilt Switch (SW-520D). Changes state above 45 degrees. | VCC GND DO | package=module/wired/terminal | tilt (0…90 °) |
+| `touch-sensor` | Touch Button (TTP223). SIG goes HIGH when touched. | VCC GND SIG | package=module/wired/terminal | touch (0…1) |
+| `mq135` | MQ-135 Air Quality. CO2, ammonia, smoke. Needs to warm up and draws a lot of current. | VCC GND DO AO | package=module/wired/terminal | pollution (0…100 %) |
+| `mq3` | MQ-3 Alcohol Sensor. Alcohol in breath. | VCC GND DO AO | package=module/wired/terminal | alcohol (0…100 %) |
+| `mq7` | MQ-7 Carbon Monoxide. Carbon monoxide gas. | VCC GND DO AO | package=module/wired/terminal | co (0…100 %) |
+| `uv-sensor` | UV Sensor (GUVA-S12SD). 0.1 V per UV index. | VCC GND OUT | package=module/wired/terminal | uv (0…11) |
+| `pulse-sensor` | Pulse Sensor. The output peaks on every heartbeat. | VCC GND S | package=module/wired/terminal | pulse (40…180 bpm) |
+| `sharp-distance` | Sharp Infrared Distance (10-80 cm). The voltage falls in a curve with distance. | VCC GND OUT | package=module/wired/terminal | distance (10…80 cm) |
+| `voltage-sensor` | Voltage Sensor Module (0-25 V). Divides VIN by 5. GND must be shared with the measured circuit. | VCC GND S VIN | package=module/wired/terminal | - |
+| `current-sensor` | Current Sensor ACS712 (simulated). VCC/2 at zero current, 185 mV per ampere. The current is set with the slider. | VCC GND OUT | package=module/wired/terminal | current (-5…5 A) |
+| `fsr-module` | Force Sensor (FSR). The output rises as you press. | VCC GND AO | package=module/wired/terminal | force (0…100 N) |
+| `flex-sensor` | Flex Sensor. The output falls as it bends. | VCC GND AO | package=module/wired/terminal | bend (0…90 °) |
+| `ph-sensor` | pH Sensor. 2.5 V at pH 7; rises in acid. | VCC GND PO | package=module/wired/terminal | ph (0…14) |
+| `tds-sensor` | TDS Water Quality. Dissolved solids in water. | VCC GND A | package=module/wired/terminal | tds (0…1000 ppm) |
+| `turbidity-sensor` | Turbidity Sensor. The voltage falls as the water gets cloudy. | VCC GND A | package=module/wired/terminal | turbidity (0…100 %) |
+| `microwave-motion` | Microwave Motion (RCWL-0516). Detects motion even through walls. | VCC GND OUT | package=module/wired/terminal | motion (0…1) |
+| `laser-module` | Laser Module (KY-008). Red laser. Do not point it at eyes. | VCC GND S | package=module/wired/terminal | - |
+| `mq4` | MQ-4 Natural Gas (Methane). The AO voltage rises with natural gas. The real one needs 24 hours of preheating. | VCC GND DO AO | package=module/wired/terminal | gas (0…100 %) |
+| `mq9` | MQ-9 Carbon Monoxide and Flammable Gas. The AO voltage rises with gas. | VCC GND DO AO | package=module/wired/terminal | gas (0…100 %) |
+| `ldr-module` | Light Sensor Module (LDR). AO falls as light increases; DO is HIGH in the dark. | VCC GND DO AO | package=module/wired/terminal | light (0…100 %) |
+| `capacitive-moisture` | Capacitive Soil Moisture Sensor. Does not corrode. The voltage falls as moisture rises. | GND VCC AOUT | package=module/wired/terminal | humidity (0…100 %) |
+| `microphone-max4466` | Microphone Module (MAX4466). Outputs the sound wave around half of the supply voltage. | VCC GND OUT | package=module/wired/terminal | sound (0…100 %) |
+| `hall-analog` | Analog Hall Sensor (49E). VCC/2 without a magnet; rises or falls with the pole. | VCC GND OUT | package=module/wired/terminal | field (-100…100 mT) |
+| `ntc-module` | NTC Temperature Module. Voltage divider with a 10k NTC and 10k resistor. The output falls as temperature rises. | VCC GND AO | package=module/wired/terminal | temperature (-20…100 °C) |
+| `door-sensor` | Magnetic Door Sensor Module. OUT is LOW while the door is closed and HIGH when it opens. | VCC GND OUT | package=module/wired/terminal | open (0…1) |
 
 ### Motion and Sound
 
 | Written as | Part | Pins | Properties | Simulation inputs |
 |---|---|---|---|---|
-| `servo` | Servo Motor SG90. 0-180° position motor. | GND VCC SIG | package=pin/terminal | - |
-| `dc-motor` | DC Motor. Must not be connected directly to an Arduino pin. | 1 2 | resistance (Ω, default 10); rpm (rpm, default 6000); package=pin/terminal | - |
-| `buzzer` | Buzzer. active: sounds when powered. passive: needs tone(). | + - | type=passive/active | - |
+| `servo` | Servo Motor. 0-180° position motor. The model sets its current, speed and size. | GND VCC SIG | model=SG90/MG90S/MG996R/DS3225; package=pin/terminal | - |
+| `dc-motor` | DC Motor. Must not be connected directly to an Arduino pin. | 1 2 | resistance (Ω, default 10); rpm (rpm, default 6000); voltage (V, default 6); package=pin/terminal | - |
+| `buzzer` | Buzzer. active: sounds when powered. passive: needs tone(). | + - | type=passive/active; package=module/wired/terminal | - |
 | `relay` | Relay Module 5V. COM and NO are joined while IN is active. | VCC GND IN NO COM NC | trigger=HIGH/LOW; package=pin/terminal | - |
 | `stepper-motor` | Stepper Motor + ULN2003. Geared motor with 2048 steps/turn and its driver. | IN1 IN2 IN3 IN4 GND VCC | package=pin/terminal | - |
-| `l298n` | L298N Motor Driver Module. Drives two motors in both directions (2 A). Always on if ENA/ENB are not connected. | 12V GND 5V ENA IN1 IN2 IN3 IN4 ENB OUT1 OUT2 OUT3 OUT4 | - | - |
-| `tb6612` | TB6612FNG Motor Driver. Small, efficient motor driver (1.2 A). | VM VCC GND AO1 AO2 BO2 BO1 PWMA AIN2 AIN1 STBY BIN1 BIN2 PWMB | - | - |
-| `a4988` | A4988 Stepper Driver. Takes one step on every rising edge of STEP. RST and SLP must be joined. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | - | - |
+| `l298n` | L298N Motor Driver Module. Drives two motors in both directions (2 A). Always on if ENA/ENB are not connected. | 12V GND 5V ENA IN1 IN2 IN3 IN4 ENB OUT1 OUT2 OUT3 OUT4 | package=module/wired/terminal | - |
+| `tb6612` | TB6612FNG Motor Driver. Small, efficient motor driver (1.2 A). | VM VCC GND AO1 AO2 BO2 BO1 PWMA AIN2 AIN1 STBY BIN1 BIN2 PWMB | package=module/wired/terminal | - |
+| `a4988` | A4988 Stepper Driver. Takes one step on every rising edge of STEP. RST and SLP must be joined. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | package=module/wired/terminal | - |
 | `nema17` | NEMA17 Stepper Motor. 200 steps/turn, two coils. Needs a driver such as the A4988. | 1A 1B 2A 2B | package=pin/terminal | - |
-| `pca9685` | PCA9685 16-Channel Servo Driver. 16 servos or LEDs over two wires. VCC is logic power; power the servos separately. | GND OE SCL SDA VCC V+ P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 | address (text, default 0x40) | - |
-| `drv8833` | DRV8833 Motor Driver. Dual motor driver for small robots (1.5 A, 3-10 V). | IN1 IN2 IN3 IN4 GND VM OUT1 OUT2 OUT3 OUT4 | - | - |
-| `l9110s` | L9110S Motor Driver. Low-cost dual motor driver (0.8 A). | A-1A A-1B B-1A B-1B VCC GND OA1 OA2 OB1 OB2 | - | - |
+| `pca9685` | PCA9685 16-Channel Servo Driver. 16 servos or LEDs over two wires. VCC is logic power; power the servos separately. | GND OE SCL SDA VCC V+ P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 | address (text, default 0x40); package=module/wired/terminal | - |
+| `drv8833` | DRV8833 Motor Driver. Dual motor driver for small robots (1.5 A, 3-10 V). | IN1 IN2 IN3 IN4 GND VM OUT1 OUT2 OUT3 OUT4 | package=module/wired/terminal | - |
+| `l9110s` | L9110S Motor Driver. Low-cost dual motor driver (0.8 A). | A-1A A-1B B-1A B-1B VCC GND OA1 OA2 OB1 OB2 | package=module/wired/terminal | - |
+| `valve` | Solenoid Valve. A valve that opens when powered (normally closed). Driven by a transistor or relay; its coil needs a protection diode. | 1 2 | voltage (V, default 24); current (A, default 0.27); package=pin/terminal | - |
+| `pump` | Diaphragm Pump. Draws more current as pressure rises. The current value is for the highest pressure. | 1 2 | voltage (V, default 24); current (A, default 1); rpm (rpm, default 3000); package=pin/terminal | pressure (0…100 %) |
+| `load` | Generic Load. Any two-terminal load that is not listed: enter its voltage and current. With coil=yes a protection diode is expected. | 1 2 | voltage (V, default 12); current (A, default 0.5); coil (yes/no, default false); package=pin/terminal | - |
+| `can-motor` | CAN Robot Motor (RMD-X). A motor with a built-in driver. Takes speed and position through RMD-X messages (0x140 + id). | V+ GND CANH CANL | id (number, default 1); voltage (V, default 24); current (A, default 3); package=pin/terminal | - |
 
 ### ICs
 
@@ -283,34 +289,36 @@ In connections, use the label printed on the board (`uno.13`, `esp.D23`). On ESP
 
 | Written as | Part | Pins | Properties | Simulation inputs |
 |---|---|---|---|---|
-| `battery-9v` | 9V Battery. 9 V block battery. | + - | voltage (V, default 9); internal (Ω, default 1.7); package=pin/terminal | - |
-| `battery-aa4` | 4xAA Battery Holder (6V). Four AA batteries. | + - | voltage (V, default 6); internal (Ω, default 0.6); package=pin/terminal | - |
-| `lipo` | LiPo Battery 3.7V. Single-cell lithium battery. | + - | voltage (V, default 3.7); internal (Ω, default 0.08); package=pin/terminal | - |
+| `battery-9v` | 9V Battery. 9 V block battery. | + - | voltage (V, default 9); internal (Ω, default 1.7); capacity (mAh, default 500); package=pin/terminal | - |
+| `battery-aa4` | 4xAA Battery Holder (6V). Four AA batteries. | + - | voltage (V, default 6); internal (Ω, default 0.6); capacity (mAh, default 2000); package=pin/terminal | - |
+| `lipo` | LiPo Battery 3.7V. Single-cell lithium battery. | + - | voltage (V, default 3.7); internal (Ω, default 0.08); capacity (mAh, default 2000); package=pin/terminal | - |
 | `power-supply` | Bench Power Supply. Adjustable supply with a current limit. | + - | voltage (V, default 5); current (A, default 1); package=pin/terminal | - |
 | `7805` | 7805 5V Regulator. Makes 5 V from a 7-25 V input. | IN GND OUT | - | - |
 | `lm317` | LM317 Adjustable Regulator. Output = 1.25 × (1 + R2/R1). R1 between OUT-ADJ, R2 between ADJ-GND. | ADJ OUT IN | - | - |
 | `ams1117` | AMS1117 Regulator. Makes 3.3 V from a 5 V line. | GND OUT IN | output=3.3/5/1.8; package=tht/sot223 | - |
-| `lm2596` | LM2596 Buck Module. Steps a high voltage down efficiently (3 A). | IN+ IN- OUT+ OUT- | output (V, default 5) | - |
-| `mt3608` | MT3608 Boost Module. Steps a battery voltage up (2 A). | IN+ IN- OUT+ OUT- | output (V, default 9) | - |
+| `lm2596` | LM2596 Buck Module. Steps a high voltage down efficiently (3 A). | IN+ IN- OUT+ OUT- | output (V, default 5); package=module/wired/terminal | - |
+| `mt3608` | MT3608 Boost Module. Steps a battery voltage up (2 A). | IN+ IN- OUT+ OUT- | output (V, default 9); package=module/wired/terminal | - |
 | `usb-power` | USB 5V Power. USB adapter or power bank. | + - | voltage (V, default 5); internal (Ω, default 0.15); package=pin/terminal | - |
-| `adapter-12v` | 12V Adapter. 12 V 2 A adapter. | + - | voltage (V, default 12); internal (Ω, default 0.2); package=pin/terminal | - |
-| `battery-18650x2` | 2x18650 Battery (7.4V). Two lithium cells in series. | + - | voltage (V, default 7.4); internal (Ω, default 0.1); package=pin/terminal | - |
-| `battery-cr2032` | CR2032 Coin Cell (3V). Small battery; supplies a few mA. | + - | voltage (V, default 3); internal (Ω, default 15) | - |
-| `irf520-module` | IRF520 MOSFET Module. Switches loads such as motors and LED strips with a small signal. V+ and VIN are the same line. | SIG VCC GND V+ V- VIN | - | - |
-| `tp4056` | TP4056 Lithium Charger Module. Charges a single lithium cell at 1 A from 5 V USB. | IN+ IN- OUT+ BAT+ BAT- OUT- | - | - |
-| `level-shifter` | Level Shifter. Connects 5 V and 3.3 V boards in both directions. Works with I2C too. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | - | - |
+| `adapter-12v` | 12V Adapter. 12 V 2 A adapter. | + - | voltage (V, default 12); internal (Ω, default 0.2); current (A, default 2); package=pin/terminal | - |
+| `battery-18650x2` | 2x18650 Battery (7.4V). Two lithium cells in series. | + - | voltage (V, default 7.4); internal (Ω, default 0.1); capacity (mAh, default 2600); package=pin/terminal | - |
+| `battery-cr2032` | CR2032 Coin Cell (3V). Small battery; supplies a few mA. | + - | voltage (V, default 3); internal (Ω, default 15); capacity (mAh, default 220) | - |
+| `irf520-module` | IRF520 MOSFET Module. Switches loads such as motors and LED strips with a small signal. V+ and VIN are the same line. | SIG VCC GND V+ V- VIN | package=module/wired/terminal | - |
+| `tp4056` | TP4056 Lithium Charger Module. Charges a single lithium cell at 1 A from 5 V USB. | IN+ IN- OUT+ BAT+ BAT- OUT- | package=module/wired/terminal | - |
+| `level-shifter` | Level Shifter. Connects 5 V and 3.3 V boards in both directions. Works with I2C too. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | package=module/wired/terminal | - |
+| `adapter-24v` | 24V Adapter. 24 V switching adapter. Enter the current limit printed on its label. | + - | voltage (V, default 24); internal (Ω, default 0.15); current (A, default 3); package=pin/terminal | - |
 
 ### Measurement
 
 | Written as | Part | Pins | Properties | Simulation inputs |
 |---|---|---|---|---|
-| `voltmeter` | Voltmeter. Voltage between two points. Connected in parallel. | + - | - | - |
-| `ammeter` | Ammeter. Connected in series, measures current. | + - | - | - |
-| `signal-generator` | Signal Generator. Sine, square, triangle. | OUT GND | wave=sine/square/triangle; frequency (Hz, default 100); amplitude (V, default 2.5); offset (V, default 2.5) | - |
-| `ds3231` | DS3231 Precision Clock (RTC). Battery-backed clock; starts with the computer's time. | 32K SQW SCL SDA VCC GND | - | temperature (-40…85 °C) |
-| `ds1307` | DS1307 Clock (RTC). Battery-backed clock, runs on 5 V. | SQ DS SCL SDA VCC GND | - | - |
-| `ads1115` | ADS1115 16 Bit ADC. Four-channel, 16-bit voltage meter (Adafruit_ADS1X15). | VCC GND SCL SDA ADDR ALRT A0 A1 A2 A3 | address (text, default 0x48) | - |
-| `ina219` | INA219 Current/Voltage Meter. Connected in series with the load; reports voltage, current and power over I2C. | VCC GND SCL SDA VIN+ VIN- | address (text, default 0x40) | - |
+| `voltmeter` | Voltmeter. Voltage between two points. Connected in parallel. | + - | package=module/wired/terminal | - |
+| `ammeter` | Ammeter. Connected in series, measures current. | + - | package=module/wired/terminal | - |
+| `signal-generator` | Signal Generator. Sine, square, triangle. | OUT GND | wave=sine/square/triangle; frequency (Hz, default 100); amplitude (V, default 2.5); offset (V, default 2.5); package=module/wired/terminal | - |
+| `ds3231` | DS3231 Precision Clock (RTC). Battery-backed clock; starts with the computer's time. | 32K SQW SCL SDA VCC GND | package=module/wired/terminal | temperature (-40…85 °C) |
+| `ds1307` | DS1307 Clock (RTC). Battery-backed clock, runs on 5 V. | SQ DS SCL SDA VCC GND | package=module/wired/terminal | - |
+| `ads1115` | ADS1115 16 Bit ADC. Four-channel, 16-bit voltage meter (Adafruit_ADS1X15). | VCC GND SCL SDA ADDR ALRT A0 A1 A2 A3 | address (text, default 0x48); package=module/wired/terminal | - |
+| `ina219` | INA219 Current/Voltage Meter. Connected in series with the load; reports voltage, current and power over I2C. | VCC GND SCL SDA VIN+ VIN- | address (text, default 0x40); package=module/wired/terminal | - |
+| `can-transceiver` | CAN Transceiver (SN65HVD230). Connects the ESP32's CAN controller to the two-wire CAN bus. Both ends of the bus need 120 Ω. | VCC GND CTX CRX CANH CANL | package=module/wired/terminal | - |
 
 ## Supported Arduino libraries
 
@@ -359,6 +367,8 @@ Language: classes, structs, enums, arrays, pointers, references, String, #define
 - **Adafruit_INA219**: begin, getBusVoltage_V, getCurrent_mA, getPower_mW, getShuntVoltage_mV. **Adafruit_ADS1115** (Adafruit_ADS1X15.h): begin, setGain, readADC_SingleEnded, computeVolts
 - **VL53L0X**: init, setTimeout, startContinuous, readRangeContinuousMillimeters, readRangeSingleMillimeters. **Adafruit_VL53L0X**: begin, rangingTest(&m, false), readRange
 - **Adafruit_AHTX0** (aht20): begin, getEvent(&humidity, &temperature). **Adafruit_SHT31**: begin(0x44), readTemperature, readHumidity. **max6675.h**: MAX6675(SCK, CS, SO), readCelsius
+- **AS5600** (as5600, + Wire.h): begin, isConnected, detectMagnet, rawAngle, readAngle (0-4095), getCumulativePosition; derece = readAngle() * AS5600_RAW_TO_DEGREES
+- **CAN** (CAN.h, ESP32 + can-alici): CAN.setPins(rx, tx), begin(500E3), beginPacket(kimlik), write, endPacket, parsePacket, packetId, available, read
 - **NewPing** (hc-sr04): ping_cm, ping_median, convert_cm. **Bounce2**: Bounce, attach, interval, update, fell, rose. **PID_v1**: PID(&input, &output, &setpoint, Kp, Ki, Kd, DIRECT), SetMode, Compute, SetOutputLimits
 - **OneWire + DallasTemperature** (DS18B20): begin, requestTemperatures, getTempCByIndex, getTempFByIndex, getDeviceCount, setResolution
 - **Core**: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, millis, micros, delay, delayMicroseconds, tone, noTone, pulseIn, shiftOut, map, constrain, random, attachInterrupt, ledcSetup, ledcAttachPin, ledcAttach, ledcWrite
@@ -417,6 +427,49 @@ yazi ust 1.5 20,37 "My project v1"
 ```
 
 Units are mm. `kart` is the board size and corner radius; `kural` sets signal trace, power trace and clearance; `delik` is a mounting hole (diameter, position); `yazi ust` / `yazi alt` is text on the top / bottom side (height, position). `<name> x,y [angle] [alt] [kilit]` fixes a part (`alt`: bottom side, `kilit`: locked). For SMD, write the package on the part: `r1 = resistor 10k package=0805`. Use parts such as `connector-2` for wires.
+
+Power traces get wider by themselves according to the current. Write `terminal` on parts that draw more than 2.5 A or are screwed on, and `wired` on modules that sit away from the board: `v1 = valve 24V terminal`, `angle = as5600 wired`.
+
+## 3D placement (optional)
+
+If the board and parts go inside a 3D body, write a `system` block; the body file (STL, GLB) sits next to the project.
+
+```system
+body arm file=forearm.stl unit=mm opacity=0.4
+body upper file=upperarm.stl unit=mm
+joint elbow body=arm child=upper axis=0,1,0 center=150,0,35 angle=0..120
+pcb @ arm 12,40,8 rot=0,0,90
+srv @ upper 60,0,15
+cable srv path=arm:110,20,60
+setting clearance=0 heat=3 slack=10
+```
+
+Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; `rot` turns about x, then y, then z. `pcb` is the board itself. A joint's `child` body must be drawn where it sits at angle 0. Write `lid=yes` on a cover that comes off. Place only wired parts; the others sit on the board.
+
+## Choosing materials (optional)
+
+```materials
+v1 = "1/4 solenoid valve 24V" 265.47 TL shop=example.com date=2026-12-24
+esp = owned
+extra "PE tubing 1/4, 5 m" 100 TL qty=2 estimate
+```
+
+Give a price and shop only if you really looked them up; otherwise leave them out or add `estimate`. Never invent links.
+
+## Command line
+
+If you can run commands on the computer, test the result yourself:
+
+```sh
+devrelab check project.md --json --en
+devrelab run project.md --json --en
+devrelab power project.md --en
+devrelab pcb project.md --out board --search 40
+devrelab system project.md --json --en
+devrelab parts --search valve --json --en
+```
+
+Exit code 0 means fine, 1 means an error or a failed test. Keep fixing until `check` and `run` are clean.
 
 ## A board that is not in the list
 

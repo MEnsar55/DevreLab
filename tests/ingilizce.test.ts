@@ -17,7 +17,7 @@ it('kaynaktaki her Türkçe metnin İngilizcesi var', () => {
   dil.en = true
   // Metin olmayanlar: dil çözümleyicilerin kendi sözcükleri, dosya adları, kart kitaplıkları
   const M: Map<string, Set<string>> = cikar('src', ['libspec', 'pyspec', 'mcu/kutuphane', 'rehber', 'agrt', 'font.ts', 'core/ingilizce', 'core/ceviri', 'dil/ornek', 'dil/dil'])
-  const eksik = [...M].filter(([s]) => TR.test(s) && !/#include|\$\{|yield|^iste[gğ]|^Projem|window\.fetch|İPTAL|endüktör|^Uçlu Konnektör$|SIPARIS|PCB sipariş|\(\?:|\[\^|\\p\{|^[a-zçğıöşü]+$/.test(s)).filter(([s]) => { const y = t(s.replaceAll('{}', '7')); return TR.test(y.replace(/Türkçe/g, '')) }).map(([s, f]) => [...f][0] + '\t' + s)
+  const eksik = [...M].filter(([s]) => TR.test(s) && !/^DevreLab \{\} komut satırı|#include|\$\{|yield|^iste[gğ]|^Projem|window\.fetch|İPTAL|endüktör|^Uçlu Konnektör$|SIPARIS|PCB sipariş|\(\?:|\[\^|\\p\{|^[a-zçğıöşü]+$/.test(s)).filter(([s]) => { const y = t(s.replaceAll('{}', '7')); return TR.test(y.replace(/Türkçe/g, '')) }).map(([s, f]) => [...f][0] + '\t' + s)
   expect(eksik).toEqual([])
 })
 it('paketlerin adları ve açıklamaları çevrili', () => {

@@ -1,5 +1,5 @@
 import { katta, nokUz, pd, sekil } from './geo'
-import { gruplar } from './pcb'
+import { gerekenYol, gruplar } from './pcb'
 import type { Pad, Pcb, Track, Via } from './tip'
 /**
  * İki katmanlı otomatik yönlendirici. Her ağ gerçek genişliğiyle çizilir; ağlar önce birbirinin üstünden geçebilir,
@@ -17,12 +17,14 @@ class Kova {
 }
 interface Sinif { r: number; sahip: Int32Array[]; say: Uint16Array[] }
 interface Hucre { c: number; L: number; x: number; y: number }
+/** Yüksek akımlı hat, kartların içindeki ortak pinlerden geçirilmez: motor akımı ESP32 kartının kendi GND yolundan akmasın */
+const icten = (b: Pcb, n: number) => (b.nets.nets[n]?.akim ?? 0) < 0.5
 export function yonlendir(b: Pcb, sec: (net: number) => boolean): { tracks: Track[]; vias: Via[]; basarisiz: number[] } {
   const K = b.kural, W = Math.floor(b.w / S) + 1, H = Math.floor(b.h / S) + 1, N = W * H, kat = K.katman === 1 ? [1] : [0, 1], bos = { tracks: [], vias: [], basarisiz: [] as number[] }
-  const nets = [...new Set(b.pads.map(p => p.net))].filter(n => n >= 0 && sec(n)).map(n => ({ n, G: gruplar(b, n).filter(g => g.pads.length) })).filter(q => q.G.length > 1); if (!nets.length) return bos
+  const nets = [...new Set(b.pads.map(p => p.net))].filter(n => n >= 0 && sec(n)).map(n => ({ n, G: gruplar(b, n, icten(b, n)).filter(g => g.pads.length) })).filter(q => q.G.length > 1); if (!nets.length) return bos
   // ağ genişliği: kural, kullanıcı ayarı ve en dar ped aralığı
   const gen = new Map<number, number>()
-  for (const { n } of nets) { const t = b.nets.nets[n], ak = t?.gnd || t?.volt !== undefined, w = b.genis.get(n) ?? (ak ? K.guc : K.iz); let mx = w; for (const p of b.pads) if (p.net === n) for (const q of b.pads) if (q.net !== n && Math.hypot(p.x - q.x, p.y - q.y) < 2.3 && (!p.smd || !q.smd || p.kat === q.kat)) mx = Math.min(mx, 2 * (nokUz(sekil(q), p.x, p.y) - K.aralik - PAY)); gen.set(n, Math.max(0.15, Math.min(w, Math.floor(mx * 20) / 20))) }
+  for (const { n } of nets) { const t = b.nets.nets[n], ak = t?.gnd || t?.volt !== undefined, w = b.genis.get(n) ?? Math.max(ak ? K.guc : K.iz, gerekenYol(b, n) * (b.kalin ?? 1)); let mx = w; for (const p of b.pads) if (p.net === n) for (const q of b.pads) if (q.net !== n && Math.hypot(p.x - q.x, p.y - q.y) < 2.3 && (!p.smd || !q.smd || p.kat === q.kat)) mx = Math.min(mx, 2 * (nokUz(sekil(q), p.x, p.y) - K.aralik - PAY)); gen.set(n, Math.max(0.15, Math.min(w, Math.floor(mx * 20) / 20))) }
   const sinif = new Map<number, Sinif>()
   const damga = (d: Int32Array, x0: number, y0: number, x1: number, y1: number, n: number, uz: (x: number, y: number) => number) => { for (let y = Math.max(0, Math.floor(y0 / S)); y <= Math.min(H - 1, Math.ceil(y1 / S)); y++) for (let x = Math.max(0, Math.floor(x0 / S)); x <= Math.min(W - 1, Math.ceil(x1 / S)); x++) if (uz(x * S, y * S) < -1e-6) { const i = y * W + x; d[i] = d[i] === -1 || d[i] === n ? n : -2 } }
   const ped = b.pads.map(p => ({ p, s: sekil(p) }))
@@ -57,7 +59,8 @@ export function yonlendir(b: Pcb, sec: (net: number) => boolean): { tracks: Trac
     const o = q.pads.flatMap(p => pedHucre(p, sn, n))
     for (const t of q.tracks) { const u = Math.hypot(t.x2 - t.x1, t.y2 - t.y1), m = Math.max(1, Math.ceil(u / S)); for (let i = 0; i <= m; i++) { const x = t.x1 + (t.x2 - t.x1) * i / m, y = t.y1 + (t.y2 - t.y1) * i / m; o.push({ c: Math.round(y / S) * W + Math.round(x / S), L: t.layer, x, y }) } }
     for (const v of q.vias) for (const L of kat) o.push({ c: Math.round(v.y / S) * W + Math.round(v.x / S), L, x: v.x, y: v.y })
-    return o.filter(h => h.c >= 0 && h.c < N)
+    // yuvarlanan başlangıç noktası komşu hattın payına düşmesin
+    const ic = o.filter(h => h.c >= 0 && h.c < N), uy = ic.filter(h => { const s = sn.sahip[h.L][h.c]; return s === -1 || s === n }); return uy.length ? uy : ic
   }
   // GND dolgusunun içindeki her nokta bir hedeftir: üst yüzdeki ped tek bir geçişle bağlanır
   const dolguHucre = (n: number, grup: ReturnType<typeof gruplar>) => { const o = grup.map(() => [] as Hucre[]); for (const d of b.dolgu) if (d.net === n) { const sahibi = new Map<number, number>(); const bak = (k: number, x: number, y: number) => { const X = Math.floor(x / d.g), Y = Math.floor(y / d.g), v = X >= 0 && Y >= 0 && X < d.W && Y < d.H ? d.bol[Y * d.W + X] : -1; if (v >= 0) sahibi.set(v, k) }
@@ -85,7 +88,7 @@ export function yonlendir(b: Pcb, sec: (net: number) => boolean): { tracks: Trac
           if (fd) { const e = DX[k] + DY[k] * W; if (e !== fd) a += 0.35 }
           gev(ds, g0 + a, s)
         }
-        if (kat.length > 1) { const t = c * 2 + 1 - L, o0 = sn.sahip[1 - L][c]; if (gecit[c] === n) gev(t, g0 + 0.3, s); else if (VS.sahip[0][c] === -1 || VS.sahip[0][c] === n) if ((VS.sahip[1][c] === -1 || VS.sahip[1][c] === n) && (o0 === -1 || o0 === n)) { const q = VS.say[0][c] + VS.say[1][c]; if (!q || pf) gev(t, g0 + VIA + q * pf * 1.5 + gecis[t] * (pf ? 1 : 0.1), s) } }
+        if (kat.length > 1) { const t = c * 2 + 1 - L, o0 = sn.sahip[1 - L][c]; if (gecit[c] === n) { const q = sn.say[1 - L][c]; if ((o0 === -1 || o0 === n || hd[t] === tur) && (!q || pf)) gev(t, g0 + 0.3 + q * pf, s) } else if (VS.sahip[0][c] === -1 || VS.sahip[0][c] === n) if ((VS.sahip[1][c] === -1 || VS.sahip[1][c] === n) && (o0 === -1 || o0 === n)) { const q = VS.say[0][c] + VS.say[1][c]; if (!q || pf) gev(t, g0 + VIA + q * pf * 1.5 + gecis[t] * (pf ? 1 : 0.1), s) } }
       }
       if (son < 0) { if (!eksikOlur) return null; agac.clear(); for (const h of kalan.shift()!) agac.add(h.c * 2 + h.L); continue }
       const P: Yol = []; for (let s = son; s >= 0; s = nere[s]) P.push(s); P.reverse(); yollar.push(P); for (const s of P) agac.add(s)

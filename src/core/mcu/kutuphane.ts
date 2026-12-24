@@ -143,6 +143,39 @@ public:
   uint16_t readRange() { delay(33); return _r2(0x1E); }
 };
 `,
+  'AS5600.h': `
+#define AS5600_RAW_TO_DEGREES 0.087890625
+#define AS5600_CLOCK_WISE 0
+#define AS5600_COUNTERCLOCK_WISE 1
+class AS5600 {
+  int32_t _son; int32_t _tur; bool _ilk;
+  uint8_t _r8(uint8_t r) { Wire.beginTransmission(0x36); Wire.write(r); if (Wire.endTransmission() != 0) return 0; Wire.requestFrom(0x36, 1); return Wire.read(); }
+  uint16_t _r16(uint8_t r) { Wire.beginTransmission(0x36); Wire.write(r); if (Wire.endTransmission() != 0) return 0; Wire.requestFrom(0x36, 2); uint16_t v = Wire.read(); return ((v << 8) | Wire.read()) & 0x0FFF; }
+public:
+  AS5600() { _son = 0; _tur = 0; _ilk = true; }
+  bool begin(uint8_t yon = 255) { Wire.begin(); return isConnected(); }
+  bool isConnected() { Wire.beginTransmission(0x36); return Wire.endTransmission() == 0; }
+  uint16_t rawAngle() { return _r16(0x0C); } uint16_t readAngle() { return _r16(0x0E); } uint8_t readStatus() { return _r8(0x0B); } uint8_t readAGC() { return _r8(0x1A); } uint16_t readMagnitude() { return _r16(0x1B); }
+  bool detectMagnet() { return (readStatus() & 0x20) != 0; } bool magnetTooStrong() { return (readStatus() & 0x08) != 0; } bool magnetTooWeak() { return (readStatus() & 0x10) != 0; } void setDirection(uint8_t y) { }
+  int32_t getCumulativePosition() { int32_t a = readAngle(); if (_ilk) { _ilk = false; _son = a; } int32_t d = a - _son; if (d > 2048) _tur -= 4096; else if (d < -2048) _tur += 4096; _son = a; return _tur + a; }
+};
+`,
+  'CAN.h': `
+class CANControllerClass {
+  int rx, tx, n, k, boy; long _id, _pid; uint32_t a, c, ra, rc;
+public:
+  CANControllerClass() { rx = 4; tx = 5; n = 0; k = 0; boy = 0; _id = 0; _pid = -1; a = 0; c = 0; ra = 0; rc = 0; }
+  void setPins(int r, int t) { rx = r; tx = t; } int begin(long hiz) { return 1; } void end() { } int filter(int id) { return 1; }
+  int beginPacket(int id, int dlc = -1, bool rtr = false) { _id = id; n = 0; a = 0; c = 0; return 1; } int beginExtendedPacket(long id, int dlc = -1, bool rtr = false) { return beginPacket(id); }
+  size_t write(uint8_t b) { if (n >= 8) return 0; if (n < 4) a |= (uint32_t)b << (8 * n); else c |= (uint32_t)b << (8 * (n - 4)); n++; return 1; }
+  size_t write(const uint8_t *b, size_t l) { for (size_t i = 0; i < l; i++) write(b[i]); return l; }
+  int endPacket() { return _canAt(tx, _id, n, a, c); }
+  int parsePacket() { if (!_canAl(rx)) { _pid = -1; boy = 0; k = 0; return 0; } _pid = _canVeri(0); boy = _canVeri(1); ra = _canVeri(2); rc = _canVeri(3); k = 0; return boy; }
+  long packetId() { return _pid; } int packetDlc() { return boy; } bool packetRtr() { return false; } bool packetExtended() { return _pid > 0x7FF; } int available() { return boy - k; }
+  int read() { if (k >= boy) return -1; uint8_t v = k < 4 ? (ra >> (8 * k)) & 0xFF : (rc >> (8 * (k - 4))) & 0xFF; k++; return v; } int peek() { if (k >= boy) return -1; return k < 4 ? (ra >> (8 * k)) & 0xFF : (rc >> (8 * (k - 4))) & 0xFF; }
+};
+CANControllerClass CAN;
+`,
   'IRremote.h': IR, 'IRremote.hpp': IR,
   'max6675.h': `
 class MAX6675 {
@@ -359,5 +392,7 @@ export const KUTUPHANE_OZET = `- **Adafruit_BMP280 / Adafruit_BME280**: begin(0x
 - **Adafruit_INA219**: begin, getBusVoltage_V, getCurrent_mA, getPower_mW, getShuntVoltage_mV. **Adafruit_ADS1115** (Adafruit_ADS1X15.h): begin, setGain, readADC_SingleEnded, computeVolts
 - **VL53L0X**: init, setTimeout, startContinuous, readRangeContinuousMillimeters, readRangeSingleMillimeters. **Adafruit_VL53L0X**: begin, rangingTest(&m, false), readRange
 - **Adafruit_AHTX0** (aht20): begin, getEvent(&nem, &sicaklik). **Adafruit_SHT31**: begin(0x44), readTemperature, readHumidity. **max6675.h**: MAX6675(SCK, CS, SO), readCelsius
+- **AS5600** (as5600, + Wire.h): begin, isConnected, detectMagnet, rawAngle, readAngle (0-4095), getCumulativePosition; derece = readAngle() * AS5600_RAW_TO_DEGREES
+- **CAN** (CAN.h, ESP32 + can-alici): CAN.setPins(rx, tx), begin(500E3), beginPacket(kimlik), write, endPacket, parsePacket, packetId, available, read
 - **NewPing** (hc-sr04): ping_cm, ping_median, convert_cm. **Bounce2**: Bounce, attach, interval, update, fell, rose. **PID_v1**: PID(&giris, &cikis, &hedef, Kp, Ki, Kd, DIRECT), SetMode, Compute, SetOutputLimits
 - **OneWire + DallasTemperature** (DS18B20): begin, requestTemperatures, getTempCByIndex, getTempFByIndex, getDeviceCount, setResolution`

@@ -1,6 +1,6 @@
 import type { Circuit, PinDef } from './types'
 import { pinPos } from './geom'
-export interface Net { id: number; name: string; pins: { c: string; p: PinDef }[]; gnd: boolean; volt?: number }
+export interface Net { id: number; name: string; pins: { c: string; p: PinDef }[]; gnd: boolean; volt?: number; /** Hattın en yüksek akımı (A); PCB kurulurken yazılır */ akim?: number }
 export interface Netlist { nets: Net[]; of: Map<string, number>; at: (c: string, p: string) => number }
 export function buildNets(cc: Circuit): Netlist {
   const par = new Map<string, string>()

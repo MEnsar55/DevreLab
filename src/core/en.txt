@@ -1552,3 +1552,272 @@ Devreyi göster ⇒ Show the circuit
 Göster ve çalıştır ⇒ Show and run
 Yapay zekâ ile yap… ⇒ Make with AI…
 Yapay zekâ ile yap ⇒ Make with AI
+Kart paketleri bulunamadı. ⇒ The board packs were not found.
+Proje dosyası yazılmamış. ⇒ No project file given.
+Dosya bulunamadı: {} ⇒ File not found: {}
+{} gövdesinin dosyası bulunamadı: {} ⇒ The file of body {} was not found: {}
+Dosyayı projenin yanına koy ya da yolunu düzelt. ⇒ Put the file next to the project or fix its path.
+{} gövdesi okunamadı: {} ⇒ Body {} could not be read: {}
+Uyan parça yok. ⇒ No matching part.
+Senaryo geçti. ⇒ Test passed.
+Senaryo başarısız. ⇒ Test failed.
+{} geçiş ⇒ {} vias
+{} eksik bağlantı ⇒ {} missing connections
+Alınacakların toplamı ⇒ Total to buy
+{} kalemin fiyatı yok ⇒ {} items have no price
+elimde ⇒ owned
+ortalama ⇒ average
+en çok ⇒ at most
+sınır ⇒ limit
+pay ⇒ margin
+pil ⇒ battery
+saat ⇒ hours
+tel ⇒ wires
+Besleme hattı bulunamadı. ⇒ No supply rail found.
+Projede sistem bloğu yok. ⇒ The project has no system block.
+dosya yok ⇒ file missing
+Bilinmeyen komut: {} ⇒ Unknown command: {}
+"{}" görünümü yok. Görünümler: devre, sema, pcb, 3b, sistem ⇒ There is no "{}" view. Views: circuit, schematic, pcb, 3d, system
+Arayüz derlemesi bulunamadı; önce "npm run build" çalıştır. ⇒ The built interface was not found; run "npm run build" first.
+Görüntü için Chrome ya da Edge gerekli; bulunamadı. Yerini DEVRELAB_TARAYICI değişkenine yazabilirsin. ⇒ An image needs Chrome or Edge, and neither was found. You can put its path in the DEVRELAB_TARAYICI variable.
+Görüntü 60 saniyede alınamadı. ⇒ The image could not be taken within 60 seconds.
+Yardım için: devrelab --help ⇒ For help: devrelab --help
+DevreLab {} komut satırı ⇒ DevreLab {} command line
+Kullanım: devrelab <komut> proje.md [seçenekler] ⇒ Usage: devrelab <command> project.md [options]
+Devreyi, kodu, güç hatlarını ve sistem yerleşimini denetler ⇒ (check) Checks the circuit, code, supply rails and system layout
+Senaryoyu koşar; senaryo yoksa --sure kadar çalıştırır ⇒ (run) Runs the test block; without one, runs for --time ms
+Kartı kurar; Gerber, delik, malzeme listesi, GLB ve STL yazar ⇒ Builds the board; writes Gerber, drill, BOM, GLB and STL files
+Satın alma listesi ve toplam ⇒ (materials) Shopping list and total
+Her besleme hattının akımı, sınırı, payı ve pil süresi ⇒ (power) Current, limit, margin and battery life of every supply rail
+3B yerleşim, çarpışma, kablo boyları ⇒ (system) 3D layout, collisions, cable lengths
+Resim çeker (Chrome ya da Edge gerekir) ⇒ (image) Takes a picture (needs Chrome or Edge)
+Parça ve kart listesi, pin adlarıyla ⇒ (parts) Lists parts and boards with their pin names
+Devre dilini ve dosya biçimini anlatan rehberi yazar ⇒ (guide) Prints the guide to the circuit language and file format
+Seçenekler ⇒ Options
+Sonucu JSON olarak yazar ⇒ Prints the result as JSON
+Dosyaların yazılacağı klasör; goruntu için resim dosyası ⇒ (--out) Output folder; for image, the picture file
+parcalar: yalnız uyanlar · pcb: denenecek yerleşim sayısı ⇒ (--search) parts: only matches · pcb: number of placements to try
+calistir: senaryo yoksa çalışma süresi (varsayılan 2000) ⇒ (--time) run: duration when there is no test (default 2000)
+goruntu: devre, sema, pcb, 3b ya da sistem ⇒ (--view) image: circuit, schematic, pcb, 3d or system
+pcb: bulunan yerleşimi proje dosyasının pcb bloğuna yazar ⇒ pcb: writes the placement found into the project's pcb block
+İngilizce çıktı ⇒ English output
+Çıkış kodu: 0 sorunsuz · 1 hata ya da başarısız senaryo · 2 yanlış kullanım ⇒ Exit code: 0 fine · 1 error or failed test · 2 wrong usage
+Başlangıç: önce "devrelab rehber" çıktısını oku, proje.md yaz, sonra denetle ve calistir. ⇒ To start: read the output of "devrelab guide --en", write project.md, then check and run it.
+Örnek → olcu: 43x21x14 (en x boy x yükseklik, mm) ⇒ Example → size: 43x21x14 (width x depth x height, mm)
+Örnek → agirlik: 12 (gram) ⇒ Example → weight: 12 (grams)
+Örnek → delikler: 2.5,2.5,3.2 40.5,2.5,3.2 (x,y,çap mm) ⇒ Example → holes: 2.5,2.5,3.2 40.5,2.5,3.2 (x,y,diameter mm)
+Örnek → soketler: sol:10:9:25 (kenar:konum:genişlik:önündeki boşluk, mm) ⇒ Example → sockets: left:10:9:25 (side:position:width:clearance in front, mm)
+Örnek → gerilim: 24 ⇒ Example → voltage: 24
+Örnek → baglanti: kablolu ⇒ Example → connection: wired
+Sistem ⇒ System
+Malzeme ⇒ Materials
+{} kaynaklarının artı uçları doğrudan birleşik. ⇒ The positive terminals of the sources {} are joined directly.
+Gerilimler tam eşit olmadığı için biri diğerine akım basar; yükü de eşit paylaşmazlar. ⇒ Their voltages are never exactly equal, so one pushes current into the other, and they do not share the load evenly.
+Her kaynağın artısına çıkışa bakan bir Schottky diyot koy ya da yükleri iki kaynağa böl; GND ortak kalsın. ⇒ Put a Schottky diode facing the output on each source's positive, or split the loads between the two sources; keep GND common.
+{} doğrudan {}.{} pinine bağlı. ⇒ {} is connected directly to pin {}.{}.
+Bu yük pinin verebileceğinden (20-40 mA) çok akım çeker. ⇒ This load draws more current than the pin can supply (20-40 mA).
+{} üzerinde koruma diyodu yok. ⇒ {} has no protection diode.
+Bobin kapanınca yüksek ters gerilim üretir ve transistörü bozar. ⇒ When a coil switches off it produces a high reverse voltage that destroys the transistor.
+Bobine ters paralel 1N4007 bağla. ⇒ Connect a 1N4007 in reverse parallel with the coil.
+{}.{} ucu boşta. ⇒ Terminal {}.{} is not connected.
+Devre tamamlanmadığı için çalışmaz. ⇒ The circuit is not complete, so it will not work.
+{} {} V için; bağlı olduğu hat {} V. ⇒ {} is for {} V, but its rail is {} V.
+Fazla gerilim bobini ısıtır ve yakar. ⇒ Too much voltage overheats and burns the coil.
+Düşük gerilimde çalışmayabilir. ⇒ It may not work at low voltage.
+Uygun gerilimli kaynak kullan ya da parçanın gerilim değerini düzelt. ⇒ Use a source with the right voltage or correct the part's voltage value.
+{} hattına bağlı parçalar ortalama {} ister, kaynak {} verir. ⇒ The parts on rail {} need {} on average; the source gives {}.
+{} hattı aynı anda en çok {} isteyebilir, kaynak {} verir. ⇒ Rail {} may need up to {} at once; the source gives {}.
+En çok akım çekenler: {}. ⇒ Largest loads: {}.
+Daha güçlü kaynak kullan ya da büyük yükleri ayrı kaynaktan besle; GND ortak kalsın. ⇒ Use a stronger source or power the large loads separately; keep GND common.
+Örnekler: v1 = "24V vana" 265.47 TL magaza=ornek.com | esp = elimde | ek "M3 vida" 40 TL ⇒ Examples: v1 = "24V valve" 265.47 TL shop=example.com | esp = owned | extra "M3 screw" 40 TL
+Tarih anlaşılamadı: "{}" ⇒ Date not understood: "{}"
+Biçim: tarih=2026-12-24 ⇒ Format: date=2026-12-24
+Ayarlar: magaza, tarih, adet ⇒ Settings: shop, date, qty
+Fiyat örneği: 265.47 TL ⇒ Price example: 265.47 TL
+Devrede "{}" adında bir parça yok. ⇒ The circuit has no part named "{}".
+Devrede olmayan kalemler için: ek "M3 vida" 40 TL ⇒ For items outside the circuit: extra "M3 screw" 40 TL
+LM2596 modülü ⇒ LM2596 module
+MP1584 modülü (22x17 mm) ⇒ MP1584 module (22x17 mm)
+XL4015 modülü ⇒ XL4015 module
+MT3608 modülü ⇒ MT3608 module
+XL6009 modülü ⇒ XL6009 module
+L298N modülü ⇒ L298N module
+BTS7960 modülü ⇒ BTS7960 module
+, daha büyük ⇒ , larger
+Parça;Ürün;Adet;Birim fiyat;Tutar;Para;Mağaza;Fiyat tarihi;Not ⇒ Part;Product;Qty;Unit price;Amount;Currency;Shop;Price date;Note
+{} pininde CAN alıcı-vericisi yok ya da beslenmiyor. ⇒ There is no CAN transceiver on pin {}, or it has no power.
+CTX, CRX, VCC ve GND uçlarını denetle. ⇒ Check the CTX, CRX, VCC and GND terminals.
+CAN hattında iletiyi alan yok. ⇒ Nobody on the CAN bus received the message.
+CANH ve CANL uçlarını ve karşı cihazın beslemesini denetle. ⇒ Check the CANH and CANL terminals and the other device's power.
+Devir (anma geriliminde) ⇒ Speed (at rated voltage)
+Anma gerilimi ⇒ Rated voltage
+Çektiği akım ⇒ Current draw
+Selenoid Vana ⇒ Solenoid Valve
+Elektrik verilince açılan vana (normalde kapalı). Transistör ya da röle ile sürülür, bobini koruma diyodu ister. ⇒ A valve that opens when powered (normally closed). Driven by a transistor or relay; its coil needs a protection diode.
+Diyaframlı Pompa ⇒ Diaphragm Pump
+Basınç yükseldikçe daha çok akım çeker. Akım değeri en yüksek basınç içindir. ⇒ Draws more current as pressure rises. The current value is for the highest pressure.
+Genel Yük ⇒ Generic Load
+Listede olmayan iki uçlu her yük: gerilimini ve akımını yaz. bobin=evet ise koruma diyodu istenir. ⇒ Any two-terminal load that is not listed: enter its voltage and current. With coil=yes a protection diode is expected.
+Bobinli mi ⇒ Has a coil
+Basınç Sensörü (0,5-4,5 V) ⇒ Pressure Sensor (0.5-4.5 V)
+Vidalı sıvı/hava basınç sensörü. 5 V ile beslenir; sıfır basınçta 0,5 V, tam basınçta 4,5 V verir. ⇒ Screw-in liquid/air pressure sensor. Powered from 5 V; gives 0.5 V at zero and 4.5 V at full pressure.
+En yüksek basınç ⇒ Highest pressure
+AS5600 Manyetik Açı Sensörü ⇒ AS5600 Magnetic Angle Sensor
+Mıknatısın açısını 12 bit ölçer. I2C adresi hep 0x36; OUT ucu açıyı gerilim olarak da verir. ⇒ Measures a magnet's angle with 12 bits. The I2C address is always 0x36; OUT also gives the angle as a voltage.
+CAN Alıcı-Verici (SN65HVD230) ⇒ CAN Transceiver (SN65HVD230)
+ESP32'nin CAN denetleyicisini iki telli CAN hattına bağlar. Hattın iki ucunda 120 Ω olmalı. ⇒ Connects the ESP32's CAN controller to the two-wire CAN bus. Both ends of the bus need 120 Ω.
+CAN'li Robot Motoru (RMD-X) ⇒ CAN Robot Motor (RMD-X)
+Sürücüsü içinde olan motor. RMD-X iletileriyle (0x140 + kimlik) hız ve konum alır. ⇒ A motor with a built-in driver. Takes speed and position through RMD-X messages (0x140 + id).
+CAN kimliği ⇒ CAN id
+24V Adaptör ⇒ 24V Adapter
+24 V anahtarlamalı adaptör. Akım sınırını üstündeki etikete göre yaz. ⇒ 24 V switching adapter. Enter the current limit printed on its label.
+Kapasite ⇒ Capacity
+0-180° konum motoru. Modeli akımını, hızını ve ölçüsünü belirler. ⇒ 0-180° position motor. The model sets its current, speed and size.
+{} yolundan {} A geçebilir; {} yol yaklaşık {} A taşır. ⇒ Up to {2} A may flow through the {1} trace; a {3} trace carries about {4} A.
+Hattın genişliğini en az {} yap ya da GND dolgusunu aç. ⇒ Make the net at least {} wide or turn on the GND pour.
+{} ucundan {} A geçebilir; pin başlığı yaklaşık 2,5 A taşır. ⇒ Up to {2} A may flow through {1}; a pin header carries about 2.5 A.
+Parçaya "klemens" yaz: vidalı klemens 10 A taşır. ⇒ Write "terminal" on the part: a screw terminal carries 10 A.
+{} {} girişinin önünde {} var; kablo takmak zor olur. ⇒ {3} is in front of the {1} {2} opening; plugging in a cable will be hard.
+Parçayı döndür ya da aralarını aç. ⇒ Rotate the part or move them apart.
+açık ⇒ open
+kapalı ⇒ closed
+{} akım sınırında: {} A. ⇒ {} is at its current limit: {} A.
+Yük daha çok akım istiyor; adaptörün gerilimi düşer ya da kapanır. ⇒ The load wants more current; the adapter's voltage drops or it shuts off.
+Daha güçlü adaptör kullan ya da yükleri aynı anda çalıştırma. ⇒ Use a stronger adapter or do not run the loads at the same time.
+Küçük DC motorlar 3-12 V arasında çalışır. Motorun daha yüksek gerilimliyse gerilim=24 gibi yaz. ⇒ Small DC motors work between 3 and 12 V. If your motor is rated higher, write for example voltage=24.
+Motorun anma gerilimi {} V. ⇒ The motor is rated for {} V.
+{} üzerinde {} V var, anma gerilimi {} V. ⇒ {} has {} V across it; it is rated for {} V.
+{}: CANH ile CANL yer değiştirmiş. ⇒ {}: CANH and CANL are swapped.
+CANH → CANH, CANL → CANL olacak şekilde bağla. ⇒ Connect CANH → CANH and CANL → CANL.
+Dosya STL biçiminde değil. ⇒ The file is not an STL file.
+Dosyada üçgen bulunamadı. ⇒ No triangles were found in the file.
+Dosyada geçersiz sayı var. ⇒ The file contains an invalid number.
+Dosya GLB biçiminde değil. ⇒ The file is not a GLB file.
+Sıkıştırılmış GLB (Draco/Meshopt) açılamıyor; sıkıştırmadan dışa aktar. ⇒ Compressed GLB (Draco/Meshopt) cannot be opened; export it without compression.
+STEP dosyası açılamıyor; CAD programından STL ya da GLB olarak dışa aktar. ⇒ STEP files cannot be opened; export as STL or GLB from your CAD program.
+{} {} girişinin önü kapalı: {}{}. ⇒ The {} {} opening is blocked: {}{}.
+Kartı döndür ya da gövdeye fiş için açıklık bırak. ⇒ Rotate the board or leave an opening for the plug in the body.
+{}, {} gövdesine {} giriyor{}. ⇒ {} goes {3} into body {2}{4}.
+{} ile {} {} iç içe{}. ⇒ {} and {} overlap by {}{}.
+Parçayı taşı, döndür ya da gövdeyi büyüt. ⇒ Move or rotate the part, or make the body larger.
+Ölçülerden biri tahmindir; kesin karar için parçayı ölç. ⇒ One of the sizes is an estimate; measure the part to be sure.
+Isınan {}, {} gövdesine {} payından yakın. ⇒ {}, which gets hot, is closer to body {} than the {} clearance.
+Hava boşluğu bırak ya da soğutucu tak; PLA yaklaşık 55 °C’de yumuşar. ⇒ Leave an air gap or fit a heat sink; PLA softens at about 55 °C.
+{}, {} gövdesinin dışında duruyor. ⇒ {} is outside body {}.
+Konumunu denetle. ⇒ Check its position.
+{} montaj deliklerinden {} tanesinin altı boş{}. ⇒ {2} of the mounting holes of {1} have nothing under them{3}.
+(en çok {}) ⇒ (up to {})
+Gövdeye bu deliklerin altına ayak ekle ya da kartı ayaklara oturt. ⇒ Add posts under these holes in the body or seat the board on its posts.
+{} üzerindeki {} vidaya yukarıdan ulaşılamıyor. ⇒ {2} screws on {1} cannot be reached from above.
+Tornavida için açıklık bırak; üstteki parça sökülüyorsa gövde satırına kapak=evet yaz. ⇒ Leave room for a screwdriver; if the part above comes off, write lid=yes on its body line.
+{} kablosundan {} A geçebilir; {} mm² ince. ⇒ Up to {2} A may flow through the {1} cable; {3} mm² is thin.
+En az {} mm² kullan. ⇒ Use at least {} mm².
+{} kablosunda {} V düşüm olur. ⇒ The {} cable drops {} V.
+Daha kalın kablo kullan ya da kaynağı yaklaştır. ⇒ Use a thicker cable or bring the source closer.
+{} kablosu {} mm yarıçapla bükülüyor; en az {} mm olmalı. ⇒ The {} cable bends with a radius of {} mm; it should be at least {} mm.
+Eklemde sürekli bükülen kablo dar yarıçapta kısa sürede kopar. ⇒ A cable that keeps bending at a joint breaks quickly when the radius is tight.
+Ara noktaları birbirinden uzaklaştır. ⇒ Move the waypoints further apart.
+yüksük ⇒ ferrule
+dişi pin ⇒ female pin
+parça ucu ⇒ part terminal
+Kablo;Nereden;Nereye;Renk;Kesit (mm²);Boy (mm);Uçlar;En yüksek akım (A);Gerilim düşümü (V) ⇒ Cable;From;To;Color;Section (mm²);Length (mm);Ends;Peak current (A);Voltage drop (V)
+{}: "{}" üç sayı olmalı. ⇒ {}: "{}" must be three numbers.
+Örnek: 12,40,8 ⇒ Example: 12,40,8
+{} gövdesinin dosyası yazılmamış. ⇒ Body {} has no file.
+Örnek: govde kol dosya=onkol.stl birim=mm ⇒ Example: body arm file=forearm.stl unit=mm
+"{}" birimi bilinmiyor. ⇒ Unknown unit "{}".
+Birimler: mm, cm, m, inc ⇒ Units: mm, cm, m, inch
+"{}" gövdesi iki kez yazılmış. ⇒ Body "{}" is defined twice.
+Açı aralığı anlaşılamadı: "{}" ⇒ Angle range not understood: "{}"
+Örnek: aci=0..120 ⇒ Example: angle=0..120
+Eksen sıfır olamaz. ⇒ The axis cannot be zero.
+Örnek: eksen=0,1,0 ⇒ Example: axis=0,1,0
+"{}" iki kez yerleştirilmiş. ⇒ "{}" is placed twice.
+Örnekler: govde kol dosya=onkol.stl | pcb @ kol 12,40,8 don=0,90,0 | eklem dirsek govde=kol bagli=ust eksen=0,1,0 aci=0..120 ⇒ Examples: body arm file=forearm.stl | pcb @ arm 12,40,8 rot=0,90,0 | joint elbow body=arm child=upper axis=0,1,0 angle=0..120
+"{}" adında bir gövde yok. ⇒ There is no body named "{}".
+Önce tanımla: govde kol dosya=onkol.stl ⇒ Define it first: body arm file=forearm.stl
+"{}" gövdesi iki ekleme bağlı ya da kendine bağlı. ⇒ Body "{}" is attached to two joints or to itself.
+Her gövde en çok bir eklemle taşınır. ⇒ Each body can be carried by one joint at most.
+Eklemler halka oluşturuyor. ⇒ The joints form a loop.
+Görünüm hazırlanamadı. ⇒ The view could not be prepared.
+Görüntü oluşturulamadı. ⇒ The image could not be created.
+Devrede besleme hattı yok. Bir kaynak ya da kart ekle. ⇒ The circuit has no supply rail. Add a source or a board.
+Yetmiyor ⇒ Not enough
+Sınırda ⇒ At the limit
+Yeterli ⇒ Enough
+Ortalama ⇒ Average
+Hepsi birden ⇒ All at once
+Kaynağın sınırı ⇒ Source limit
+Kalan pay ⇒ Margin left
+Pil süresi ⇒ Battery life
+{} dk ⇒ {} min
+{} saat ⇒ {} h
+PCB yolu ⇒ PCB trace
+{} parça daha ⇒ {} more parts
+Bu uçtan {} bağlantı çıkıyor. PCB'de yollar kendiliğinden dallanır; kabloyla kuruyorsan breadboard rayı ya da dağıtım klemensi kullan. ⇒ {} connections leave this terminal. On a PCB the traces branch by themselves; if you wire it by hand, use a breadboard rail or a distribution terminal.
+Devreye parça ekleyince malzeme listesi burada oluşur. ⇒ The materials list appears here once you add parts to the circuit.
+Marka, model ⇒ Brand, model
+Ürün ⇒ Product
+Birim fiyat ⇒ Unit price
+Elimde var ⇒ I have it
+Alınacaklar: {} ⇒ To buy: {}
+{} fiyat tahmin ⇒ {} prices are estimates
+tahmin ⇒ estimate
+Vida, hortum, filament… ⇒ Screws, tubing, filament…
+Devre dışı kalem ⇒ Item outside the circuit
+Kalem ekle ⇒ Add item
+Listeyi indir ⇒ Download list
+Adet ⇒ Qty
+Alınacak ürün ⇒ Product to buy
+Mağaza ⇒ Shop
+Kartı, sensörleri ve motorları bir 3B gövdenin içine yerleştirir. Üstteki Sistem sekmesinden fareyle de yapılır. ⇒ Places the board, sensors and motors inside a 3D body. You can also do it with the mouse in the System tab above.
+Alacağın gerçek ürünler ve fiyatları. Alttaki Malzeme panelinden de doldurulur. ⇒ The real products you will buy and their prices. You can also fill it in from the Materials panel below.
+Yerleşimler deneniyor… ⇒ Trying placements…
+Eldeki yerleşim zaten en iyisi ⇒ The current placement is already the best found
+Yol boyu {} mm yerine {} mm, geçiş {} yerine {} ⇒ Trace length {2} mm instead of {1} mm, vias {4} instead of {3}
+Daha iyi yerleşim ara ⇒ Find a better placement
+Önce kilitli parçaların kilidini aç ⇒ Unlock the locked parts first
+Onlarca yerleşimi dener; yolları ve kartı en kısa olanı bırakır (yaklaşık 12 saniye) ⇒ Tries dozens of placements and keeps the one with the shortest traces and board (about 12 seconds)
+3B kart (GLB) ⇒ 3D board (GLB)
+3B kart (STL) ⇒ 3D board (STL)
+Denetlenemedi: ⇒ Could not check:
+{} gövdesi açılamadı: {} ⇒ Body {} could not be opened: {}
+Sistem sekmesinde dosyayı yeniden göster. ⇒ Locate the file again in the System tab.
+Taşı ⇒ Move
+Yüzeye yapıştır ⇒ Stick to surface
+Sonra gövdede bir yüzeye tıkla; parça oraya oturur ⇒ Then click a surface on the body; the part sits there
+Kesit ⇒ Section
+Kesit ekseni ⇒ Section axis
+Kesit yeri ⇒ Section position
+Yönü çevir ⇒ Flip
+{} çarpışma ⇒ {} collisions
+Sığıyor ⇒ Fits
+Kablo kesim listesi ⇒ Cable cut list
+Dosyanın birimi ne? ⇒ What unit is the file in?
+STL dosyası birimini söylemez. Gerçek ölçüyü seç: ⇒ An STL file does not state its unit. Pick the real size:
+inç ⇒ inch
+Gövdeler ⇒ Bodies
+Göster ⇒ Show
+Gizle ⇒ Hide
+Dosyayı göster ⇒ Locate file
+Saydamlık ⇒ Opacity
+Gövdeyi kaldır ⇒ Remove body
+3B gövde aç (STL, GLB) ⇒ Open 3D body (STL, GLB)
+Eklemler ⇒ Joints
+Bağlı olduğu gövde ⇒ Attached to body
+· tahmini ölçü ⇒ · estimated size
+· senin ölçün ⇒ · your measurement
+Kablo: {} mm, {} tel{} ⇒ Cable: {} mm, {} wires{}
+· en uzun {} açıda ⇒ · longest at {}
+Kabloya ara nokta ekle ⇒ Add a waypoint to the cable
+Gövdeden çıkar ⇒ Take out of the body
+Kablo ara noktası ⇒ Cable waypoint
+Noktayı sil ⇒ Delete waypoint
+Yerleştirilecekler ⇒ To place
+Kablolu parçaların hepsi yerinde. Diğerleri kartın üstünde durur. ⇒ All wired parts are in place. The others sit on the board.
+Önce devreye parça ekle. ⇒ Add a part to the circuit first.
+en uzun {} açıda ⇒ longest at {}
+tahmini ölçü ⇒ estimated size
+senin ölçün ⇒ your measurement
+{} ile {} arası istenen {} boşluktan az. ⇒ {} and {} are closer than the requested {} clearance.
+Parçayı biraz uzaklaştır ya da ayar satırındaki boşluğu küçült. ⇒ Move the part away a little or lower the clearance in the setting line.

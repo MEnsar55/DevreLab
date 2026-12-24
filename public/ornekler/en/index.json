@@ -73,5 +73,10 @@
   "dosya": "15-kumanda.md",
   "ad": "Lamp and Servo by Remote",
   "aciklama": "Infrared receiver, IRremote and a servo. Pick a key code and press Send."
+ },
+ {
+  "dosya": "16-robot-eklemi.md",
+  "ad": "Robot Joint (3D body)",
+  "aciklama": "Pump, valves and servo; board and parts inside a 3D body. Open the System tab."
  }
 ]

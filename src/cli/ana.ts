@@ -1,0 +1,108 @@
+/** DevreLab komut satırı: arayüz olmadan denetle, çalıştır, PCB ve malzeme çıkar. */
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { dil, sozlukYukle, t } from '../core/ceviri'
+import { parseCircuit, parseCustoms, parseDoc, parsePlacement, type Doc } from '../core/dsl'
+import { erc } from '../core/erc'
+import { fizikOf } from '../core/fizik'
+import { applyPlugs } from '../core/geom'
+import { gucHesapla, type Guc } from '../core/guc'
+import { tipEn } from '../core/ingilizce'
+import { autoLayout } from '../core/layout'
+import { malzemeCsv, malzemeListesi } from '../core/malzeme'
+import { derle } from '../core/mcu/derle'
+import type { Compiled } from '../core/mcu/codegen'
+import { u8 } from '../core/mcu/runtime'
+import { buildNets, type Netlist } from '../core/netlist'
+import { bom, dizgi, gerbers } from '../core/pcb/gerber'
+import { kartGlb, kartStl } from '../core/pcb/kart3b'
+import { enIyiKart, footprints, kartKur, parsePcb, writePcb, type Pcb } from '../core/pcb/pcb'
+import { rehber } from '../core/rehber'
+import { rehberEn } from '../core/rehber.en'
+import { norm, registry } from '../core/registry'
+import { runSenaryo } from '../core/senaryo'
+import { World } from '../core/sim/world'
+import { govdeOku, sinir } from '../core/sistem/ag3'
+import { Agac, sistemDenetle } from '../core/sistem/carpisma'
+import { kablolariBul, kesimListesi } from '../core/sistem/kablo'
+import { govdePozlari, sistemCoz, yerPozu } from '../core/sistem/sistem'
+import type { Circuit, Diag } from '../core/types'
+import { goruntu } from './goruntu'
+
+const SURUM = '__SURUM__', ev = path.dirname(fileURLToPath(import.meta.url)), YARDIM = `DevreLab ${SURUM} komut satırı
+
+Kullanım: devrelab <komut> proje.md [seçenekler]
+
+  denetle   proje.md           Devreyi, kodu, güç hatlarını ve sistem yerleşimini denetler
+  calistir  proje.md           Senaryoyu koşar; senaryo yoksa --sure kadar çalıştırır
+  pcb       proje.md           Kartı kurar; Gerber, delik, malzeme listesi, GLB ve STL yazar
+  malzeme   proje.md           Satın alma listesi ve toplam
+  guc       proje.md           Her besleme hattının akımı, sınırı, payı ve pil süresi
+  sistem    proje.md           3B yerleşim, çarpışma, kablo boyları
+  goruntu   proje.md           Resim çeker (Chrome ya da Edge gerekir)
+  parcalar  [--ara vana]       Parça ve kart listesi, pin adlarıyla
+  rehber                       Devre dilini ve dosya biçimini anlatan rehberi yazar
+
+Seçenekler
+  --json             Sonucu JSON olarak yazar
+  --cikti <yol>      Dosyaların yazılacağı klasör; goruntu için resim dosyası
+  --ara <söz>        parcalar: yalnız uyanlar · pcb: denenecek yerleşim sayısı
+  --sure <ms>        calistir: senaryo yoksa çalışma süresi (varsayılan 2000)
+  --gorunum <ad>     goruntu: devre, sema, pcb, 3b ya da sistem
+  --yerlestir        pcb: bulunan yerleşimi proje dosyasının pcb bloğuna yazar
+  --en               İngilizce çıktı
+
+Çıkış kodu: 0 sorunsuz · 1 hata ya da başarısız senaryo · 2 yanlış kullanım
+Başlangıç: önce "devrelab rehber" çıktısını oku, proje.md yaz, sonra denetle ve calistir.`
+class Kul extends Error { }
+const D2 = (d: Diag) => ({ onem: d.sev, kod: d.kod, ileti: t(d.msg), ...(d.neden ? { neden: t(d.neden) } : {}), ...(d.coz ? { cozum: t(d.coz) } : {}), ...(d.line ? { satir: d.line } : {}), kaynak: d.src, ...(d.comps?.length ? { parcalar: d.comps } : {}) })
+const bul = (...a: string[]) => a.map(x => path.join(ev, x)).find(existsSync)
+function paketler() { const k = bul('paketler', '../public/paketler'); if (!k) throw Error('Kart paketleri bulunamadı.'); for (const f of readdirSync(k)) if (f.endsWith('.md')) registry.install(f.slice(0, -3), readFileSync(path.join(k, f), 'utf8')) }
+interface Proje { doc: Doc; cc: Circuit; nl: Netlist; guc: Guc; kodlar: Map<string, Compiled>; diags: Diag[]; yol: string }
+function ac(yol?: string): Proje {
+  if (!yol) throw new Kul('Proje dosyası yazılmamış.'); if (!existsSync(yol)) throw new Kul(`Dosya bulunamadı: ${yol}`)
+  const { doc, diags } = parseDoc(readFileSync(yol, 'utf8')), cu = parseCustoms(doc, diags), cc = parseCircuit(doc.devre, registry, cu); diags.push(...cc.diags); parsePlacement(doc.yerlesim, cc.comps); applyPlugs(cc); if (cc.comps.some(c => !c.placed)) autoLayout(cc)
+  const nl = buildNets(cc), kodlar = new Map<string, Compiled>(); cc.comps.filter(c => cc.defs.get(c.id)!.board).forEach((b, i) => { const k = doc.kod[b.id] ?? (i ? '' : doc.kod['']); if (k?.trim()) { const c = derle(k, cc.defs.get(b.id)!.board!); kodlar.set(b.id, c); diags.push(...c.diags.map(d => ({ ...d, comps: [b.id] }))) } })
+  diags.push(...erc(cc, nl, kodlar)); return { doc, cc, nl, guc: gucHesapla(cc, nl), kodlar, diags, yol }
+}
+const hatali = (D: Diag[]) => D.some(d => d.sev === 'hata')
+const kart = (p: Proje, ara = 0): Pcb => { const F = footprints(p.cc, p.nl), m = parsePcb(p.doc.pcb), b = kartKur(F, p.nl, m, p.cc); return ara && !m.elle && !m.pos.size ? enIyiKart(F, p.nl, m, p.cc, ara, 45000, b) : b }
+function sistem(p: Proje) {
+  const S = sistemCoz(p.doc.sistem, p.cc), aglar = new Map<string, Agac>(), diags: Diag[] = [...S.diags], govdeler: any[] = []; for (const g of S.govdeler) { const y = path.resolve(path.dirname(p.yol), g.dosya); if (!existsSync(y)) { diags.push({ sev: 'uyari', kod: 'GOVDE_YOK', msg: `${g.ad} gövdesinin dosyası bulunamadı: ${g.dosya}`, coz: 'Dosyayı projenin yanına koy ya da yolunu düzelt.', line: g.satir, src: 'sistem' }); govdeler.push({ ad: g.ad, dosya: g.dosya, bulundu: false }); continue } try { const b = readFileSync(y), a = new Agac(govdeOku(g.dosya, b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer, g.birim)); aglar.set(g.ad, a); const s = sinir(a.t); govdeler.push({ ad: g.ad, dosya: g.dosya, bulundu: true, birim: g.birim, olcu: s.b.map((v, i) => +(v - s.a[i]).toFixed(2)), enaz: s.a.map(v => +v.toFixed(2)), encok: s.b.map(v => +v.toFixed(2)), ucgen: a.t.length / 9 }) } catch (e: any) { diags.push({ sev: 'hata', kod: 'GOVDE_BOZUK', msg: `${g.ad} gövdesi okunamadı: ${e.message}`, line: g.satir, src: 'sistem' }) } }
+  const pcb = S.yerler.some(y => y.ad === 'pcb') || S.yerler.length ? kart(p) : null, den = sistemDenetle(S, p.cc, pcb, aglar), K = kablolariBul(S, p.cc, p.nl, p.guc, pcb), G = govdePozlari(S); diags.push(...den.diags, ...K.diags)
+  return { diags, kablolar: K.kablolar, veri: { govdeler, eklemler: S.eklemler.map(({ satir: _, ...e }) => e), yerler: S.yerler.map(y => { const z = yerPozu(y, G), c = p.cc.comps.find(c => c.id === y.ad), F = c && fizikOf(p.cc.defs.get(c.id)!, c.props); return { ad: y.ad, govde: y.govde, konum: y.p, don: y.don, sahnede: z.t.map(v => +v.toFixed(2)), ...(y.ad === 'pcb' && pcb ? { olcu: [pcb.w, pcb.h, 1.6] } : F ? { olcu: [F.en, F.boy, F.yukseklik], agirlik: F.agirlik, olcuKaynagi: F.kaynak } : {}) } }), kablolar: K.kablolar.map(k => ({ ad: k.ad, hedef: k.hedef, boy: k.boy, enUzun: +k.uzun.toFixed(1), enKisa: +k.kisa.toFixed(1), enUzunAci: k.uzunAci, hareketli: k.hareketli, cap: +k.cap.toFixed(1), teller: k.teller.map(l => ({ ...l, akim: +l.akim.toFixed(3), dusum: +l.dusum.toFixed(3) })) })), denenen: den.sayi, agirlik: +S.yerler.reduce((s, y) => { const c = p.cc.comps.find(c => c.id === y.ad); return s + (c ? fizikOf(p.cc.defs.get(c.id)!, c.props).agirlik ?? 0 : 0) }, 0).toFixed(1) } }
+}
+const tl = (v: number) => v.toFixed(2).replace('.', dil.en ? '.' : ','), am = (v: number) => v < 1 ? Math.round(v * 1000) + ' mA' : tl(v) + ' A'
+const diagYaz = (D: Diag[]) => D.map(d => `${d.sev === 'hata' ? '✕' : d.sev === 'uyari' ? '!' : 'i'} ${t(d.msg)}${d.line ? ` (${t(`satır ${d.line}`)})` : ''}${d.coz ? '\n    ' + t(d.coz) : ''}`).join('\n')
+export async function calistir(argv: string[]): Promise<{ kod: number; yazi: string }> {
+  const duz: string[] = [], o: Record<string, string | true> = {}; for (let i = 0; i < argv.length; i++) { const a = argv[i]; if (a.startsWith('--')) { const k = a.slice(2), e = k.indexOf('='); if (e > 0) o[k.slice(0, e)] = k.slice(e + 1); else if (['cikti', 'ara', 'sure', 'gorunum', 'out', 'search', 'time', 'view'].includes(k) && argv[i + 1] !== undefined) o[k] = argv[++i]; else o[k] = true } else if (a === '-h') o.help = true; else duz.push(a) }
+  for (const [a, b] of [['out', 'cikti'], ['search', 'ara'], ['time', 'sure'], ['view', 'gorunum'], ['yardim', 'help']]) if (o[a] !== undefined) o[b] = o[a]
+  dil.en = !!o.en; if (dil.en) { const s = bul('en.txt', '../src/core/en.txt'); if (s) sozlukYukle(readFileSync(s, 'utf8')) }
+  const J = !!o.json, son = (kod: number, veri: any, yazi: string) => ({ kod, yazi: J ? JSON.stringify(veri, null, 2) : yazi }), k = ({ check: 'denetle', run: 'calistir', materials: 'malzeme', bom: 'malzeme', power: 'guc', parts: 'parcalar', system: 'sistem', image: 'goruntu', guide: 'rehber' } as Record<string, string>)[duz[0]] ?? duz[0], cikti = typeof o.cikti === 'string' ? o.cikti : undefined
+  const YR = () => dil.en ? YARDIM.split('\n').map(l => { const m = l.match(/^(\s{2}--\S+(?: <[^>]+>)?\s{2,})(\S.*)$/) ?? l.match(/^(\s{2}.{22,29}\s)(\S.*)$/) ?? l.match(/^(\s{2}\S.*?\s{2,})(\S.*)$/); return m ? m[1] + t(m[2].trim()) : t(l) }).join('\n') : YARDIM
+  if (o.surum || o.version) return { kod: 0, yazi: SURUM }; if (!k || o.help || k === 'help' || k === 'yardim') return { kod: k || o.help ? 0 : 2, yazi: YR() }
+  paketler()
+  switch (k) {
+    case 'rehber': { const g = dil.en ? rehberEn(registry.all()) : rehber(registry.all()); if (cikti) { writeFileSync(cikti, g); return { kod: 0, yazi: cikti } } return { kod: 0, yazi: g } }
+    case 'parcalar': { const q = norm(typeof o.ara === 'string' ? o.ara : duz[1] ?? ''), L = registry.all().filter(d => !q || norm([d.id, tipEn(d.id), d.ad, t(d.ad), d.kat, ...d.alias].join(' ')).includes(q)).map(d => { const F = fizikOf(d, Object.fromEntries(Object.entries(d.props).map(([k, p]) => [k, p.def]))); return { id: dil.en ? tipEn(d.id) : d.id, ad: t(d.ad), tur: t(d.kat), aciklama: t(d.acik), pinler: d.pins.filter(p => !p.hide).slice(0, d.id === 'breadboard' ? 8 : 99).map(p => p.n), ayarlar: Object.fromEntries(Object.entries(d.props).map(([k, p]) => [k, p.sec ?? p.def])), girisler: d.inputs?.map(i => i.k) ?? [], olcu: [F.en, F.boy, F.yukseklik], agirlik: F.agirlik, olcuKaynagi: F.kaynak } }); return son(L.length ? 0 : 1, L, L.map(d => `${d.id.padEnd(22)} ${d.ad}\n    ${t('Pinler:')} ${d.pinler.join(' ')}`).join('\n') || t('Uyan parça yok.')) }
+    case 'denetle': { const p = ac(duz[1]), D = [...p.diags]; if (p.doc.sistem.trim() && !hatali(p.cc.diags)) D.push(...sistem(p).diags); D.push(...malzemeListesi(p.doc.malzeme, p.cc, p.nl, p.guc).diags); return son(hatali(D) ? 1 : 0, { gecti: !hatali(D), parca: p.cc.comps.length, baglanti: p.cc.wires.length, sorunlar: D.map(D2) }, D.length ? diagYaz(D) : t('Sorun bulunmadı.')) }
+    case 'calistir': {
+      const p = ac(duz[1]), agir = p.diags.filter(d => d.sev === 'hata' && (d.src === 'kod' || d.src === 'kart' || p.cc.diags.includes(d))); if (agir.length) return son(1, { gecti: false, sorunlar: agir.map(D2) }, diagYaz(agir))
+      if (p.doc.senaryo.trim()) { const r = runSenaryo(p.cc, p.doc.kod, p.doc.senaryo), D = [...r.diags, ...r.simDiags]; return son(r.ok ? 0 : 1, { gecti: r.ok, adimlar: r.adimlar.map(a => ({ satir: a.line, adim: a.text, sonuc: a.ok, olculen: t(a.msg), ms: +a.t.toFixed(1) })), sorunlar: D.map(D2) }, [...r.adimlar.map(a => `${a.ok === null ? '·' : a.ok ? '✓' : '✕'} ${a.t.toFixed(0).padStart(6)} ms  ${a.text}${a.msg ? '  → ' + t(a.msg) : ''}`), diagYaz(D), t(r.ok ? 'Senaryo geçti.' : 'Senaryo başarısız.')].filter(Boolean).join('\n')) }
+      const w = new World(p.cc, p.doc.kod), ms = Math.min(120000, Number(o.sure) || 2000); w.run(ms * 1000); const seri = Object.fromEntries([...w.serial].map(([k, v]) => [k, u8(v)])), olcum = Object.fromEntries([...w.views].map(([k, v]) => [k, Object.fromEntries(Object.entries(v).filter(([a, x]) => typeof x === 'number' && ['v', 'i', 'on', 'on_i', 'ang', 'rpm', 'freq', 'w'].includes(a)).map(([a, x]) => [a, +(x as number).toFixed(4)]))]).filter(([, v]) => Object.keys(v as any).length)); return son(hatali(w.diags) ? 1 : 0, { gecti: !hatali(w.diags), ms, seri, olcum, sorunlar: w.diags.map(D2) }, [...Object.entries(seri).map(([k, v]) => `[${k}]\n${v.trimEnd()}`), diagYaz(w.diags) || t('Sorun bulunmadı.')].join('\n'))
+    }
+    case 'pcb': {
+      const p = ac(duz[1]), agir = p.diags.filter(d => p.cc.diags.includes(d) && d.sev === 'hata'); if (agir.length) return son(1, { gecti: false, sorunlar: agir.map(D2) }, diagYaz(agir)); const b = kart(p, Math.min(200, Number(o.ara) || 0)), dosyalar: string[] = [], K = cikti ?? path.join(path.dirname(p.yol), path.basename(p.yol).replace(/\.\w+$/, '') + '-pcb'), ad = path.basename(p.yol).replace(/\.\w+$/, '').replace(/[^\p{L}\w-]+/gu, '-'), yaz = (f: string, v: string | Uint8Array) => { mkdirSync(path.dirname(path.join(K, f)), { recursive: true }); writeFileSync(path.join(K, f), v); dosyalar.push(path.join(K, f)) }
+      const kotu = hatali(b.diags); for (const [f, v] of Object.entries(gerbers(b, ad))) yaz('gerber/' + f, v); yaz(ad + '-malzeme.csv', bom(b, id => t(registry.get(id)?.ad ?? id))); if (b.feet.some(f => f.sm)) yaz(ad + '-dizgi.csv', dizgi(b)); yaz(ad + '-kart.glb', kartGlb(b, p.cc)); yaz(ad + '-kart.stl', kartStl(b, p.cc))
+      if (o.yerlestir) { const m = readFileSync(p.yol, 'utf8'), y = writePcb(b), re = /^```pcb[^\n]*\n[\s\S]*?^```[ \t]*$/m, B = '```pcb\n' + y + '\n```'; writeFileSync(p.yol, re.test(m) ? m.replace(re, () => B) : m.trimEnd() + '\n\n' + B + '\n') }
+      return son(kotu ? 1 : 0, { gecti: !kotu, olcu: [b.w, b.h], katman: b.kural.katman, yolBoyu: Math.round(b.tracks.reduce((s, q) => s + Math.hypot(q.x2 - q.x1, q.y2 - q.y1), 0)), gecis: b.vias.length, eksik: b.unrouted.length, sorunlar: b.diags.map(D2), dosyalar }, [`${b.w} x ${b.h} mm · ${t(`${b.vias.length} geçiş`)} · ${t(`${b.unrouted.length} eksik bağlantı`)}`, diagYaz(b.diags) || t('Kurallar temiz'), ...dosyalar].join('\n'))
+    }
+    case 'malzeme': { const p = ac(duz[1]), L = malzemeListesi(p.doc.malzeme, p.cc, p.nl, p.guc), csv = malzemeCsv(L, t); if (cikti) { mkdirSync(path.dirname(path.resolve(cikti)), { recursive: true }); writeFileSync(cikti, csv) } return son(hatali(L.diags) ? 1 : 0, { kalemler: L.kalemler.map(k => ({ parcalar: k.adlar, tur: k.tur, ad: t(k.ad), deger: k.deger, kilif: k.kilif, adet: k.adet, secim: k.secim && { urun: k.secim.urun, fiyat: k.secim.fiyat, para: k.secim.para, magaza: k.secim.magaza, tarih: k.secim.tarih, elimde: k.secim.elimde, tahmin: k.secim.tahmin }, muadil: k.muadil })), ek: L.ek.map(e => ({ urun: e.urun, adet: e.adet, fiyat: e.fiyat, para: e.para, elimde: e.elimde, tahmin: e.tahmin })), toplam: L.toplam, fiyatsiz: L.fiyatsiz, tahminli: L.tahminli, elde: L.elde, sorunlar: L.diags.map(D2) }, [...L.kalemler.map(k => `${String(k.adet).padStart(3)} x ${(k.secim?.urun || [t(k.ad), k.deger].filter(Boolean).join(' ')).padEnd(40)} ${k.secim?.elimde ? t('elimde') : k.secim?.fiyat !== undefined ? tl(k.secim.fiyat * k.adet) + ' ' + k.secim.para : '–'}  (${k.adlar.join(', ')})`), ...L.ek.map(e => `${String(e.adet).padStart(3)} x ${e.urun.padEnd(40)} ${e.elimde ? t('elimde') : e.fiyat !== undefined ? tl(e.fiyat * e.adet) + ' ' + e.para : '–'}`), `${t('Alınacakların toplamı')}: ${Object.entries(L.toplam).map(([p, v]) => tl(v) + ' ' + p).join(' + ') || '0 TL'}${L.fiyatsiz ? ' · ' + t(`${L.fiyatsiz} kalemin fiyatı yok`) : ''}`, diagYaz(L.diags)].filter(Boolean).join('\n')) }
+    case 'guc': { const p = ac(duz[1]), R = p.guc.raylar; return son(R.some(r => r.pay !== undefined && r.ort > r.sinir!) ? 1 : 0, R.map(r => ({ hat: r.ad, gerilim: r.volt, ortalama: +r.ort.toFixed(3), enYuksek: +r.tepe.toFixed(3), sinir: r.sinir, pay: r.pay === undefined ? undefined : +r.pay.toFixed(3), pilSaat: r.sure && +r.sure.toFixed(2), baglantiSayisi: r.uc, yukler: r.yukler.map(y => ({ parca: y.c, ortalama: +y.ort.toFixed(3), enYuksek: +y.tepe.toFixed(3) })) })), R.map(r => `${r.ad} (${r.volt} V): ${t('ortalama')} ${am(r.ort)}, ${t('en çok')} ${am(r.tepe)}${r.sinir !== undefined ? `, ${t('sınır')} ${am(r.sinir)}, ${t('pay')} ${r.pay! < 0 ? '-' : ''}${am(Math.abs(r.pay!))}` : ''}${r.sure ? `, ${t('pil')} ${tl(r.sure)} ${t('saat')}` : ''}\n${r.yukler.map(y => `    ${y.c}: ${am(y.tepe)}`).join('\n')}`).join('\n') || t('Besleme hattı bulunamadı.')) }
+    case 'sistem': { const p = ac(duz[1]); if (!p.doc.sistem.trim()) return son(1, { gecti: false, sorunlar: [{ onem: 'hata', ileti: t('Projede sistem bloğu yok.') }] }, t('Projede sistem bloğu yok.')); const r = sistem(p); if (cikti) { mkdirSync(cikti, { recursive: true }); writeFileSync(path.join(cikti, 'kablolar.csv'), kesimListesi(r.kablolar, t)) } return son(hatali(r.diags) ? 1 : 0, { gecti: !hatali(r.diags), ...r.veri, sorunlar: r.diags.map(d => ({ ...D2(d), ...((d as any).mm ? { mm: +(d as any).mm.toFixed(2), aci: (d as any).aci } : {}) })) }, [...r.veri.govdeler.map(g => `${g.ad}: ${g.bulundu ? g.olcu.join(' x ') + ' mm' : t('dosya yok')}`), ...r.kablolar.map(k => `${t('Kablo')} ${k.ad} → ${k.hedef === k.ad ? 'pcb' : k.hedef}: ${k.boy} mm, ${k.teller.length} ${t('tel')}`), diagYaz(r.diags) || t('Sorun bulunmadı.')].join('\n')) }
+    case 'goruntu': { if (!duz[1] || !existsSync(duz[1])) ac(duz[1]); const y = cikti ?? 'devre.png', g = String(o.gorunum ?? 'devre'); await goruntu(ev, duz[1], g, y, dil.en); return son(0, { dosya: path.resolve(y) }, y) }
+    default: throw new Kul(`Bilinmeyen komut: ${duz[0]}`)
+  }
+}
+export { Kul }

@@ -10,6 +10,10 @@ export interface PinDef {
   gpio?: number
   hide?: boolean
 }
+/** Gerçek gövde ölçüsü (mm) ve ağırlığı (g). en: x, boy: y, yukseklik: z */
+export interface Fizik { en: number; boy: number; yukseklik: number; agirlik?: number; delikler?: [number, number, number][]; soketler?: Soket[]; sicak?: boolean; kaynak: 'veri' | 'olcum' | 'tahmin' }
+/** Fiş takılan yüz. konum: kenar boyunca ortası, gen: genişliği, bosluk: önünde boş kalması gereken yer (mm) */
+export interface Soket { ad: string; kenar: 'sol' | 'sag' | 'ust' | 'alt'; konum: number; gen: number; bosluk: number }
 export interface PropDef { ad: string; tip: 'sayi' | 'metin' | 'secim' | 'bool'; def: any; birim?: string; sec?: string[] }
 export interface InputDef { k: string; ad: string; tip: 'surgu' | 'dugme' | 'anahtar' | 'tuslar'; min?: number; max?: number; step?: number; def: any; birim?: string }
 export type Family = 'avr' | 'esp32' | 'esp32s2' | 'esp32s3' | 'esp32c3' | 'esp8266' | 'rp2040' | 'stm32' | 'rpi' | 'ra4m1'
@@ -31,10 +35,13 @@ export interface PartDef {
   custom?: boolean
   mm?: { pins?: Record<string, [number, number]>; w: number; h: number; ox: number; oy: number }
   yukseklik?: number             // 3B gövde yüksekliği (mm)
+  gerilim?: number               // özel parçanın anma gerilimi; yükü buna göre hesaplanır
+  kablolu?: boolean              // karta oturmaz, kabloyla bağlanır: PCB'de yalnız konnektörü olur
+  fizik?: Partial<Fizik>
 }
 export interface Comp { id: string; type: string; props: Record<string, any>; line: number; plug?: { c: string; p: string }; x: number; y: number; rot: 0 | 90 | 180 | 270; placed: boolean }
 export interface End { c: string; p: string; fixed?: boolean }
 export interface Wire { a: End; b: End; color?: string; line: number }
 export type Sev = 'hata' | 'uyari' | 'bilgi'
-export interface Diag { sev: Sev; kod: string; msg: string; neden?: string; coz?: string; line?: number; src?: 'devre' | 'kod' | 'kart' | 'sim' | 'pcb' | 'senaryo'; comps?: string[]; fix?: { ad: string; run: (src: string) => string }; t?: number }
+export interface Diag { sev: Sev; kod: string; msg: string; neden?: string; coz?: string; line?: number; src?: 'devre' | 'kod' | 'kart' | 'sim' | 'pcb' | 'senaryo' | 'sistem' | 'malzeme'; comps?: string[]; fix?: { ad: string; run: (src: string) => string }; t?: number }
 export interface Circuit { comps: Comp[]; wires: Wire[]; diags: Diag[]; defs: Map<string, PartDef> }

@@ -1,0 +1,29 @@
+import { useMemo, useState } from 'react'
+import { edit, setS, useS } from './store'
+import { malzemeCoz, malzemeCsv, malzemeListesi, secimYaz, type Secim } from '../core/malzeme'
+import { yolGenisligi } from '../core/guc'
+import { dil, t as cev, tb } from '../core/ceviri'
+import { indir } from './dosya'
+const n2 = (v: number) => dil.en ? v.toFixed(2) : v.toFixed(2).replace('.', ','), A = (v: number) => Math.abs(v) < 1 ? Math.round(v * 1000) + ' mA' : n2(v) + ' A'
+/** Her besleme hattı: ne kadar çekiliyor, kaynak ne kadar verebiliyor, akım nereye gidiyor */
+export function GucPanel() {
+  const guc = useS(s => s.guc); if (!guc.raylar.length) return <p className="bos">Devrede besleme hattı yok. Bir kaynak ya da kart ekle.</p>
+  return <div className="guc">{guc.raylar.map(r => { const o = r.sinir ? r.tepe / r.sinir : 0, d = r.sinir === undefined ? '' : r.ort > r.sinir ? 'no' : o > 1 ? 'uy' : 'ok'; return <article key={r.ad} onClick={() => setS({ sel: new Set([r.kaynak]), selWire: null })}><header><b translate="no">{r.ad}</b><span>{n2(r.volt)} V</span>{d && <em className={d}>{d === 'no' ? 'Yetmiyor' : d === 'uy' ? 'Sınırda' : 'Yeterli'}</em>}</header>
+    {r.sinir !== undefined && <div className="olc"><i style={{ width: Math.min(100, r.ort / r.sinir * 100) + '%' }} /><i className="t" style={{ width: Math.min(100, o * 100) + '%' }} /></div>}
+    <dl><div><dt>Ortalama</dt><dd>{A(r.ort)}</dd></div><div><dt>Hepsi birden</dt><dd>{A(r.tepe)}</dd></div>{r.sinir !== undefined && <><div><dt>Kaynağın sınırı</dt><dd>{A(r.sinir)}</dd></div><div><dt>Kalan pay</dt><dd>{A(r.pay!)}</dd></div></>}{r.sure !== undefined && <div><dt>Pil süresi</dt><dd>{r.sure < 1 ? `${Math.round(r.sure * 60)} dk` : `${n2(r.sure)} saat`}</dd></div>}<div><dt>PCB yolu</dt><dd>{n2(Math.max(0.6, Math.ceil(yolGenisligi(r.tepe) * 10) / 10))} mm</dd></div></dl>
+    <ul>{r.yukler.slice(0, 6).map(y => <li key={y.c}><span translate="no">{y.c}</span><b>{A(y.tepe)}</b></li>)}{r.yukler.length > 6 && <li><span>{r.yukler.length - 6} parça daha</span></li>}</ul>{r.uc > 2 && <p>Bu uçtan {r.uc} bağlantı çıkıyor. PCB'de yollar kendiliğinden dallanır; kabloyla kuruyorsan breadboard rayı ya da dağıtım klemensi kullan.</p>}</article> })}</div>
+}
+const BOS: Omit<Secim, 'ad' | 'satir'> = { ek: false, urun: '', para: 'TL', adet: 1, elimde: false, tahmin: false }
+/** Satın alma listesi: seçimler projedeki malzeme bloğunda durur */
+export function MalzemePanel() {
+  const cc = useS(s => s.cc), nl = useS(s => s.nl), guc = useS(s => s.guc), src = useS(s => s.doc.malzeme), ad = useS(s => s.doc.baslik), L = useMemo(() => malzemeListesi(src, cc, nl, guc), [src, cc, nl, guc]), [yeni, setYeni] = useState('')
+  if (!L.kalemler.length && !L.ek.length) return <p className="bos">Devreye parça ekleyince malzeme listesi burada oluşur.</p>
+  const yaz = (adlar: string[], s: Secim | undefined, d: Partial<Secim>) => edit(q => { let m = q.malzeme; const v = malzemeCoz(m).secimler; for (const a of adlar) m = secimYaz(m, { ...BOS, ...(v.find(x => x.ad === a && x.ek === !!s?.ek) ?? {}), ad: a, ...d }); return { malzeme: m } })
+  const satir = (k: string, adlar: string[], isim: string, adet: number, s: Secim | undefined, mu: string[]) => <tr key={k} className={s?.elimde ? 'var' : ''}><td><b>{isim}</b><small translate="no">{s?.ek ? '' : adlar.join(', ')}</small></td><td>{adet}</td>
+    <td><input key={'u' + s?.urun} defaultValue={s?.ek ? '' : s?.urun ?? ''} disabled={s?.ek} placeholder={s?.ek ? '' : 'Marka, model'} aria-label="Ürün" list={mu.length ? 'mu-' + k : undefined} onBlur={e => { if (e.target.value !== (s?.urun ?? '') && !s?.ek) yaz(adlar, s, { urun: e.target.value.trim() }) }} />{mu.length > 0 && <datalist id={'mu-' + k}>{mu.map(x => <option key={x} value={x} />)}</datalist>}</td>
+    <td><input key={'f' + s?.fiyat} className="fy" inputMode="decimal" defaultValue={s?.fiyat === undefined ? '' : n2(s.fiyat)} placeholder="–" aria-label="Birim fiyat" onBlur={e => { const x = e.target.value.trim(), v = x ? parseFloat(x.replace(/\.(?=\d{3}\b)/g, dil.en ? '.' : '').replace(',', '.')) : undefined; if (v !== s?.fiyat && (v === undefined || v >= 0)) yaz(adlar, s, { fiyat: v, tarih: v === undefined ? undefined : new Date().toLocaleDateString('sv') }) }} /> {s?.para ?? 'TL'}</td>
+    <td>{s?.magaza ? <a href={/^https?:/.test(s.magaza) ? s.magaza : 'https://' + s.magaza} target="_blank" rel="noreferrer noopener" translate="no">{s.magaza.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a> : null}<small>{s?.tarih}{s?.tahmin ? ' tahmin' : ''}</small></td>
+    <td><label><input type="checkbox" checked={!!s?.elimde} onChange={e => yaz(adlar, s, { elimde: e.target.checked })} />Elimde var</label></td></tr>
+  return <div className="malz"><div className="row"><b>Alınacaklar: {Object.entries(L.toplam).map(([p, v]) => n2(v) + ' ' + p).join(' + ') || '0 TL'}</b>{L.fiyatsiz > 0 && <span>{L.fiyatsiz} kalemin fiyatı yok</span>}{L.tahminli > 0 && <span>{L.tahminli} fiyat tahmin</span>}<form onSubmit={e => { e.preventDefault(); if (yeni.trim()) { edit(q => ({ malzeme: secimYaz(q.malzeme, { ...BOS, ek: true, ad: yeni.trim(), urun: yeni.trim() }) })); setYeni('') } }}><input value={yeni} onChange={e => setYeni(e.target.value)} placeholder="Vida, hortum, filament…" aria-label="Devre dışı kalem" /><button className="btn">Kalem ekle</button></form><button className="btn" onClick={() => indir(ad.replace(/[\\/:*?"<>|]+/g, '').trim() + (dil.en ? '-shopping.csv' : '-alisveris.csv'), malzemeCsv(L, cev))}>Listeyi indir</button></div>
+    <table><thead><tr><th>Parça</th><th>Adet</th><th>Alınacak ürün</th><th>Birim fiyat</th><th>Mağaza</th><th /></tr></thead><tbody>{L.kalemler.map(k => satir(k.adlar[0], k.adlar, [cev(k.ad), k.deger, ['delikli', 'modul', 'pin'].includes(k.kilif) ? '' : tb(k.kilif)].filter(Boolean).join(' '), k.adet, k.secim, k.muadil))}{L.ek.map(e => satir('ek' + e.satir, [e.ad], e.urun, e.adet, e, []))}</tbody></table></div>
+}

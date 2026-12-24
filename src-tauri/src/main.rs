@@ -6,8 +6,8 @@ mod web;
 mod yz;
 
 use serde::Serialize;
-use std::{fs, path::{Path, PathBuf}, sync::Mutex};
-use tauri::{async_runtime::spawn_blocking, ipc::{InvokeBody, Request}, webview::{NewWindowResponse, PageLoadEvent}, AppHandle, Emitter, Manager, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use std::{fs, path::{Component, Path, PathBuf}, sync::Mutex};
+use tauri::{async_runtime::spawn_blocking, ipc::{InvokeBody, Request, Response}, webview::{NewWindowResponse, PageLoadEvent}, AppHandle, Emitter, Manager, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_window_state::StateFlags;
 
@@ -67,6 +67,36 @@ async fn kaydet(w: WebviewWindow, d: State<'_, Dosyalar>, metin: String, no: Opt
     yaz(&y, metin.as_bytes())?;
     Ok(Some(Kaydedilen { ad: ad(&y), no: d.no(&y) }))
 }
+/// 3B gövde dosyasının projeye göre yolu. Aynı sürücüdeyse göreli, değilse tam yol; ayraç her zaman "/"
+fn goreli(kok: Option<&Path>, y: &Path) -> String {
+    let duz = |p: PathBuf| p.to_string_lossy().replace('\\', "/");
+    let Some(k) = kok else { return duz(y.into()) };
+    let (a, b): (Vec<_>, Vec<_>) = (k.components().collect(), y.components().collect());
+    let n = a.iter().zip(&b).take_while(|(p, q)| p == q).count();
+    if n < 2 { return duz(y.into()); }
+    duz(std::iter::repeat_n(Component::ParentDir, a.len() - n).chain(b[n..].iter().copied()).collect())
+}
+/// Projede yazan gövde yolu. Yalnız STL/GLB okunur; ağ yolları (\\\\sunucu) açılmaz, çünkü Windows oraya oturum bilgisi gönderir.
+fn govde_yolu(kok: Option<&Path>, s: &str) -> Result<PathBuf, String> {
+    let y = Path::new(s);
+    if s.starts_with("//") || s.starts_with("\\\\") || s.starts_with("/\\") || s.starts_with("\\/") { return Err(dilde("Ağ yolundaki gövde açılmaz; dosyayı projenin yanına koy.", "Bodies on a network path are not opened; put the file next to the project.").into()); }
+    if !matches!(y.extension().and_then(|u| u.to_str()).map(str::to_lowercase).as_deref(), Some("stl" | "glb")) { return Err(dilde("Yalnız STL ve GLB açılır.", "Only STL and GLB files can be opened.").into()); }
+    if y.is_absolute() { return Ok(y.into()); }
+    if y.has_root() || matches!(y.components().next(), Some(Component::Prefix(_))) { return Err(dilde("Gövde yolu geçersiz.", "Invalid body path.").into()); }
+    kok.map(|k| k.join(y)).ok_or_else(|| dilde("Önce projeyi kaydet; gövde dosyası projenin yanında aranır.", "Save the project first; the body file is looked up next to it.").into())
+}
+impl Dosyalar { fn klasor(&self, no: Option<usize>) -> Option<PathBuf> { no.and_then(|n| self.yollar.lock().unwrap().get(n).and_then(|p| p.parent().map(Path::to_path_buf))) } }
+#[tauri::command]
+async fn govde_sec(w: WebviewWindow, d: State<'_, Dosyalar>, no: Option<usize>) -> Result<Option<String>, String> {
+    let k = d.klasor(no);
+    let y = spawn_blocking(move || w.dialog().file().set_parent(&w).set_title(dilde("3B gövde aç", "Open 3D body")).add_filter(dilde("3B gövde", "3D body"), &["stl", "glb"]).blocking_pick_file()).await.map_err(|e| e.to_string())?;
+    y.map(|f| f.into_path().map(|p| goreli(k.as_deref(), &p)).map_err(|e| e.to_string())).transpose()
+}
+#[tauri::command]
+async fn govde_oku(d: State<'_, Dosyalar>, no: Option<usize>, yol: String) -> Result<Response, String> {
+    let y = govde_yolu(d.klasor(no).as_deref(), &yol)?;
+    spawn_blocking(move || { if fs::metadata(&y).map_err(hata)?.len() > 300_000_000 { return Err("Dosya çok büyük".into()); } fs::read(&y).map(Response::new).map_err(hata) }).await.map_err(|e| e.to_string())?
+}
 /// Gerber, görüntü ve rehber gibi çıktılar
 #[tauri::command]
 async fn indir(w: WebviewWindow, istek: Request<'_>) -> Result<Option<String>, String> {
@@ -124,7 +154,7 @@ fn main() {
         .manage(web::Web::default())
         .manage(kart::Kart::default())
         .manage(yz::Yz::default())
-        .invoke_handler(tauri::generate_handler![dil, ac, kaydet, indir, ag, tarayicida_ac, web_yanit, telefon_ac, telefon_kapat, telefon_durum, hazir, yakinlik, tam_ekran, kart::kart_durum, kart::kart_klasor, kart::kart_kur, kart::kart_kaldir, kart::kart_yukle, kart::kart_dur, kart::seri_portlar, kart::seri_ac, kart::seri_yaz, kart::seri_kapat, yz::yz_durum, yz::yz_anahtar, yz::yz_site, yz::yz_dur, yz::yz_iste])
+        .invoke_handler(tauri::generate_handler![dil, ac, kaydet, indir, govde_sec, govde_oku, ag, tarayicida_ac, web_yanit, telefon_ac, telefon_kapat, telefon_durum, hazir, yakinlik, tam_ekran, kart::kart_durum, kart::kart_klasor, kart::kart_kur, kart::kart_kaldir, kart::kart_yukle, kart::kart_dur, kart::seri_portlar, kart::seri_ac, kart::seri_yaz, kart::seri_kapat, yz::yz_durum, yz::yz_anahtar, yz::yz_site, yz::yz_dur, yz::yz_iste])
         .setup(|app| {
             let a: Vec<String> = std::env::args().collect();
             app.state::<Dosyalar>().acilis.lock().unwrap().bekleyen = arg_dosya(&a, &std::env::current_dir().unwrap_or_default());
@@ -167,6 +197,8 @@ mod deneme {
         let k = std::env::temp_dir().join(format!("devrelab-yaz-{}", std::process::id())); fs::create_dir_all(&k).unwrap(); let y = k.join("ş.md");
         yaz(&y, b"bir").unwrap(); yaz(&y, b"iki").unwrap(); assert_eq!(fs::read(&y).unwrap(), b"iki"); assert_eq!(fs::read_dir(&k).unwrap().count(), 1);
         assert!(yaz(&k.join("yok").join("a.md"), b"x").is_err()); fs::remove_dir_all(&k).unwrap();
+        let k = Path::new("C:\\p\\robot"); assert_eq!((goreli(Some(k), Path::new("C:\\p\\robot\\kol.stl")), goreli(Some(k), Path::new("C:\\p\\cad\\kol.stl")), goreli(Some(k), Path::new("D:\\kol.stl"))), ("kol.stl".into(), "../cad/kol.stl".into(), "D:/kol.stl".into()));
+        assert_eq!(govde_yolu(Some(k), "../cad/kol.STL").unwrap(), Path::new("C:\\p\\robot\\../cad/kol.STL")); for s in ["//s/p/a.stl", "\\\\s\\p\\a.stl", "/\\s\\a.stl", "\\/s\\a.stl", "/a.stl", "C:a.stl", "gizli.txt", "../a.pem"] { assert!(govde_yolu(Some(k), s).is_err(), "{s}"); } assert!(govde_yolu(None, "a.stl").is_err());
         let d = Dosyalar::default(); assert_eq!((d.no(Path::new("a")), d.no(Path::new("b")), d.no(Path::new("a"))), (0, 1, 0));
     }
 }

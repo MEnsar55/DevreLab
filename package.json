@@ -1,7 +1,7 @@
 {
   "name": "devrelab",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "scripts": {
     "paketler": "node scripts/paket-index.mjs",
@@ -12,7 +12,8 @@
     "test": "vitest run",
     "deneme-derle": "npm run build && node scripts/deneme-derle.mjs",
     "lisanslar": "node scripts/lisanslar.mjs",
-    "kurulum": "npm run build && npm run lisanslar && tauri build && node scripts/kurulum.mjs"
+    "kurulum": "npm run build && npm run lisanslar && tauri build && node scripts/kurulum.mjs",
+    "komut": "node scripts/komut.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.4",
@@ -48,5 +49,8 @@
   },
   "description": "Devreni yaz, çizilsin, çalışsın, üretilsin.",
   "author": "Muhammed Ensar AKTAŞ",
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN LICENSE",
+  "bin": {
+    "devrelab": "dist-cli/devrelab.mjs"
+  }
 }

@@ -1,4 +1,4 @@
-import type { BoardInfo, Diag, Family, PartDef, PinDef } from './types'
+import type { BoardInfo, Diag, Family, Fizik, PartDef, PinDef } from './types'
 import { compileExpr } from './expr'
 import { ANAHTAR } from './ingilizce'
 
@@ -82,6 +82,15 @@ export function parseBoard(src: string, kind: 'kart' | 'parca', diags: Diag[] = 
     id, ad: kv.ad || id, kat: isB ? 'Kartlar' : (kv.kategori || 'Özel Parçalar'), alias: list(kv.takma), w, h, pins, props: {}, acik: kv.aciklama || kv.acik || '', ref: isB ? 'U' : 'M',
     renk: kv.renk || (isB ? '#14532d' : '#1e3a5f'),
   }
+  // gerçek gövde bilgisi
+  { const F: Partial<Fizik> = {}; let m: RegExpMatchArray | null
+    if (kv.olcu) { if ((m = kv.olcu.match(/^([\d.]+)\s*[x×]\s*([\d.]+)(?:\s*[x×]\s*([\d.]+))?/i))) Object.assign(F, { en: +m[1], boy: +m[2], ...(m[3] ? { yukseklik: +m[3] } : {}), kaynak: 'olcum' }); else err(kl.olcu, `Anlaşılamadı → olcu: ${kv.olcu}`, 'Örnek → olcu: 43x21x14 (en x boy x yükseklik, mm)') }
+    if (kv.agirlik) { if (parseFloat(kv.agirlik) > 0) F.agirlik = parseFloat(kv.agirlik); else err(kl.agirlik, `Anlaşılamadı → agirlik: ${kv.agirlik}`, 'Örnek → agirlik: 12 (gram)') }
+    if (kv.delikler) { F.delikler = kv.delikler.split(/\s+/).map(s => s.split(',').map(Number)).filter(q => q.length === 3 && q.every(Number.isFinite)) as any; if (!F.delikler!.length) err(kl.delikler, `Anlaşılamadı → delikler: ${kv.delikler}`, 'Örnek → delikler: 2.5,2.5,3.2 40.5,2.5,3.2 (x,y,çap mm)') }
+    if (kv.soketler) { F.soketler = kv.soketler.split(/\s+/).map(s => s.match(/^(sol|sag|ust|alt|left|right|top|bottom):([\d.]+)(?::([\d.]+))?(?::([\d.]+))?$/i)).filter(Boolean).map(m => ({ ad: 'soket', kenar: (({ left: 'sol', right: 'sag', top: 'ust', bottom: 'alt' } as any)[m![1].toLowerCase()] ?? m![1].toLowerCase()), konum: +m![2], gen: +(m![3] ?? 10), bosluk: +(m![4] ?? 20) })); if (!F.soketler.length) err(kl.soketler, `Anlaşılamadı → soketler: ${kv.soketler}`, 'Örnek → soketler: sol:10:9:25 (kenar:konum:genişlik:önündeki boşluk, mm)') }
+    if (Object.keys(F).length) def.fizik = F; if (F.yukseklik) def.yukseklik = F.yukseklik
+    if (kv.gerilim) { const v = parseFloat(kv.gerilim); if (v > 0) def.gerilim = v; else err(kl.gerilim, `Anlaşılamadı → gerilim: ${kv.gerilim}`, 'Örnek → gerilim: 24') }
+    if (kv.baglanti) { if (/^(kablolu|cable|wired)$/i.test(kv.baglanti.trim())) { def.kablolu = true; def.props.kilif = { ad: 'PCB bağlantısı', tip: 'secim', def: 'pin', sec: ['pin', 'klemens'] } } else if (!/^(kart|pcb|board)$/i.test(kv.baglanti.trim())) err(kl.baglanti, `Anlaşılamadı → baglanti: ${kv.baglanti}`, 'Örnek → baglanti: kablolu') } }
   if (isB) {
     const led = kv.led ? Number(kv.led) : undefined
     if (led !== undefined) consts.LED_BUILTIN = led
@@ -102,6 +111,7 @@ export function parseBoard(src: string, kind: 'kart' | 'parca', diags: Diag[] = 
       else err(line, `Anlaşılamadı → ${k}: ${v}`, 'surgu: nem 0..100 = 50 %   |   cikis: OUT = VCC*nem/100   |   yuk: VCC 20mA')
     }
   }
+  if (!isB && !def.props.kilif) def.props.kilif = { ad: 'PCB bağlantısı', tip: 'secim', def: 'modul', sec: ['modul', 'kablolu', 'klemens'] }
   if (kv.sekil === 'arduino-uno') shapeUno(def)
   if (kv.sekil === 'arduino-mega') shapeMega(def)
   if (kv.sekil?.startsWith('raspberry-pi')) shapePi(def, kv.sekil.endsWith('zero'))

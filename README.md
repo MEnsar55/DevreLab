@@ -63,8 +63,34 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 | Senaryo | Devreyi kendiliğinden sınayan testler |
 | Ölçüm | Osiloskop, seri çizici, canlı değişkenler, kablo gerilimleri |
 | Gerçek kart | USB'den tek tuşla yükleme (Arduino, ESP32/8266, Deneyap, Pico; STM32 için ST-Link), Türkçe derleme hataları, gerçek seri monitör |
-| PCB | Otomatik yerleşim ve yol, elle çizim (canlı kural denetimiyle), SMD, toprak dolgusu, yazı, montaj deliği; Gerber, delik, malzeme ve dizgi listesi, evde baskı |
-| 3B | Devre ve PCB, simülasyonla birlikte canlı |
+| PCB | Otomatik yerleşim ve yol, hattın akımına göre yol genişliği, daha iyi yerleşim arama, elle çizim (canlı kural denetimiyle), SMD, toprak dolgusu, yazı, montaj deliği; Gerber, delik, malzeme ve dizgi listesi, evde baskı |
+| 3B | Devre ve PCB, simülasyonla birlikte canlı; kart GLB ve STL olarak dışa aktarılır |
+| Sistem | Kartı, motorları ve algılayıcıları kendi 3B gövdenin (STL, GLB) içine yerleştirme; eklemin bütün açılarında çarpışma, kapalı soket, ulaşılmayan vida ve sıcak parça denetimi; kablo boyu, kesiti ve kesim listesi |
+| Güç | Her besleme hattının ortalama ve en yüksek akımı, kaynağın payı, pil süresi, gereken PCB yolu |
+| Malzeme | Alınacak ürün, mağaza, TL fiyat, elindekiler, muadiller ve toplam; CSV olarak iner |
+
+## 3B gövdeye yerleştirme
+
+**Sistem** sekmesinde gövde dosyanı aç, parçaları fareyle taşı ya da `sistem` bloğuna yaz; ikisi aynı metni değiştirir. Hazır örnek: **Robot Eklemi (3B gövde)**. Gövde dosyası projenin içine yazılmaz, yalnız yolu tutulur; dosya yoksa proje yine açılır.
+
+## Komut satırı
+
+```
+npm install
+npm run komut
+node dist-cli/devrelab.mjs --help
+```
+
+| Komut | İş |
+|---|---|
+| `denetle proje.md` | Devre, kod, güç ve yerleşim hataları |
+| `calistir proje.md` | Senaryoyu koşar; başarısızsa çıkış kodu 1 |
+| `pcb proje.md --cikti kart` | Gerber, delik, malzeme listesi, GLB, STL |
+| `malzeme` · `guc` · `sistem` | Alışveriş toplamı · akım payları · çarpışma ve kablolar |
+| `goruntu proje.md --gorunum sistem` | Resim (Chrome ya da Edge gerekir) |
+| `parcalar --ara vana` · `rehber` | Parça ve pin adları · yapay zekâ rehberi |
+
+Hepsinde `--json` ve `--en` vardır; İngilizce komut adları da çalışır (`check`, `run`, `system`…). Çıkış kodu: 0 sorunsuz, 1 hata, 2 yanlış kullanım.
 
 ## Gerçek karta yükleme
 
@@ -90,7 +116,9 @@ Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://g
 - `tests/dogruluk.test.ts` RC, RLC, 555, bölücü ve op-amp sonuçlarını formülle karşılaştırır (sapma %1'in altında). Diyot ve transistör değerleri tipiktir; parçadan parçaya değişir.
 - Mega'nın çift sıralı yan başlığında iç sıranın kabloları dış pinlerin üstünden geçer.
 - Mega, ESP32 DevKit ve NodeMCU'nun PCB pin aralıkları üreticiye göre değişir; üretimden önce elindeki kartla ölç.
-- Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
+- Sistem denetimi parçaları kutu olarak ele alır; iki gövdenin birbirine çarpması denetlenmez. STEP dosyası açılmaz, CAD programından STL ya da GLB al. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
+- Güç hesabındaki akımlar tipik değerlerdir; motorların kalkış akımı modele göre değişir.
+- `tests/gerber.test.ts` üretilen Gerber dosyalarını devreyle ayrıca karşılaştırır (kısa devre ve kopukluk). Yine de Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
 
 ## Kartların internet erişimi
 
@@ -104,7 +132,7 @@ Kart bir web sayfası sunuyorsa **Ağ → Tarayıcıda aç** ile Chrome, Edge gi
 
 ## Yapı
 
-`src/core` arayüzden bağımsız çekirdek (dil, yerleşim, çözücü, derleyici, PCB), `src/ui` arayüz, `src-tauri` masaüstü penceresi (Tauri; kullanıcı istemedikçe sunucu ve açık port yok), `tests` birim ve uçtan uca testler, `scripts/tauri.mjs` ve `scripts/tarayici.mjs` masaüstü testleri ile `scripts/karttest.mjs` (yükleme ve telefon; önce `npm run deneme-derle`), `scripts/yztest.mjs` (sahte sunucuyla yapay zekâ akışı), `scripts/etkilesim.mjs` gerçek tarayıcı testleri.
+`src/core` arayüzden bağımsız çekirdek (dil, yerleşim, çözücü, derleyici, PCB), `src/ui` arayüz, `src-tauri` masaüstü penceresi (Tauri; kullanıcı istemedikçe sunucu ve açık port yok), `tests` birim ve uçtan uca testler, `scripts/tauri.mjs` ve `scripts/tarayici.mjs` masaüstü testleri ile `scripts/karttest.mjs` (yükleme ve telefon; önce `npm run deneme-derle`), `scripts/yztest.mjs` (sahte sunucuyla yapay zekâ akışı), `scripts/etkilesim.mjs`, `scripts/pcbtest.mjs` ve `scripts/sistemtest.mjs` gerçek tarayıcı testleri.
 
 ## Yol haritası
 

@@ -5,3 +5,4 @@ dist
 kurulum
 src-tauri/target
 src-tauri/gen
+dist-cli

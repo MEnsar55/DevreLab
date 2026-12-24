@@ -2,7 +2,7 @@ import { baglantiVar } from './dsl'
 import { norm } from './registry'
 import { t as cev } from './ceviri'
 const KOD = ['cpp', 'c++', 'ino', 'arduino', 'kod', 'c', 'python', 'py', 'micropython'], DEVRE = ['devre', 'circuit']
-const BILINEN = new Set([...DEVRE, ...KOD, 'senaryo', 'test', 'kart', 'board', 'parca', 'part', 'yerlesim', 'layout', 'pcb'])
+const BILINEN = new Set([...DEVRE, ...KOD, 'senaryo', 'test', 'kart', 'board', 'parca', 'part', 'yerlesim', 'layout', 'pcb', 'sistem', 'system', 'malzeme', 'materials'])
 const CIT = /^[ \t]*(`{3,}|~{3,})[ \t]*([^`]*?)[ \t]*$/
 const devreMi = (s: string) => baglantiVar(s) && /^\s*[\p{L}_][\p{L}\w-]*\s*=\s*\S/mu.test(s)
 /** Bütün dosya tek bir ```md bloğuna konmuşsa içini verir. İçteki bloklar da üç tırnaklıysa doğru kapanışı bulur. */

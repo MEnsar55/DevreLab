@@ -2,7 +2,7 @@
 // npm run deneme-derle, sonra node scripts/tauri.mjs ve node scripts/tarayici.mjs
 import { chromium } from 'playwright-core'
 import { execFile, spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 const exe = path.resolve(process.argv[2] ?? '.shots/deneme/devrelab-deneme.exe'), T = mkdtempSync(path.join(tmpdir(), 'devrelab-test-')), port = 9378
@@ -44,6 +44,10 @@ try {
   await p.frameLocator('iframe').locator('a,button').first().click(); await p.waitForTimeout(1200); ok(/açık|yanıyor/i.test(await p.frameLocator('iframe').locator('body').innerText()), 'kartın sayfasındaki düğme çalışıyor'); await p.screenshot({ path: '.shots/31-tauri-web.png' })
   await p.locator('.logo').click(); await p.locator('.orn button', { hasText: 'İnternetten Hava' }).click(); await p.waitForTimeout(1200); await p.getByText('Bilgisayarın interneti').click(); await p.locator('.btn.go').click(); await p.locator('.bottom .tabs button', { hasText: 'Seri monitör' }).click()
   const w = await p.waitForFunction(() => document.querySelector('.seri pre')?.innerText.match(/Sicaklik: -?[\d.]+/)?.[0], null, { timeout: 20000 }).then(h => h.jsonValue(), () => ''); ok(!!w, 'kart gerçek internetten okudu: ' + w)
-  const iki = spawn(exe, [B], { env, stdio: 'ignore' }), cik = new Promise(r => { iki.on('exit', () => r(true)); setTimeout(() => r(false), 6000) }); ok(await toast('b.md açıldı') && await cik, 'açıkken ikinci dosya aynı pencerede açıldı'); ok(!H.length, 'pencere hatası yok ' + H.join(' | '))
+  const iki = spawn(exe, [B], { env, stdio: 'ignore' }), cik = new Promise(r => { iki.on('exit', () => r(true)); setTimeout(() => r(false), 6000) }); ok(await toast('b.md açıldı') && await cik, 'açıkken ikinci dosya aynı pencerede açıldı')
+  // gövde dosyaları: proje dosyasına göre yol, dosya yoksa proje yine açılır, dosya seçici
+  const C = path.join(T, 'kol.devre'), S1 = path.join(T, 'çizim', 'gövdem.stl'), S2 = path.join(T, 'çizim', 'kapak.stl'); mkdirSync(path.join(T, 'çizim')); copyFileSync('public/ornekler/govde/onkol.stl', S1); copyFileSync('public/ornekler/govde/ustkol.stl', S2)
+  writeFileSync(C, '# Kol\n\n```devre\nu = uno\ns = servo\nu.5V > s.VCC\nu.GND > s.GND\nu.9 > s.SIG\n```\n\n```sistem\ngovde kol dosya=çizim/gövdem.stl birim=mm\ngovde yok dosya=çizim/olmayan.stl birim=mm\ns @ kol 116,0,0\n```\n'); spawn(exe, [C], { env, stdio: 'ignore' }); await toast('kol.devre açıldı'); await p.getByRole('tab', { name: 'Sistem', exact: true }).click(); ok(await p.locator('.bar button.drc', { hasText: '1 çarpışma' }).waitFor({ timeout: 15000 }).then(() => true, () => false), 'gövde proje klasöründen okundu, çarpışma bulundu; eksik dosya projeyi durdurmadı')
+  H.length = 0; await p.getByRole('button', { name: /3B gövde aç/ }).click(); c = await pencere(S2); await p.locator('.sisp button', { hasText: /^mm/ }).click(); await p.waitForTimeout(500); await p.keyboard.press('Control+s'); await toast('kol.devre kaydedildi'); ok(/govde \S+ dosya=çizim\/kapak.stl birim=mm/.test(readFileSync(C, 'utf8')), 'seçilen gövde göreli yolla yazıldı: ' + c); await p.screenshot({ path: '.shots/32-tauri-sistem.png' }); ok(!H.length, 'pencere hatası yok ' + H.join(' | '))
   const bit = new Promise(r => { s.on('exit', () => r(true)); setTimeout(() => r(false), 6000) }); execFile('taskkill', ['/PID', String(s.pid)]); ok(await bit, 'pencere kapanınca program bitti')
 } catch (e) { ok(false, e.message.slice(0, 500)) } finally { if (s.exitCode === null) s.kill(); await Promise.race([b?.close().catch(() => { }), bekle(2000)]); await bekle(1200); try { rmSync(T, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }) } catch (e) { console.log('test klasörü kaldı: ' + T) } if (!vardi) rmSync(durum, { recursive: true, force: true }); process.exit() }

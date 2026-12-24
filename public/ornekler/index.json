@@ -73,5 +73,10 @@
   "dosya": "15-kumanda.md",
   "ad": "Kumandayla Lamba ve Servo",
   "aciklama": "Kızılötesi alıcı, IRremote ve servo. Tuş kodunu seçip Gönder'e bas."
+ },
+ {
+  "dosya": "16-robot-eklemi.md",
+  "ad": "Robot Eklemi (3B gövde)",
+  "aciklama": "Pompa, vanalar ve servo; kart ve parçalar 3B gövdenin içinde. Sistem sekmesini aç."
  }
 ]

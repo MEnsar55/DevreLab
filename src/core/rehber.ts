@@ -103,7 +103,7 @@ Değerler: ${'`220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`'}. Üç uçlu ve 
 1. Yalnızca aşağıdaki listelerde bulunan parça ve pin adlarını kullan. Listede yoksa ${'`parca`'} bloğuyla tanımla.
 2. Her LED'e seri direnç koy (5 V için 220-330 Ω, 3.3 V için 100-220 Ω).
 3. Motor, röle bobini gibi yükleri doğrudan karta bağlama; transistör/MOSFET (baz direnci 1k, ters diyot) ya da sürücü (${'`l293d`, `l298n`, `tb6612`'}) kullan. Step motor için ${'`a4988`'} (RST ile SLP birleşik) veya ${'`uln2003`'}.
-4. Harici kaynak varsa tüm GND uçlarını birleştir.
+4. Harici kaynak varsa tüm GND uçlarını birleştir. Kart 5 V ya da VIN ucundan dış kaynakla besleniyorsa ${'`usb=hayir`'} yaz. Kaynağın akımı yüklerin toplamından büyük olsun; iki kaynağın artısını doğrudan birleştirme.
 5. ESP32, Deneyap, STM32 ve Pico pinleri 3.3 V'tur; 5 V çıkışlı sensörü (ör. HC-SR04 ECHO) 1k + 2k gerilim bölücüyle bağla. ESP32 DevKit ve NodeMCU'da 5 V, USB takılıyken VIN pininden alınır.
 6. Butonlarda ${'`INPUT_PULLUP`'} kullan: buton pin ile GND arasında, basılıyken LOW.
 7. Koddaki pin numaraları devredekiyle birebir aynı olsun. Kod tam ve derlenebilir olsun, ${'`...`'} ile kısaltma.
@@ -189,6 +189,49 @@ yazi ust 1.5 20,37 "Projem v1"
 ${T}
 
 Birim mm'dir. ${'`<ad> x,y [açı] [alt] [kilit]`'} parçayı sabitler. SMD için parçaya kılıf yaz: ${'`r1 = direnc 10k kilif=0805`'}. Kablolar için ${'`konnektor-2`'} gibi parçalar kullan.
+
+Güç yolları hattın akımına göre kendiliğinden kalınlaşır. 2,5 A üstü çeken ya da vidayla bağlanacak parçaya ${'`klemens`'}, karta oturmayıp kabloyla gelen modüle ${'`kablolu`'} yaz: ${'`v1 = vana 24V klemens`'}, ${'`aci = as5600 kablolu`'}.
+
+## 3B yerleşim (isteğe bağlı)
+
+Kart ve parçalar bir 3B gövdenin içine konacaksa ${'`sistem`'} bloğu yaz; gövde dosyası (STL, GLB) projenin yanında durur.
+
+${T}sistem
+govde kol dosya=onkol.stl birim=mm saydam=0.4
+govde ust dosya=ustkol.stl birim=mm
+eklem dirsek govde=kol bagli=ust eksen=0,1,0 merkez=150,0,35 aci=0..120
+pcb @ kol 12,40,8 don=0,0,90
+srv @ ust 60,0,15
+kablo srv yol=kol:110,20,60
+ayar bosluk=0 isi=3 pay=10
+${T}
+
+Birim mm ve derece, z yukarıdır. Konum parçanın tabanının ortasıdır ve bağlı olduğu gövdeye göredir; ${'`don`'} önce x, sonra y, sonra z ekseninde döndürür. ${'`pcb`'} kartın kendisidir. Eklemde ${'`bagli`'} gövde, açı 0 iken durduğu yerde çizilmiş olmalıdır. Sökülen kapağa ${'`kapak=evet`'} yaz. Yalnız kablolu parçaları yerleştir; diğerleri kartın üstünde durur.
+
+## Malzeme seçimi (isteğe bağlı)
+
+${T}malzeme
+v1 = "1/4 selenoid vana 24V" 265.47 TL magaza=ornek.com tarih=2026-12-24
+esp = elimde
+ek "PE hortum 1/4, 5 m" 100 TL adet=2 tahmin
+${T}
+
+Fiyatı ve mağazayı yalnız gerçekten baktıysan yaz; bilmiyorsan boş bırak ya da ${'`tahmin`'} ekle. Uydurma bağlantı yazma.
+
+## Komut satırı
+
+Bilgisayarda komut çalıştırabiliyorsan sonucu kendin sına:
+
+${T}sh
+devrelab denetle proje.md --json
+devrelab calistir proje.md --json
+devrelab guc proje.md
+devrelab pcb proje.md --cikti kart --ara 40
+devrelab sistem proje.md --json
+devrelab parcalar --ara vana --json
+${T}
+
+Çıkış kodu 0 sorunsuz, 1 hata ya da başarısız senaryo demektir. ${'`denetle`'} ve ${'`calistir`'} temiz olana kadar düzelt.
 
 ## Listede olmayan kart
 

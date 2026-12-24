@@ -12,6 +12,8 @@ export const masaustu = isTauri() ? {
   ac: () => cagir<Acilan | null>('ac'),
   kaydet: (metin: string, no: number | null, oneri: string) => cagir<{ no: number; ad: string } | null>('kaydet', { metin, no, oneri }),
   indir: async (ad: string, b: Blob) => invoke<string | null>('indir', new Uint8Array(await b.arrayBuffer()), { headers: { ad: encodeURIComponent(ad) } }).catch((e): Hata => ({ err: String(e) })),
+  /** Seçilen STL/GLB'nin projeye göre yolu; içerik ayrıca okunur */
+  govdeSec: (no: number | null) => cagir<string | null>('govde_sec', { no }), govdeOku: (no: number | null, yol: string) => invoke<ArrayBuffer>('govde_oku', { no, yol }).catch((e): Hata => ({ err: String(e) })),
   dil: (en: boolean) => cagir<null>('dil', { en }),
   ag: (istek: AgIstek) => invoke<AgYanit>('ag', { istek }),
   /** Kartın sayfasını gerçek tarayıcıda açar, adresini döndürür */

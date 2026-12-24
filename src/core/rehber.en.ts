@@ -107,7 +107,7 @@ Values: ${'`220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`'}. For parts with th
 1. Use only part and pin names from the lists below. If something is not listed, define it with a ${'`part`'} block.
 2. Put a series resistor on every LED (220-330 Ω for 5 V, 100-220 Ω for 3.3 V).
 3. Do not connect loads such as motors or relay coils directly to the board; use a transistor/MOSFET (1k base resistor, flyback diode) or a driver (${'`l293d`, `l298n`, `tb6612`'}). For stepper motors use ${'`a4988`'} (RST and SLP joined) or ${'`uln2003`'}.
-4. If there is an external supply, join all GND pins.
+4. If there is an external supply, join all GND pins. If the board is powered through 5V or VIN from an external source, write ${'`usb=no`'}. The source must supply more current than all loads together; never join the positives of two sources directly.
 5. ESP32, Deneyap, STM32 and Pico pins are 3.3 V; connect a sensor with a 5 V output (such as HC-SR04 ECHO) through a 1k + 2k voltage divider. On the ESP32 DevKit and NodeMCU, 5 V comes from the VIN pin while USB is connected.
 6. Use ${'`INPUT_PULLUP`'} for buttons: the button goes between the pin and GND and reads LOW while pressed.
 7. Pin numbers in the code must match the circuit exactly. The code must be complete and compile; do not shorten it with ${'`...`'}.
@@ -193,6 +193,49 @@ yazi ust 1.5 20,37 "My project v1"
 ${T}
 
 Units are mm. ${'`kart`'} is the board size and corner radius; ${'`kural`'} sets signal trace, power trace and clearance; ${'`delik`'} is a mounting hole (diameter, position); ${'`yazi ust`'} / ${'`yazi alt`'} is text on the top / bottom side (height, position). ${'`<name> x,y [angle] [alt] [kilit]`'} fixes a part (${'`alt`'}: bottom side, ${'`kilit`'}: locked). For SMD, write the package on the part: ${'`r1 = resistor 10k package=0805`'}. Use parts such as ${'`connector-2`'} for wires.
+
+Power traces get wider by themselves according to the current. Write ${'`terminal`'} on parts that draw more than 2.5 A or are screwed on, and ${'`wired`'} on modules that sit away from the board: ${'`v1 = valve 24V terminal`'}, ${'`angle = as5600 wired`'}.
+
+## 3D placement (optional)
+
+If the board and parts go inside a 3D body, write a ${'`system`'} block; the body file (STL, GLB) sits next to the project.
+
+${T}system
+body arm file=forearm.stl unit=mm opacity=0.4
+body upper file=upperarm.stl unit=mm
+joint elbow body=arm child=upper axis=0,1,0 center=150,0,35 angle=0..120
+pcb @ arm 12,40,8 rot=0,0,90
+srv @ upper 60,0,15
+cable srv path=arm:110,20,60
+setting clearance=0 heat=3 slack=10
+${T}
+
+Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; ${'`rot`'} turns about x, then y, then z. ${'`pcb`'} is the board itself. A joint's ${'`child`'} body must be drawn where it sits at angle 0. Write ${'`lid=yes`'} on a cover that comes off. Place only wired parts; the others sit on the board.
+
+## Choosing materials (optional)
+
+${T}materials
+v1 = "1/4 solenoid valve 24V" 265.47 TL shop=example.com date=2026-12-24
+esp = owned
+extra "PE tubing 1/4, 5 m" 100 TL qty=2 estimate
+${T}
+
+Give a price and shop only if you really looked them up; otherwise leave them out or add ${'`estimate`'}. Never invent links.
+
+## Command line
+
+If you can run commands on the computer, test the result yourself:
+
+${T}sh
+devrelab check project.md --json --en
+devrelab run project.md --json --en
+devrelab power project.md --en
+devrelab pcb project.md --out board --search 40
+devrelab system project.md --json --en
+devrelab parts --search valve --json --en
+${T}
+
+Exit code 0 means fine, 1 means an error or a failed test. Keep fixing until ${'`check`'} and ${'`run`'} are clean.
 
 ## A board that is not in the list
 
