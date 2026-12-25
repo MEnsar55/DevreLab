@@ -27,7 +27,7 @@ export const baglantiVar = (t: string) => /->|→|^[ \t]*[\p{L}_][\p{L}\w-]*(?:\
 const ID = /^[\p{L}_][\p{L}\w-]*$/u
 export function parseCircuit(src: string, reg: Registry = registry, customs: PartDef[] = []): Circuit {
   const comps: Comp[] = [], wires: Wire[] = [], diags: Diag[] = [], byId = new Map<string, Comp>(), defs = new Map<string, PartDef>()
-  const cust = new Map<string, PartDef>(); for (const c of customs) for (const a of [c.id, ...c.alias]) cust.set(norm(a), c)
+  const cust = new Map<string, PartDef>(); for (const c of customs) for (const a of c.board ? [c.id, ...c.alias] : c.alias) cust.set(norm(a), c)
   const err = (line: number, kod: string, msg: string, coz?: string, neden?: string) => { diags.push({ sev: 'hata', kod, msg, coz, neden, line, src: 'devre' }) }
   const lines = src.split('\n').map(l => l.replace(/(^|\s)(#(?![0-9a-fA-F]{6}\s*$)|\/\/).*$/, '').trim())
   const later: [number, string][] = []
@@ -161,13 +161,17 @@ export function writeDoc(d: Doc): string {
   for (const k of d.diger) { const i = k.indexOf('\n'); o += '\n```' + k.slice(0, i) + '\n' + k.slice(i + 1) + '```\n' }
   return o
 }
-export function parseCustoms(d: Doc, diags: Diag[] = []): PartDef[] { return d.kartlar.map(k => { const i = k.indexOf('\n'); const p = parseBoard(k.slice(i + 1), k.slice(0, i) as any, diags); if (p) p.custom = true; return p }).filter((x): x is PartDef => !!x) }
+/** Projede yazılan parçanın iç kimliği. Aynı adlı hazır parçanın modeli, ölçüsü, çizimi ve akımı ona hiç uygulanmaz; uygulamaya sonradan eklenen parçalar eski projeleri bozamaz. */
+export const OZEL = 'ozel:'
+/** Kullanıcının yazdığı ad */
+export const ozelAd = (id: string) => id.startsWith(OZEL) ? id.slice(OZEL.length) : id
+export function parseCustoms(d: Doc, diags: Diag[] = []): PartDef[] { return d.kartlar.map(k => { const i = k.indexOf('\n'); const p = parseBoard(k.slice(i + 1), k.slice(0, i) as any, diags); if (p) { p.custom = true; if (!p.board) { p.alias = [p.id, ...p.alias.filter(a => a !== p.id)]; p.id = OZEL + p.id } } return p }).filter((x): x is PartDef => !!x) }
 export function parsePlacement(s: string, comps: Comp[]) { const m = new Map(comps.map(c => [c.id, c])); for (const l of s.split('\n')) { const q = l.trim().match(/^(\S+)\s+(-?\d+)[,\s]\s*(-?\d+)(?:\s+(\d+))?$/); const c = q && m.get(q[1]); if (c) { c.x = Math.round(+q![2] / 10) * 10; c.y = Math.round(+q![3] / 10) * 10; if (q![4]) c.rot = ((+q![4] % 360) as any); c.placed = true } } }
 export const writePlacement = (cs: Comp[]) => cs.filter(c => c.placed && !c.plug).map(c => `${c.id} ${c.x},${c.y}${c.rot ? ' ' + c.rot : ''}`).join('\n')
 
 // ---- Metin tabanlı düzenleme: arayüzdeki her işlem DSL metnine dönüşür (geri alma = metin geçmişi)
 const yazSoz = (s: any) => dil.en && typeof s === 'string' ? sozEn(s) : s
-export const tipYaz = (id: string) => dil.en ? tipEn(id) : id
+export const tipYaz = (id: string) => id.startsWith(OZEL) ? ozelAd(id) : dil.en ? tipEn(id) : id
 export const wireText = (w: Wire) => `${w.a.c}.${w.a.p} > ${w.b.c}.${w.b.p}` + (w.color ? ' : ' + yazSoz(Object.entries(WIRE_COLORS).find(([, v]) => v === w.color)?.[0] ?? w.color) : '')
 export function removeFrom(src: string, c: Circuit, ids: Set<string>, ws: Set<Wire>): string {
   const L = src.split('\n'), repl = new Map<number, string[]>()

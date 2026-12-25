@@ -202,7 +202,7 @@ pm @ kol -60,66,0
 bas @ kol 14,60,0
 srv @ kol 95,60,0
 aci @ ust 220,0,8
-kablo aci yol=kol:110,20,64
+kablo aci yol=kol:115,0,85
 ```
 
 ## Malzeme

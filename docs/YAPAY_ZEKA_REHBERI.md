@@ -297,6 +297,7 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `lm317` | LM317 Ayarlı Regülatör. Çıkış = 1,25 × (1 + R2/R1). R1 OUT-ADJ, R2 ADJ-GND arasında. | ADJ OUT IN | - | - |
 | `ams1117` | AMS1117 Regülatör. 5 V hattından 3,3 V üretir. | GND OUT IN | cikis=3.3/5/1.8; kilif=delikli/sot223 | - |
 | `lm2596` | LM2596 Düşürücü Modül. Yüksek gerilimi verimli biçimde düşürür (3 A). | IN+ IN- OUT+ OUT- | cikis (V, varsayılan 5); kilif=modul/kablolu/klemens | - |
+| `xl4015` | XL4015 Düşürücü Modül. Yüksek gerilimi düşürür (5 A). 3 A üstünde soğutucu ve hava akışı ister. | IN+ IN- OUT+ OUT- | cikis (V, varsayılan 5); kilif=modul/kablolu/klemens | - |
 | `mt3608` | MT3608 Yükseltici Modül. Pil gerilimini yükseltir (2 A). | IN+ IN- OUT+ OUT- | cikis (V, varsayılan 9); kilif=modul/kablolu/klemens | - |
 | `usb-guc` | USB 5V Güç. USB adaptör veya powerbank. | + - | gerilim (V, varsayılan 5); icdirenc (Ω, varsayılan 0.15); kilif=pin/klemens | - |
 | `adaptor-12v` | 12V Adaptör. 12 V 2 A adaptör. | + - | gerilim (V, varsayılan 12); icdirenc (Ω, varsayılan 0.2); akim (A, varsayılan 2); kilif=pin/klemens | - |
@@ -444,7 +445,11 @@ kablo srv yol=kol:110,20,60
 ayar bosluk=0 isi=3 pay=10
 ```
 
-Birim mm ve derece, z yukarıdır. Konum parçanın tabanının ortasıdır ve bağlı olduğu gövdeye göredir; `don` önce x, sonra y, sonra z ekseninde döndürür. `pcb` kartın kendisidir. Eklemde `bagli` gövde, açı 0 iken durduğu yerde çizilmiş olmalıdır. Sökülen kapağa `kapak=evet` yaz. Yalnız kablolu parçaları yerleştir; diğerleri kartın üstünde durur.
+Birim mm ve derece, z yukarıdır. Konum parçanın tabanının ortasıdır ve bağlı olduğu gövdeye göredir; `don` önce x, sonra y, sonra z ekseninde döndürür. `pcb` kartın kendisidir. Eklemde `bagli` gövde, açı 0 iken durduğu yerde çizilmiş olmalıdır. Sökülen kapağa `kapak=evet` yaz.
+
+Her STL kendi sıfır noktasıyla gelir. Gövdeyi yerine `konum=x,y,z` ve `don=x,y,z` ile oturt: `govde ust dosya=ustkol.stl konum=150,0,35 don=0,90,0`. Bunlar bütün eklemler 0 iken sahnedeki yeridir; `merkez` ve `eksen` ise `govde=` ile yazılan gövdenin kendi eksenlerindedir. Mil ve yatak doğal olarak iç içedir; eksenin çevresinde denetlenmeyecek yarıçapı `muaf=6` ile yaz. Kablo yolu düz parçalardan oluşur: duvardan geçiyorsa `yol=` ile ara nokta ver.
+
+ Yalnız kablolu parçaları yerleştir; diğerleri kartın üstünde durur.
 
 ## Malzeme seçimi (isteğe bağlı)
 
@@ -466,10 +471,12 @@ devrelab calistir proje.md --json
 devrelab guc proje.md
 devrelab pcb proje.md --cikti kart --ara 40
 devrelab sistem proje.md --json
+devrelab sistem proje.md --cikti kol
+devrelab goruntu proje.md --gorunum sistem --aci 35,25 --boyut 1920x1080 --cikti kol.png
 devrelab parcalar --ara vana --json
 ```
 
-Çıkış kodu 0 sorunsuz, 1 hata ya da başarısız senaryo demektir. `denetle` ve `calistir` temiz olana kadar düzelt.
+Çıkış kodu 0 sorunsuz, 1 hata, başarısız senaryo ya da bulunamayan gövde dosyası demektir (`denetlenemedi` alanına bak). Yanlış yazılan ayarlar `"rnk" ayarı yok` gibi uyarı verir; onları da düzelt. `denetle` ve `calistir` temiz olana kadar düzelt.
 
 ## Listede olmayan kart
 

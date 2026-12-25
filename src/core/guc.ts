@@ -9,11 +9,13 @@ const AKIM: Record<string, [number, number]> = {
 }
 const KART: Record<string, [number, number]> = { avr: [45, 80], esp32: [110, 500], esp32s2: [90, 400], esp32s3: [110, 500], esp32c3: [70, 400], esp8266: [80, 400], rp2040: [35, 100], stm32: [35, 90], rpi: [600, 1500], ra4m1: [60, 150] }
 /** Kaynağın sürekli verebildiği akım (A) */
-const SINIR: Record<string, number> = { 'pil-9v': 0.4, 'pil-aa4': 1.5, lipo: 2, 'pil-18650x2': 5, 'pil-cr2032': 0.01, 'usb-guc': 2, lm2596: 2, mt3608: 1.2, '7805': 1, ams1117: 0.8, lm317: 1.5, l298n: 0.5, tp4056: 1 }
+const SINIR: Record<string, number> = { 'pil-9v': 0.4, 'pil-aa4': 1.5, lipo: 2, 'pil-18650x2': 5, 'pil-cr2032': 0.01, 'usb-guc': 2, lm2596: 2, xl4015: 5, mt3608: 1.2, '7805': 1, ams1117: 0.8, lm317: 1.5, l298n: 0.5, tp4056: 1 }
+const DCDC = new Set(['lm2596', 'xl4015', 'mt3608'])
 /** Motor sürücüleri: besleme ucu → çıkışlar; kanal sınırı A */
 const SUR: Record<string, [string, string[]]> = { l298n: ['12V', ['OUT1', 'OUT2', 'OUT3', 'OUT4']], l293d: ['VS', ['OUT1', 'OUT2', 'OUT3', 'OUT4']], tb6612: ['VM', ['AO1', 'AO2', 'BO1', 'BO2']], a4988: ['VMOT', ['1A', '1B', '2A', '2B']], drv8833: ['VM', ['OUT1', 'OUT2', 'OUT3', 'OUT4']], l9110s: ['VCC', ['OA1', 'OA2', 'OB1', 'OB2']] }
 export interface Ray { kaynak: string; pin: string; ad: string; net: number; volt: number; ort: number; tepe: number; sinir?: number; pay?: number; sure?: number; yukler: { c: string; ort: number; tepe: number }[]; uc: number }
 export interface Guc { raylar: Ray[]; /** Hattın en yüksek akımı (A) */ net: Map<number, number>; /** Pin akımı: artı değer yük, eksi değer kaynak */ pin: Map<string, number> }
+const LEDV: Record<string, number> = { kirmizi: 1.9, sari: 2, turuncu: 2, yesil: 2.2, mavi: 3, beyaz: 3, pembe: 3, mor: 3 }
 export function gucHesapla(cc: Circuit, nl: Netlist): Guc {
   const by = new Map(cc.comps.map(c => [c.id, c])), D = (c: Comp) => cc.defs.get(c.id)!, at = (c: Comp, p: string) => { const q = findPin(D(c), p); return q ? nl.at(c.id, q.n) : -1 }, ad = (c: Comp, p: string) => c.id + '.' + (findPin(D(c), p)?.n ?? p)
   const say = nl.nets.map(n => n.pins.filter(q => D(by.get(q.c)!).id !== 'breadboard').length), bagli = (n: number) => n >= 0 && say[n] > 1
@@ -28,7 +30,7 @@ export function gucHesapla(cc: Circuit, nl: Netlist): Guc {
     else if (id === 'diyot' || id === 'schottky') gec.push({ c, ust: 'A', alt: 'K', oran: () => 1 })
     else if (id === 'uln2003') for (let i = 1; i < 8; i++) gec.push({ c, ust: 'GND', alt: i + 'C', oran: () => 1 }); else if (id === 'irf520-modul') gec.push({ c, ust: 'GND', alt: 'V-', oran: () => 1 })
     if (SUR[id]) for (const o of SUR[id][1]) gec.push({ c, ust: SUR[id][0], alt: o, oran: () => 0.5, ek: 'GND' })
-    if (['lm2596', 'mt3608'].includes(id)) cev.push({ c, p: 'OUT+', g: 'IN+', v: c.props.cikis }); else if (['7805', 'ams1117', 'lm317'].includes(id)) cev.push({ c, p: 'OUT', g: 'IN', v: id === '7805' ? 5 : +(c.props.cikis ?? 5) }); else if (id === 'l298n') cev.push({ c, p: '5V', g: '12V', v: 5 }); else if (id === 'tp4056') cev.push({ c, p: 'BAT+', g: 'IN+', v: 4.2 })
+    if (DCDC.has(id)) cev.push({ c, p: 'OUT+', g: 'IN+', v: c.props.cikis }); else if (['7805', 'ams1117', 'lm317'].includes(id)) cev.push({ c, p: 'OUT', g: 'IN', v: id === '7805' ? 5 : +(c.props.cikis ?? 5) }); else if (id === 'l298n') cev.push({ c, p: '5V', g: '12V', v: 5 }); else if (id === 'tp4056') cev.push({ c, p: 'BAT+', g: 'IN+', v: 4.2 })
     if (d.kat === 'Güç' && c.props.gerilim !== undefined && findPin(d, '+')) kok.push({ c, p: '+', v: c.props.gerilim, sinir: c.props.akim ?? SINIR[id] })
   }
   // kaynaktan aşağı doğru her hattın nereden beslendiği
@@ -59,13 +61,22 @@ export function gucHesapla(cc: Circuit, nl: Netlist): Guc {
     if (d.behav) { for (const l of d.behav.loads) { const g = d.pins.find(q => q.t === 'gnd'); if (g) yukle(c, l.pin, g.n, l.ma / 1000, l.ma / 1000) } continue }
     const v = d.pins.find(q => q.t === 'in' && /^(VCC|VDD|HV)$/.test(q.n)), g = d.pins.find(q => q.t === 'gnd'); if (v && g && d.kat !== 'Güç') { const [o, t] = AKIM[id] ?? [3, 10]; yukle(c, v.n, g.n, o / 1000, t / 1000) }
   }
+  // ---- iki belli gerilim arasında kalan dirençler (tek, seri ya da ağ hâlinde; LED'li olanlar dahil)
+  { const pot = (n: number, d = 0): number | undefined => { if (n < 0 || d > 20) return undefined; if (nl.nets[n].gnd) return 0; const v = volt.get(n); if (v !== undefined) return v; const g = ust.get(n)?.g; return g ? pot(at(g.c, g.ust), d + 1) : undefined }
+    const K: { c: Comp; a: string; b: string; na: number; nb: number; r: number; vf: number }[] = [], uc = (c: Comp, a: string, b: string, r: number, vf = 0) => { const na = at(c, a), nb = at(c, b); if (na >= 0 && nb >= 0 && na !== nb && r > 0) K.push({ c, a, b, na, nb, r, vf }) }
+    for (const c of cc.comps) { const id = D(c).id; if (id === 'direnc') uc(c, D(c).pins[0].n, D(c).pins[1].n, Number(c.props.deger)); else if (id === 'led') uc(c, 'A', 'K', 15, LEDV[c.props.renk] ?? 2) }
+    const V = new Map<number, number>(), bilinen = new Set<number>(), bos: number[] = []; for (const n of new Set(K.flatMap(k => [k.na, k.nb]))) { const v = pot(n); if (v !== undefined) { V.set(n, v); bilinen.add(n) } else { V.set(n, 0); bos.push(n) } }
+    const akim = (k: typeof K[0]) => { const v = V.get(k.na)! - V.get(k.nb)!; return k.vf ? Math.max(0, (v - k.vf) / k.r) : v / k.r }
+    // düğüm gerilimleri: her adımda komşuların ağırlıklı ortalaması; LED yalnız iletirken sayılır
+    if (bos.length < 400) for (let t = 0; t < 3000; t++) { let en = 0; for (const n of bos) { let g = 0, i = 0; for (const k of K) { if (k.na !== n && k.nb !== n) continue; const o = V.get(k.na === n ? k.nb : k.na)!, yon = k.na === n ? 1 : -1; if (k.vf && !akim(k)) continue; g += 1 / k.r; i += (o + yon * k.vf) / k.r } if (!g) continue; const v = i / g; en = Math.max(en, Math.abs(v - V.get(n)!)); V.set(n, v) } if (en < 1e-5) break }
+    for (const k of K) { const i = akim(k); if (Math.abs(i) > 2e-4) i > 0 ? yukle(k.c, k.a, k.b, i, i) : yukle(k.c, k.b, k.a, -i, -i) } }
   // ---- alttan üste topla
   const gnd = (c: Comp, i: string) => D(c).pins.find(q => q.n === i) ?? D(c).pins.find(q => q.t === 'gnd')
   for (let i = sira.length - 1; i >= 0; i--) {
     const n = sira[i], u = ust.get(n)!, o = ort.get(n) ?? 0, t = tepe.get(n) ?? 0; if (!t) continue
     const git = (c: Comp, a: string, b: string, k: number) => { const m = at(c, a); pinEk(c, b, -t); pinEk(c, a, t * k); cek(m, o * k, t * k, c.id) }
     if (u.g) { const k = u.g.oran(); git(u.g.c, u.g.ust, u.g.alt, k); if (u.g.ek) { cek(at(u.g.c, u.g.ek), o * k, t * k, u.g.c.id); pinEk(u.g.c, u.g.ek, t * k) } }
-    else if (u.cev) { const q = u.cev, vi = volt.get(at(q.c, q.g)) ?? q.v, k = ['lm2596', 'mt3608'].includes(D(q.c).id) ? q.v / vi / 0.87 : 1; git(q.c, q.g, q.p, k); const a = gnd(q.c, 'IN-'); if (a && ['lm2596', 'mt3608'].includes(D(q.c).id)) { pinEk(q.c, 'IN-', t * k); pinEk(q.c, 'OUT-', -t) } }
+    else if (u.cev) { const q = u.cev, vi = volt.get(at(q.c, q.g)) ?? q.v, k = DCDC.has(D(q.c).id) ? q.v / vi / 0.87 : 1; git(q.c, q.g, q.p, k); const a = gnd(q.c, 'IN-'); if (a && DCDC.has(D(q.c).id)) { pinEk(q.c, 'IN-', t * k); pinEk(q.c, 'OUT-', -t) } }
     else if (u.kart) { const { v5, v3, vin } = kartRay(u.kart), ben = v3 && nl.at(u.kart.id, v3.n) === n ? v3 : v5!; pinEk(u.kart, ben.n, -t); const y = [vin, v5].find(q => q && q !== ben && ust.has(nl.at(u.kart!.id, q.n)) && nl.at(u.kart!.id, q.n) !== n); if (y) { cek(nl.at(u.kart.id, y.n), o, t, u.kart.id); pinEk(u.kart, y.n, t) } }
     else if (u.kok) pinEk(u.kok.c, u.kok.p, -t)
   }

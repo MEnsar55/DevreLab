@@ -1,4 +1,4 @@
-import { suggest } from './dsl'
+import { ozelAd, suggest } from './dsl'
 import { fizikOf } from './fizik'
 import type { Guc } from './guc'
 import type { Netlist } from './netlist'
@@ -36,7 +36,7 @@ const M: [string, string[], number, number][] = [
   ['IRLZ44N', ['nmos'], 55, 30], ['IRLB8721', ['nmos'], 30, 40], ['IRLZ34N', ['nmos'], 55, 20], ['AO3400 (SOT-23)', ['nmos'], 30, 4], ['IRLML6344 (SOT-23)', ['nmos'], 30, 4], ['IRF9540', ['pmos'], 100, 15], ['AO3401 (SOT-23)', ['pmos'], 30, 3],
   ['1N4007', ['diyot'], 1000, 1], ['1N5408', ['diyot'], 1000, 3], ['1N5819', ['schottky', 'diyot'], 40, 1], ['1N5822', ['schottky', 'diyot'], 40, 3], ['SB560', ['schottky', 'diyot'], 60, 5], ['SS34 (SMD)', ['schottky'], 40, 3],
   ['2N2222', ['npn'], 40, 0.6], ['BC337', ['npn'], 45, 0.5], ['BD139', ['npn'], 80, 1.2], ['TIP122', ['npn'], 100, 4], ['2N2907', ['pnp'], 40, 0.6], ['BD140', ['pnp'], 80, 1.2], ['TIP127', ['pnp'], 100, 4],
-  ['LM2596 modülü', ['lm2596', '7805'], 40, 2], ['MP1584 modülü (22x17 mm)', ['lm2596', '7805'], 28, 2], ['XL4015 modülü', ['lm2596'], 36, 4], ['Mini360 (17x11 mm)', ['lm2596', '7805'], 23, 1.2], ['7805', ['7805'], 25, 1], ['MT3608 modülü', ['mt3608'], 24, 1.2], ['XL6009 modülü', ['mt3608'], 32, 2],
+  ['LM2596 modülü', ['lm2596', '7805'], 40, 2], ['MP1584 modülü (22x17 mm)', ['lm2596', '7805'], 28, 2], ['XL4015 modülü', ['lm2596', 'xl4015'], 36, 5], ['XL4016 modülü', ['lm2596', 'xl4015'], 36, 8], ['Mini360 (17x11 mm)', ['lm2596', '7805'], 23, 1.2], ['7805', ['7805'], 25, 1], ['MT3608 modülü', ['mt3608'], 24, 1.2], ['XL6009 modülü', ['mt3608'], 32, 2],
   ['L298N modülü', ['l298n', 'l293d'], 46, 2], ['TB6612FNG', ['tb6612', 'l293d', 'drv8833', 'l9110s', 'l298n'], 13.5, 1.2], ['DRV8833', ['drv8833', 'tb6612', 'l9110s'], 10.8, 1.5], ['BTS7960 modülü', ['l298n'], 27, 20], ['A4988', ['a4988'], 35, 1], ['DRV8825', ['a4988'], 45, 1.5], ['TMC2209', ['a4988'], 28, 1.4],
 ]
 export function muadil(c: Comp, cc: Circuit, nl: Netlist, g: Guc): string[] {
@@ -46,7 +46,7 @@ export function muadil(c: Comp, cc: Circuit, nl: Netlist, g: Guc): string[] {
 }
 export function malzemeListesi(src: string, cc: Circuit, nl: Netlist, g: Guc): Liste {
   const { secimler, diags } = malzemeCoz(src, cc), S = new Map(secimler.filter(s => !s.ek).map(s => [s.ad, s])), K = new Map<string, Kalem>()
-  for (const c of cc.comps) { const d = cc.defs.get(c.id)!, s = S.get(c.id), v = deger(c, d), kl = String(c.props.kilif ?? ''), k = [d.id, v, kl, s ? [s.urun, s.fiyat, s.para, s.magaza, s.elimde].join('|') : ''].join('\u0001'), e = K.get(k); if (e) { e.adlar.push(c.id); e.adet += s?.adet ?? 1 } else K.set(k, { adlar: [c.id], tur: d.id, ad: d.ad, deger: v, kilif: kl, adet: s?.adet ?? 1, secim: s, muadil: muadil(c, cc, nl, g) }) }
+  for (const c of cc.comps) { const d = cc.defs.get(c.id)!, s = S.get(c.id), v = deger(c, d), kl = String(c.props.kilif ?? ''), k = [d.id, v, kl, s ? [s.urun, s.fiyat, s.para, s.magaza, s.elimde].join('|') : ''].join('\u0001'), e = K.get(k); if (e) { e.adlar.push(c.id); e.adet += s?.adet ?? 1 } else K.set(k, { adlar: [c.id], tur: ozelAd(d.id), ad: d.ad, deger: v, kilif: kl, adet: s?.adet ?? 1, secim: s, muadil: muadil(c, cc, nl, g) }) }
   const p = S.get('pcb'); if (p) K.set('pcb', { adlar: ['pcb'], tur: 'pcb', ad: 'PCB', deger: '', kilif: '', adet: p.adet, secim: p, muadil: [] })
   const kalemler = [...K.values()], ek = secimler.filter(s => s.ek), toplam: Record<string, number> = {}; let fiyatsiz = 0, tahminli = 0, elde = 0
   for (const [s, n] of [...kalemler.map(k => [k.secim, k.adet] as const), ...ek.map(e => [e, e.adet] as const)]) { if (s?.elimde) { elde++; continue } if (s?.fiyat === undefined) { fiyatsiz++; continue } toplam[s.para] = +((toplam[s.para] ?? 0) + s.fiyat * n).toFixed(2); if (s.tahmin) tahminli++ }

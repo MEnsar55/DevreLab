@@ -1791,7 +1791,6 @@ Kesit ekseni ⇒ Section axis
 Kesit yeri ⇒ Section position
 Yönü çevir ⇒ Flip
 {} çarpışma ⇒ {} collisions
-Sığıyor ⇒ Fits
 Kablo kesim listesi ⇒ Cable cut list
 Dosyanın birimi ne? ⇒ What unit is the file in?
 STL dosyası birimini söylemez. Gerçek ölçüyü seç: ⇒ An STL file does not state its unit. Pick the real size:
@@ -1821,3 +1820,56 @@ tahmini ölçü ⇒ estimated size
 senin ölçün ⇒ your measurement
 {} ile {} arası istenen {} boşluktan az. ⇒ {} and {} are closer than the requested {} clearance.
 Parçayı biraz uzaklaştır ya da ayar satırındaki boşluğu küçült. ⇒ Move the part away a little or lower the clearance in the setting line.
+Denenen eklem aralığı: {}. ⇒ Joint range tested: {}.
+Denenen eklem aralığı: {} ⇒ Joint range tested: {}
+Eklem aralığı: {}. {} ⇒ Joint range: {}. {}
+Boşluğun azaldığı yerlerde uçtaki nokta en çok {} mm ilerletilerek denendi ({}). ⇒ Where the gap gets small, the farthest point was moved by at most {} mm per step ({}).
+Bütün açılarda boşluk var; arada denenmemiş yer kalmadı. ⇒ There is clearance at every angle; nothing in between was left untested.
+Çarpışma bulunmadı. ⇒ No collision found.
+Çarpışma bulunmadı ⇒ No collision found
+Denetlenemedi: {} ⇒ Could not check: {}
+Boyut anlaşılamadı: {} (örnek: 1920x1080) ⇒ Size not understood: {} (example: 1920x1080)
+Bakış açısı anlaşılamadı: {} (örnek: on, sag, ust ya da 45,30) ⇒ Viewing angle not understood: {} (example: front, right, top or 45,30)
+goruntu: resim boyu, örneğin 1920x1080 ⇒ (--size) image: picture size, for example 1920x1080
+goruntu: 3b ve sistem için on, arka, sol, sag, ust ya da dönüş,yükseklik (45,30) ⇒ (--angle) image: for 3d and system: front, back, left, right, top or rotation,elevation (45,30)
+Dosyaların yazılacağı klasör (sistem: kablolar.csv, aciklar.csv); goruntu için resim dosyası ⇒ (--out) Output folder (system: kablolar.csv, aciklar.csv); for image, the picture file
+XL4016 modülü ⇒ XL4016 module
+XL4015 Düşürücü Modül ⇒ XL4015 Step-Down Module
+Yüksek gerilimi düşürür (5 A). 3 A üstünde soğutucu ve hava akışı ister. ⇒ Steps a higher voltage down (5 A). Above 3 A it needs a heat sink and airflow.
+Anlaşılamadı: "{}" ⇒ Not understood: "{}"
+Örnek: kart 60x40 yaricap=2 ⇒ Example: kart 60x40 yaricap=2
+Örnek: via=0.8/0.4 ⇒ Example: via=0.8/0.4
+Değer sıfırdan büyük bir sayı olmalı. ⇒ The value must be a number greater than zero.
+"{}" ayarı yok. ⇒ There is no "{}" setting.
+dolgu: yok, alt, ust ya da iki ⇒ dolgu: yok (none), alt (bottom), ust (top) or iki (both)
+Ayarlar: iz, guc, aralik, via, kenar, katman, dolgu ⇒ Settings: iz, guc, aralik, via, kenar, katman, dolgu
+Örnekler: kart 60x40 | kural iz=0.4 | led1 12,8 90 | delik 3.2 3,3 | yazi ust 1.5 20,37 "Projem" ⇒ Examples: kart 60x40 | kural iz=0.4 | led1 12,8 90 | delik 3.2 3,3 | yazi ust 1.5 20,37 "My project"
+Yerleştirilmedi: {}. ⇒ Not placed: {}.
+Gövdenin dışında duracaksa sorun yok; içindeyse bir satır ekle: parça @ gövde x,y,z ⇒ Fine if it stays outside the body; if it goes inside, add a line: part @ body x,y,z
+{} ile {}, {} eklemi {}° iken zaten iç içe; eksenden {} mm uzağa kadar olan bölge denetlenmedi. ⇒ {} and {} already overlap when joint {} is at {}°; the region up to {} mm from the axis was not checked.
+Mil ya da yatak ise eklem satırına muaf={} yaz; değilse gövdelerin yerini düzelt. ⇒ If it is a shaft or bearing, write exempt={} on the joint line; otherwise correct where the bodies are.
+{} ile {} gövdeleri iç içe duruyor. ⇒ Bodies {} and {} overlap.
+Aralarında eklem yok, hep böyle kalırlar. Yerini konum= ve don= ile düzelt; bilerek geçmeliyse sorun yok. ⇒ There is no joint between them, so they always stay like this. Correct the place with position= and rot=; fine if they are meant to interlock.
+Eklem aralığının tamamı ince denenemedi: uçtaki nokta en çok {} mm adımla ilerletildi. ⇒ The whole joint range could not be tested finely: the farthest point moved up to {} mm per step.
+Eklem aralığını daralt ya da daha az üçgenli gövde kullan. ⇒ Narrow the joint range or use bodies with fewer triangles.
+{}, {} gövdesine {} derecede giriyor{}. ⇒ {} goes into body {} at {} degrees{}.
+{}, {} gövdesine giriyor ({}). ⇒ {} goes into body {} ({}).
+Eklemin açı aralığını daralt ya da gövdeyi değiştir. Mil ve yatak için eklem satırına muaf=yarıçap yaz. ⇒ Narrow the joint's angle range or change the body. For a shaft or bearing write exempt=radius on the joint line.
+({}, ilk değme {}) ⇒ ({}, first contact {})
+{} kablosu {} gövdesinin içinden geçiyor (gövdede {}{}). ⇒ The {} cable passes through body {} (at {}{} on the body).
+Kabloya ara nokta ekle ya da gövdeye kablo deliği aç. ⇒ Add a waypoint to the cable or make a cable hole in the body.
+Bu satırın ayarları: {} ⇒ Settings for this line: {}
+evet ya da hayir yaz. ⇒ Write yes or no.
+Örnek: renk=#8fa6bd ya da renk=mavi ⇒ Example: color=#8fa6bd or color=blue
+Fazladan yazı: "{}" ⇒ Extra text: "{}"
+Ayarlar ad=değer biçiminde, boşluksuz yazılır. ⇒ Settings are written as name=value without spaces.
+Eklem ⇒ Joint
+Açı (°) ⇒ Angle (°)
+En küçük boşluk (mm) ⇒ Smallest gap (mm)
+Nerede ⇒ Where
+Açı ve boşluk tablosu ⇒ Angle and gap table
+Açılar hesaplanıyor… ⇒ Calculating the angles…
+Gövdeyi seç: yerini ve dönmesini değiştir ⇒ Select the body to change its position and rotation
+Eklemler 0° iken sahnedeki yeri. Üstündeki parçalar onunla gelir. ⇒ Its place in the scene with the joints at 0°. The parts on it move with it.
+Eksenin çevresindeki bu bölge denetlenmez ⇒ This region around the axis is not checked
+Mil ve yatak: muaf tut ⇒ Shaft and bearing: exempt

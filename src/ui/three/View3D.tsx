@@ -1,3 +1,4 @@
+import { cekiciYaz } from './durum'
 import { useEffect, useRef, useState } from 'react'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -17,13 +18,13 @@ export default function View3D() {
     r.setPixelRatio(Math.min(2, devicePixelRatio)); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1; e.appendChild(r.domElement)
     const sc = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, 0.5, 2000), oc = new OrbitControls(cam, r.domElement); oc.enableDamping = true; oc.maxPolarAngle = Math.PI * 0.94; const pm = new T.PMREMGenerator(r); sc.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.55
     const sun = new T.DirectionalLight('#fff4e3', 2.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05; sc.add(sun, sun.target); const root = new T.Group(); sc.add(root); const fl = new T.Mesh(new T.PlaneGeometry(4000, 4000), new T.ShadowMaterial({ opacity: 0.28 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; sc.add(fl)
-    let need = true, id = 0; const st = { r, sc, cam, oc, root, sun, fl, parts: new Map<string, P3>(), draw: () => { need = true } }; R.current = st; oc.addEventListener('change', st.draw)
+    let need = true, id = 0; const st = { r, sc, cam, oc, root, sun, fl, parts: new Map<string, P3>(), draw: () => { need = true } }; R.current = st; cekiciYaz({ r, sc, cam, hedef: oc.target, kok: root, z: false }); oc.addEventListener('change', st.draw)
     const size = () => { const w = e.clientWidth, h = e.clientHeight; if (!w || !h) return; r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); need = true }; const ob = new ResizeObserver(size); ob.observe(e); size()
     const loop = () => { id = requestAnimationFrame(loop); oc.update(); const s = getS(); if (s.running || need) { for (const [k, p] of st.parts) if (p.upd) { const d = s.cc.defs.get(k), i = s.inputs[k]; p.upd(viewOf(k), q => i?.[q] ?? d?.inputs?.find(x => x.k === q)?.def) } r.render(sc, cam); need = false } }; loop()
     const ray = new T.Raycaster(); let dn = { x: 0, y: 0 }, hold = ''; const pick = (m: PointerEvent) => { const b = r.domElement.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((m.clientX - b.left) / b.width * 2 - 1, 1 - (m.clientY - b.top) / b.height * 2), cam); for (const h of ray.intersectObjects(root.children, true)) { let o: any = h.object; if (o.type === 'Sprite') continue; while (o && !o.userData.id) o = o.parent; if (o) return o.userData.id as string } return '' }
     const pd = (m: PointerEvent) => { dn = { x: m.clientX, y: m.clientY }; const s = getS(); if (!s.running) return; const k = pick(m), d = k && s.cc.defs.get(k), b = d && d.inputs?.find(i => i.tip === 'dugme' || i.tip === 'anahtar'); if (b) { if (b.tip === 'anahtar') setInput(k, b.k, s.inputs[k]?.[b.k] ? 0 : 1); else { setInput(k, b.k, 1); hold = k + '|' + b.k; oc.enabled = false } } }, pu = (m: PointerEvent) => { if (hold) { const [k, b] = hold.split('|'); setInput(k, b, 0); hold = ''; oc.enabled = true } if (Math.hypot(m.clientX - dn.x, m.clientY - dn.y) < 4 && m.target === r.domElement) { const k = pick(m); setS({ sel: new Set(k ? [k] : []), selWire: null }) } }
     r.domElement.addEventListener('pointerdown', pd); window.addEventListener('pointerup', pu)
-    return () => { cancelAnimationFrame(id); ob.disconnect(); window.removeEventListener('pointerup', pu); dispose(root); oc.dispose(); pm.dispose(); r.dispose(); r.domElement.remove(); R.current = null }
+    return () => { cekiciYaz(null); cancelAnimationFrame(id); ob.disconnect(); window.removeEventListener('pointerup', pu); dispose(root); oc.dispose(); pm.dispose(); r.dispose(); r.domElement.remove(); R.current = null }
   }, [])
   useEffect(() => { const s = R.current; if (!s) return; s.sc.background = new T.Color(tema === 'koyu' ? '#22262b' : '#e9e6df'); s.draw() }, [tema])
   useEffect(() => useS.subscribe((a, b) => { if (a.inputs !== b.inputs || a.running !== b.running) R.current?.draw() }), [])

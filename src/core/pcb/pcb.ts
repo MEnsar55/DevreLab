@@ -1,3 +1,4 @@
+import { suggest } from '../dsl'
 import { yolGenisligi } from '../guc'
 import type { Netlist } from '../netlist'
 import type { Circuit } from '../types'
@@ -207,21 +208,22 @@ function onar(b: Pcb, sabit: Set<unknown>, gnd: number) {
   }
 }
 const ekle = (b: Pcb, r: { tracks: Track[]; vias: Via[] }) => { b.tracks = [...b.tracks, ...r.tracks]; b.vias = [...b.vias, ...r.vias] }
-export interface PcbMetin { size: [number, number] | null; yar: number; pos: Map<string, { x: number; y: number; rot: number; alt: boolean; kilit: boolean }>; kural: Kural; genis: [string, number][]; izler: { kat: 0 | 1; w: number; ref: string; pts: [number, number][]; oto: boolean }[]; vialar: { ref: string; x: number; y: number; w: number; drill: number; oto: boolean }[]; delikler: Delik[]; yazilar: Yazi[]; elle: boolean }
+export interface PcbMetin { size: [number, number] | null; yar: number; pos: Map<string, { x: number; y: number; rot: number; alt: boolean; kilit: boolean }>; kural: Kural; genis: [string, number][]; izler: { kat: 0 | 1; w: number; ref: string; pts: [number, number][]; oto: boolean }[]; vialar: { ref: string; x: number; y: number; w: number; drill: number; oto: boolean }[]; delikler: Delik[]; yazilar: Yazi[]; elle: boolean; /** Anlaşılmayan satır ve ayarlar */ sorun?: { satir: number; msg: string; coz?: string }[] }
 const N2 = String.raw`(-?[\d.]+),(-?[\d.]+)`
 export function parsePcb(s: string): PcbMetin {
-  const o: PcbMetin = { size: null, yar: 0, pos: new Map(), kural: { ...KURAL }, genis: [], izler: [], vialar: [], delikler: [], yazilar: [], elle: false }
-  for (const l0 of s.split('\n')) { const l = l0.trim(); let m
-    if ((m = l.match(/^kart\s+([\d.]+)x([\d.]+)(?:\s+yaricap=([\d.]+))?/))) { o.size = [+m[1], +m[2]]; o.yar = +(m[3] ?? 0) }
+  const o: PcbMetin = { size: null, yar: 0, pos: new Map(), kural: { ...KURAL }, genis: [], izler: [], vialar: [], delikler: [], yazilar: [], elle: false, sorun: [] }
+  s.split('\n').forEach((l0, i) => { const l = l0.trim(); let m; const bil = (msg: string, coz?: string) => o.sorun!.push({ satir: i + 1, msg, coz }); if (!l || /^(#|\/\/)/.test(l)) return
+    if ((m = l.match(/^kart\s+([\d.]+)x([\d.]+)(?:\s+yaricap=([\d.]+))?/))) { o.size = [+m[1], +m[2]]; o.yar = +(m[3] ?? 0); const ek = l.slice(m[0].length).trim(); if (ek) bil(`Anlaşılamadı: "${ek}"`, 'Örnek: kart 60x40 yaricap=2') }
     else if (l === 'elle') o.elle = true
-    else if (/^kural\s/.test(l)) for (const q of l.split(/\s+/).slice(1)) { const [k, v] = q.split('='), K = o.kural as any; if (k === 'via') { const [a, b] = (v ?? '').split('/').map(Number); if (a > b && b > 0) { K.via = a; K.viaDelik = b } } else if (k === 'dolgu') { if (/^(yok|alt|ust|iki)$/.test(v)) K.dolgu = v } else if (k === 'katman') K.katman = v === '1' ? 1 : 2; else if (k in K && +v > 0) K[k] = +v }
+    else if (/^kural\s/.test(l)) for (const q of l.split(/\s+/).slice(1)) { const [k, v] = q.split('='), K = o.kural as any; if (k === 'via') { const [a, b] = (v ?? '').split('/').map(Number); if (a > b && b > 0) { K.via = a; K.viaDelik = b } else bil(`Anlaşılamadı: "${q}"`, 'Örnek: via=0.8/0.4') } else if (k === 'dolgu') { if (/^(yok|alt|ust|iki)$/.test(v)) K.dolgu = v; else bil(`Anlaşılamadı: "${q}"`, 'dolgu: yok, alt, ust ya da iki') } else if (k === 'katman') K.katman = v === '1' ? 1 : 2; else if (k in K && +v > 0) K[k] = +v; else if (k in K) bil(`Anlaşılamadı: "${q}"`, 'Değer sıfırdan büyük bir sayı olmalı.'); else { const g = suggest(k, Object.keys(KURAL)); bil(`"${k}" ayarı yok.`, g ? `Bunu mu demek istedin: ${g}` : 'Ayarlar: iz, guc, aralik, via, kenar, katman, dolgu') } }
     else if ((m = l.match(/^genislik\s+(\S+)\s+([\d.]+)/))) o.genis.push([m[1], +m[2]])
     else if ((m = l.match(/^iz\s+(ust|alt)\s+([\d.]+)\s+(\S+)\s+(.+?)(\s+oto)?$/))) { const pts = [...m[4].matchAll(new RegExp(N2, 'g'))].map(q => [+q[1], +q[2]] as [number, number]); if (pts.length > 1 && +m[2] > 0) o.izler.push({ kat: m[1] === 'alt' ? 1 : 0, w: +m[2], ref: m[3], pts, oto: !!m[5] }) }
     else if ((m = l.match(new RegExp(`^via\\s+([^\\s,]+)\\s+${N2}\\s+([\\d.]+)/([\\d.]+)(\\s+oto)?$`)))) o.vialar.push({ ref: m[1], x: +m[2], y: +m[3], w: +m[4], drill: +m[5], oto: !!m[6] })
     else if ((m = l.match(new RegExp(`^delik\\s+([\\d.]+)\\s+${N2}$`)))) o.delikler.push({ d: +m[1], x: +m[2], y: +m[3] })
     else if ((m = l.match(new RegExp(`^yazi\\s+(ust|alt)\\s+([\\d.]+)\\s+${N2}(?:\\s+(\\d+))?\\s+"(.*)"$`)))) o.yazilar.push({ kat: m[1] === 'alt' ? 1 : 0, h: +m[2], x: +m[3], y: +m[4], rot: +(m[5] ?? 0) % 360, s: m[6] })
     else if ((m = l.match(new RegExp(`^(\\S+)\\s+${N2}(?:\\s+(\\d+))?(\\s+alt)?(\\s+kilit)?$`)))) o.pos.set(m[1], { x: +m[2], y: +m[3], rot: Math.round(+(m[4] || 0) / 90) * 90 % 360, alt: !!m[5], kilit: !!m[6] })
-  }
+    else bil(`Satır anlaşılamadı: "${l}"`, 'Örnekler: kart 60x40 | kural iz=0.4 | led1 12,8 90 | delik 3.2 3,3 | yazi ust 1.5 20,37 "Projem"')
+  })
   return o
 }
 const nf = (v: number) => String(+v.toFixed(4)), nk = (x: number, y: number) => nf(x) + ',' + nf(y)
@@ -273,7 +275,7 @@ function kur1(feet: Foot[], nl: Netlist, m: PcbMetin, cc: Circuit, ciz: boolean,
   if (m.elle) { for (const z of m.izler) { const net = bul(z.ref, z.pts, z.kat); for (let i = 1; i < z.pts.length; i++) b.tracks.push({ x1: z.pts[i - 1][0], y1: z.pts[i - 1][1], x2: z.pts[i][0], y2: z.pts[i][1], layer: z.kat, net, w: z.w, ...(z.oto ? { oto: true } : {}) }) } for (const v of m.vialar) b.vias.push({ x: v.x, y: v.y, w: v.w, drill: v.drill, net: bul(v.ref, [[v.x, v.y]], 0), ...(v.oto ? { oto: true } : {}) }) }
   if (taslak) return b
   if (!m.elle && ciz) eksikCiz(b); else b.dolgu = dolguYap(b)
-  b.diags = drc(b); if (sigmaz) b.diags.push({ sev: 'uyari', kod: 'KART_KUCUK', msg: sigmaz, coz: 'Kart boyunu büyüt ya da parçaları elle yerleştir.', src: 'pcb' } as PcbHata); return b
+  b.diags = [...drc(b), ...(m.sorun ?? []).map(q => ({ sev: 'uyari', kod: 'PCB_METIN', msg: q.msg, coz: q.coz, line: q.satir, src: 'pcb' } as PcbHata))]; if (sigmaz) b.diags.push({ sev: 'uyari', kod: 'KART_KUCUK', msg: sigmaz, coz: 'Kart boyunu büyüt ya da parçaları elle yerleştir.', src: 'pcb' } as PcbHata); return b
 }
 /** Sonradan eklenen parçaları kartın yanındaki boş yere koyar, var olanları oynatmaz */
 function yeniKoy(feet: Foot[], yeni: Foot[], w: number, h: number) { const Y = new Set(yeni), kon = feet.filter(f => !Y.has(f)); for (const f of yeni) { f.x = 0; f.y = 0; const q0 = footBox(f), fw = q0.x1 - q0.x0, fh = q0.y1 - q0.y0, bos = (x: number, y: number) => kon.every(g => { const q = footBox(g); return x >= q.x1 + 1.2 || x + fw <= q.x0 - 1.2 || y >= q.y1 + 1.2 || y + fh <= q.y0 - 1.2 }); let y0: [number, number] | null = null; for (let y = 1.5; y + fh < h - 1.5 && !y0; y += 1.27) for (let x = 1.5; x + fw < w - 1.5; x += 1.27) if (bos(x, y)) { y0 = [x, y]; break } if (!y0) { y0 = [w, 2]; w = Math.ceil(w + fw + 3); h = Math.max(h, Math.ceil(fh + 5)) } f.x = snap(y0[0] - q0.x0); f.y = snap(y0[1] - q0.y0); kon.push(f) } return { w, h } }

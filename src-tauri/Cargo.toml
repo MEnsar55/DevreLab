@@ -1,6 +1,6 @@
 [package]
 name = "devrelab"
-version = "0.6.0"
+version = "0.7.0"
 description = "Devreni yaz, çizilsin, çalışsın, üretilsin."
 edition = "2021"
 

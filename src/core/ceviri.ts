@@ -17,7 +17,7 @@ export function sozlukYukle(m: string) {
   kalip.sort((a, b) => b.re.source.length - a.re.source.length)
 }
 const ondalik = (s: string) => /^-?\d+,\d+( ?[\p{L}°%]+)?$/u.test(s) ? s.replace(',', '.') : null
-function parca(s: string): string { return tam.get(s) ?? ondalik(s) ?? (/\s/.test(s) ? cevir(s) ?? s : s) }
+function parca(s: string): string { const b = s.match(/^\s+/)?.[0]; if (b) return b + parca(s.slice(b.length)); return tam.get(s) ?? ondalik(s) ?? (/\s/.test(s) ? cevir(s) ?? s : s) }
 function cevir(s: string): string | null {
   const d = tam.get(s) ?? ondalik(s); if (d != null) return d; if (s.startsWith('· ')) { const r = cevir(s.slice(2)); return r === null ? null : '· ' + r }
   for (const k of kalip) {

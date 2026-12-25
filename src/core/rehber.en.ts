@@ -210,7 +210,11 @@ cable srv path=arm:110,20,60
 setting clearance=0 heat=3 slack=10
 ${T}
 
-Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; ${'`rot`'} turns about x, then y, then z. ${'`pcb`'} is the board itself. A joint's ${'`child`'} body must be drawn where it sits at angle 0. Write ${'`lid=yes`'} on a cover that comes off. Place only wired parts; the others sit on the board.
+Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; ${'`rot`'} turns about x, then y, then z. ${'`pcb`'} is the board itself. A joint's ${'`child`'} body must be drawn where it sits at angle 0. Write ${'`lid=yes`'} on a cover that comes off.
+
+Every STL comes with its own origin. Put a body in place with ${'`position=x,y,z`'} and ${'`rot=x,y,z`'}: ${'`body upper file=upperarm.stl position=150,0,35 rot=0,90,0`'}. That is its place in the scene with all joints at 0; ${'`center`'} and ${'`axis`'} are in the own axes of the body named by ${'`body=`'}. A shaft and its bearing overlap by nature; give the radius around the axis that is not checked with ${'`exempt=6`'}. A cable path is made of straight pieces: if it passes through a wall, add a waypoint with ${'`path=`'}.
+
+ Place only wired parts; the others sit on the board.
 
 ## Choosing materials (optional)
 
@@ -232,10 +236,12 @@ devrelab run project.md --json --en
 devrelab power project.md --en
 devrelab pcb project.md --out board --search 40
 devrelab system project.md --json --en
+devrelab system project.md --out arm --en
+devrelab image project.md --view system --angle 35,25 --size 1920x1080 --out arm.png
 devrelab parts --search valve --json --en
 ${T}
 
-Exit code 0 means fine, 1 means an error or a failed test. Keep fixing until ${'`check`'} and ${'`run`'} are clean.
+Exit code 0 means fine, 1 means an error, a failed test or a body file that was not found (see the ${'`denetlenemedi`'} field). Misspelled settings give a warning such as ${'`There is no "colr" setting`'}; fix those too. Keep fixing until ${'`check`'} and ${'`run`'} are clean.
 
 ## A board that is not in the list
 

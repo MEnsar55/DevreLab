@@ -4,6 +4,7 @@ import type { Pcb } from '../pcb/pcb'
 import { don } from '../pcb/geo'
 import { KALINLIK, kartKutulari } from '../pcb/kart3b'
 import { sinir, type Tri, type V3 } from './ag3'
+import { ciftYap, enDerin, muafYaz, nesneYap, tara, zatenIcice, type Aci, type Deger, type Hareket, type Sure } from './tarama'
 import { BIRIM_POZ, carp, govdePozlari, ters, uygula, yerPozu, type Poz, type Sistem } from './sistem'
 /** Yerel eksenlerinde kutu: merkez + yarı boylar */
 export interface Kutu { ad: string; tur: 'kart' | 'parca' | 'bacak' | 'soket'; m: V3; h: V3; tahmin: boolean; sicak: boolean; etiket?: string }
@@ -33,7 +34,7 @@ export function kutuKutu(a: Kutu, A: Poz, b: Kutu, B: Poz): number {
 }
 /** Üçgenleri kutu ağacında tutar: büyük gövdelerde yalnız yakındakilere bakılır */
 export class Agac {
-  s: ReturnType<typeof sinir>; private ix: Int32Array; private d: { a: V3; b: V3; i: number; n: number; sol?: number; sag?: number }[] = []
+  s: ReturnType<typeof sinir>; private ix: Int32Array; get dugum() { return this.d } get sira() { return this.ix } private d: { a: V3; b: V3; i: number; n: number; sol?: number; sag?: number }[] = []
   constructor(public t: Tri) { this.s = sinir(t); const n = t.length / 9; this.ix = Int32Array.from({ length: n }, (_, i) => i); const c = new Float32Array(n * 3); for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) c[i * 3 + k] = (t[i * 9 + k] + t[i * 9 + 3 + k] + t[i * 9 + 6 + k]) / 3; this.kur(0, n, c) }
   private kur(i: number, n: number, c: Float32Array): number { const a: V3 = [1e9, 1e9, 1e9], b: V3 = [-1e9, -1e9, -1e9], t = this.t; for (let j = i; j < i + n; j++) for (let q = 0; q < 9; q++) { const v = t[this.ix[j] * 9 + q], k = q % 3; if (v < a[k]) a[k] = v; if (v > b[k]) b[k] = v } const no = this.d.push({ a, b, i, n }) - 1; if (n > 8) { const e = b.map((v, k) => v - a[k]), k = e.indexOf(Math.max(...e)); this.ix.subarray(i, i + n).sort((p, q) => c[p * 3 + k] - c[q * 3 + k]); const m = n >> 1; this.d[no].sol = this.kur(i, m, c); this.d[no].sag = this.kur(i + m, n - m, c) } return no }
   gez(uyar: (a: V3, b: V3) => boolean, f: (i: number) => boolean | void) { const y = [0]; while (y.length) { const d = this.d[y.pop()!]; if (!uyar(d.a, d.b)) continue; if (d.sol !== undefined) y.push(d.sol, d.sag!); else for (let j = d.i; j < d.i + d.n; j++) if (f(this.ix[j] * 9)) return } }
@@ -54,15 +55,20 @@ export function kutuAg(k: Kutu, P: Poz, ag: Agac, pay = 0): number {
     if (d > en) en = d })
   return en
 }
-export interface Bulgu extends Diag { mm?: number; aci?: Record<string, number>; p?: V3 }
-export interface Denetim { diags: Bulgu[]; aralik: Record<string, [number, number]>; sayi: { cisim: number; ucgen: number; poz: number } }
-const f1 = (v: number) => v.toFixed(1).replace('.', ',') + ' mm'
+export interface Bulgu extends Diag { mm?: number; aci?: Record<string, number>; /** İlk değdiği açılar */ basla?: Record<string, number>; p?: V3 }
+export interface Denetim { diags: Bulgu[]; aralik: Record<string, [number, number]>; sayi: { cisim: number; ucgen: number; poz: number }; /** Eklem aralığının nasıl denendiği */ tarama: { cift: number; /** Boşluk kalmayan yerde uçtaki noktanın en büyük adımı, mm */ adim: number; /** Aynı adımın eklem başına açısı */ derece: Record<string, number>; /** false: süre yetmedi, adım büyütüldü */ tam: boolean } }
+const f1 = (v: number) => v.toFixed(1).replace('.', ',') + ' mm', dr = (v: number) => String(Math.round(v))
 /** Eklemlerin denenecek açıları: tek eklemde 5°'de bir, çok eklemde seyrek; şimdiki açı hep var */
 export function acilariSec(S: Sistem): Record<string, number>[] { let o: Record<string, number>[] = [{}]; const n = S.eklemler.length, ad = n <= 1 ? 5 : n === 2 ? 15 : 45; for (const e of S.eklemler) { const A = new Set([e.su, e.en, e.cok]); for (let a = e.en; a < e.cok; a += ad) A.add(a); o = o.flatMap(q => [...A].sort((x, y) => x - y).map(a => ({ ...q, [e.ad]: a }))); if (o.length > 1500) o = o.filter((_, i) => i % Math.ceil(o.length / 1500) === 0) } return o }
 export const cisimler = (S: Sistem, cc: Circuit, pcb: Pcb | null) => S.yerler.map(y => ({ y, c: cisimYap(y.ad, cc, pcb) })).filter((q): q is { y: typeof q.y; c: Cisim } => !!q.c)
-export const sistemDenetle = (S: Sistem, cc: Circuit, pcb: Pcb | null, aglar: Map<string, Agac>) => cisimDenetle(S, cisimler(S, cc, pcb), aglar)
-export function cisimDenetle(S: Sistem, C: ReturnType<typeof cisimler>, aglar: Map<string, Agac>): Denetim {
+export const sistemDenetle = (S: Sistem, cc: Circuit, pcb: Pcb | null, aglar: Map<string, Agac>, x: Secenek = {}) => { const r = cisimDenetle(S, cisimler(S, cc, pcb), aglar, x), y = yerlesmeyen(S, cc, pcb); if (y) r.diags.push(y); return r }
+export interface Secenek { /** Tarama için en çok süre (ms) */ sure?: number; /** Değişmeyen çiftlerin sonucu yeniden hesaplanmaz */ bellek?: Map<string, Tarama> }
+export interface Tarama { bul: { aci: Aci; d: Deger; derin?: { aci: Aci; d: Deger } }[]; icice: number; adim: number; tam: boolean; say: number }
+/** Kabloyla bağlanan ama gövdeye konmamış parçalar */
+export function yerlesmeyen(S: Sistem, cc: Circuit, pcb: Pcb | null): Diag | null { if (!S.yerler.length) return null; const var_ = new Set(S.yerler.map(y => y.ad)), kart = !!pcb?.feet.length, A = [...(kart && !var_.has('pcb') ? ['pcb'] : []), ...cc.comps.filter(c => c.type !== 'breadboard' && !var_.has(c.id) && (!kart || pcb!.feet.find(f => f.c === c.id)?.ref[0] === 'J')).map(c => c.id)]; return A.length ? { sev: 'bilgi', kod: 'SISTEM_YERSIZ', msg: `Yerleştirilmedi: ${A.join(', ')}.`, coz: 'Gövdenin dışında duracaksa sorun yok; içindeyse bir satır ekle: parça @ gövde x,y,z', src: 'sistem', comps: A.filter(a => a !== 'pcb') } : null }
+export function cisimDenetle(S: Sistem, C: ReturnType<typeof cisimler>, aglar: Map<string, Agac>, x: Secenek = {}): Denetim {
   const diags: Bulgu[] = [], pozlar = acilariSec(S), kok = (g: string): string => { const e = S.eklemler.find(x => x.bagli === g); return e ? e.ad + '/' + kok(e.govde) : '' }
+  const zincirde = (g: string, e: string) => kok(g).split('/').includes(e)
   const add = (sev: Diag['sev'], kod: string, comps: string[], msg: string, coz?: string, x: Partial<Bulgu> = {}, neden?: string) => { comps = comps.map(c => c.replace(/^pcb\.(?=.)/, '')); if (diags.length < 100) diags.push({ sev, kod, msg, coz, neden, comps, src: 'sistem', line: C.find(q => q.y.ad === comps[0])?.y.satir, ...x }) }
   // en kötü iç içe geçme: çift → derinlik ve açı
   const kotu = new Map<string, { a: string; b: string; d: number; aci: Record<string, number>; ilk: Record<string, number>; son: Record<string, number>; p: V3; tahmin: boolean; ne: 'govde' | 'parca' | 'soket'; et?: string }>(), koy = (k: string, a: string, b: string, d: number, aci: Record<string, number>, p: V3, tahmin: boolean, ne: 'govde' | 'parca' | 'soket', et?: string) => { const e = kotu.get(k); if (!e) kotu.set(k, { a, b, d, aci, ilk: aci, son: aci, p, tahmin, ne, et }); else { e.son = aci; if (d > e.d) Object.assign(e, { d, aci, p }) } }
@@ -78,10 +84,28 @@ export function cisimDenetle(S: Sistem, C: ReturnType<typeof cisimler>, aglar: M
           if (j !== i || q.c.ad === 'pcb') for (const s of q.c.soketler) { if (j === i && (b.ad === s.ad || b.tur !== 'parca')) continue; const d = kutuKutu({ ...s, h: s.h.map(v => v * 0.92) as V3 }, P[i], b, P[j]); if (d > 1) koy(`s${i}|${s.ad}|${s.etiket}`, ad(q.c, s), ad(r.c, b), d, aci, uygula(P[i], s.m), false, 'soket', s.etiket) } } })
     })
   })
+  // ---- hareketli çiftlerin bütün aralığı: boşluğa göre seçilen adımla
+  const N = nesneYap(S, C, aglar), H: Hareket[] = [], ayri: Hareket[] = []; N.forEach((a, i) => N.slice(i + 1).forEach(b => { const h = ciftYap(S, a, b); if (h.eklem.length) H.push(h); else if (!a.cisim && !b.cisim) ayri.push(h) }))
+  const T0: Sure = { bitis: Date.now() + (x.sure ?? 20000), say: 0, adim: 0, tam: true }, basla = new Map<string, Aci>(), ek: Record<string, number> = Object.fromEntries(S.govdeler.map(g => [g.ad, kok(g.ad).split('/').length])), eklemIz = JSON.stringify([S.eklemler, S.govdeler.map(g => [g.ad, g.konum, g.don])]), govdeC: { a: string; b: string; aci: Aci; p: V3 }[] = []
+  const gorunen = (h: Hareket, q: { d: Deger; aci: Aci }): V3 => { const G = govdePozlari(S, q.aci); return uygula(carp(G.get(h.a.govde) ?? BIRIM_POZ, h.a.yer), q.d.p) }
+  // önce kısa işler: süre yetmezse kalan az olsun
+  for (const h of [...ayri, ...H.sort((a, b) => a.eklem.length - b.eklem.length)]) {
+    const iz = [h.a.ad, h.b.ad, h.a.iz, h.b.iz, eklemIz].join('\u0001'); let r = x.bellek?.get(iz)
+    if (!r) { const z: Sure = { ...T0, say: 0, adim: 0, tam: true }; let icice = 0; if (h.ara && !h.a.cisim && !h.b.cisim) { icice = zatenIcice(S, h); /* mil ve yatak eksenin yakınındadır; uzaktaki değme gerçek çarpışmadır */ if (icice > Math.max(20, h.ara.muaf, 0.35 * Math.max(...h.yol.values()))) icice = 0; if (icice) muafYaz(S, h, icice + 0.5) }
+      const bul = tara(S, h, z).map(q => ({ ...q, ...(h.a.cisim || h.b.cisim ? { derin: enDerin(S, h, q.aci, z) } : {}) })); r = { bul, icice, adim: z.adim, tam: z.tam, say: z.say }; if (z.tam) x.bellek?.set(iz, r) }
+    T0.say += r.say; T0.adim = Math.max(T0.adim, r.adim); T0.tam &&= r.tam
+    if (r.icice) add('uyari', 'SISTEM_ICICE', [h.a.ad, h.b.ad], `${h.a.ad} ile ${h.b.ad}, ${h.ara!.ad} eklemi ${Math.min(h.ara!.cok, Math.max(h.ara!.en, 0))}° iken zaten iç içe; eksenden ${Math.ceil(r.icice - 0.05)} mm uzağa kadar olan bölge denetlenmedi.`, `Mil ya da yatak ise eklem satırına muaf=${Math.ceil(r.icice - 0.05)} yaz; değilse gövdelerin yerini düzelt.`, { mm: r.icice, line: h.ara!.satir })
+    if (!h.a.cisim && !h.b.cisim) { const [a, b] = ek[h.a.ad] >= ek[h.b.ad] && h.eklem.length ? [h.a.ad, h.b.ad] : [h.b.ad, h.a.ad]; if (!h.eklem.length) { if (r.bul.length) add('uyari', 'SISTEM_ICICE', [a, b], `${a} ile ${b} gövdeleri iç içe duruyor.`, 'Aralarında eklem yok, hep böyle kalırlar. Yerini konum= ve don= ile düzelt; bilerek geçmeliyse sorun yok.', { p: r.bul[0].d.p, line: S.govdeler.find(g => g.ad === a)?.satir }) } else for (const q of r.bul) govdeC.push({ a, b, aci: q.aci, p: gorunen(h, q) }); continue }
+    for (const q of r.bul) { const D0 = q.derin ?? q, [ka, kb] = (D0.d.kutu ?? '').split('|'), adi = (n: typeof h.a, k?: string) => n.cisim?.ad === 'pcb' && k && k !== 'pcb' ? 'pcb.' + k : n.ad, iki = !!(h.a.cisim && h.b.cisim), A = h.a.cisim ? adi(h.a, ka) : adi(h.b, ka), B = iki ? adi(h.b, kb) : h.a.cisim ? h.b.ad : h.a.ad, i = C.findIndex(c => c.y.ad === (h.a.cisim ? h.a.ad : h.b.ad)), j = C.findIndex(c => c.y.ad === h.b.ad), k = iki ? `${i}|${ka}|${j}|${kb}` : `${i}|${ka}|${B}`
+      if ((D0.d.mm ?? 0) > ESIK) { koy(k, A, B, D0.d.mm!, D0.aci, gorunen(h, D0), !!D0.d.tahmin, iki ? 'parca' : 'govde'); const e = kotu.get(k)!; if (e.d < D0.d.mm!) Object.assign(e, { d: D0.d.mm, aci: D0.aci }) } if (!basla.has(k)) basla.set(k, q.aci) }
+  }
+  const derece = Object.fromEntries(S.eklemler.map(e => { const R = Math.max(0, ...H.map(h => h.yol.get(e.ad) ?? 0)); return [e.ad, R ? +(T0.adim / R * 180 / Math.PI).toFixed(2) : 0] }))
+  if (!T0.tam) add('uyari', 'SISTEM_SURE', [], `Eklem aralığının tamamı ince denenemedi: uçtaki nokta en çok ${Math.ceil(T0.adim)} mm adımla ilerletildi.`, 'Eklem aralığını daralt ya da daha az üçgenli gövde kullan.')
   const yaz = (a: Record<string, number>) => Object.entries(a).map(([k, v]) => `${k} ${Math.round(v)}°`).join(', ')
-  for (const e of [...kotu.values()].sort((a, b) => b.d - a.d)) { const ac = S.eklemler.length && Object.keys(e.aci).some(k => e.ilk[k] !== e.son[k] || pozlar.length > 1 && kok(C.find(c => c.y.ad === e.a || (c.y.ad === 'pcb' && e.a.startsWith('pcb.')))?.y.govde ?? '') !== kok(e.b)) ? ` (${yaz(e.aci)})` : ''
+  for (const q of govdeC) { const E = S.eklemler.filter(e => zincirde(q.a, e.ad) !== zincirde(q.b, e.ad)); add('hata', 'SISTEM_GOVDELER', [q.a, q.b], E.length === 1 ? `${q.a}, ${q.b} gövdesine ${dr(q.aci[E[0].ad])} derecede giriyor${S.eklemler.length > 1 ? ` (${E[0].ad})` : ''}.` : `${q.a}, ${q.b} gövdesine giriyor (${E.map(e => `${e.ad} ${dr(q.aci[e.ad])}°`).join(', ')}).`, 'Eklemin açı aralığını daralt ya da gövdeyi değiştir. Mil ve yatak için eklem satırına muaf=yarıçap yaz.', { aci: q.aci, basla: q.aci, p: q.p, line: S.eklemler.find(e => e.bagli === q.a)?.satir }) }
+  for (const [anah, e] of [...kotu].sort((a, b) => b[1].d - a[1].d)) { const bs = basla.get(anah); const ac = S.eklemler.length && Object.keys(e.aci).some(k => e.ilk[k] !== e.son[k] || pozlar.length > 1 && kok(C.find(c => c.y.ad === e.a || (c.y.ad === 'pcb' && e.a.startsWith('pcb.')))?.y.govde ?? '') !== kok(e.b)) ? bs ? ` (${yaz(e.aci)}, ilk değme ${yaz(bs)})` : ` (${yaz(e.aci)})` : ''
     if (e.ne === 'soket') add('uyari', 'SISTEM_SOKET', [e.a, e.b], `${e.a} ${e.et} girişinin önü kapalı: ${e.b}${ac}.`, 'Kartı döndür ya da gövdeye fiş için açıklık bırak.', { mm: e.d, aci: e.aci, p: e.p })
-    else add('hata', e.ne === 'govde' ? 'SISTEM_GOVDE' : 'SISTEM_CARPISMA', [e.a, e.b], e.ne === 'govde' ? `${e.a}, ${e.b} gövdesine ${f1(e.d)} giriyor${ac}.` : `${e.a} ile ${e.b} ${f1(e.d)} iç içe${ac}.`, 'Parçayı taşı, döndür ya da gövdeyi büyüt.', { mm: e.d, aci: e.aci, p: e.p }, e.tahmin ? 'Ölçülerden biri tahmindir; kesin karar için parçayı ölç.' : undefined) }
+    else add('hata', e.ne === 'govde' ? 'SISTEM_GOVDE' : 'SISTEM_CARPISMA', [e.a, e.b], e.ne === 'govde' ? `${e.a}, ${e.b} gövdesine ${f1(e.d)} giriyor${ac}.` : `${e.a} ile ${e.b} ${f1(e.d)} iç içe${ac}.`, 'Parçayı taşı, döndür ya da gövdeyi büyüt.', { mm: e.d, aci: e.aci, basla: bs, p: e.p }, e.tahmin ? 'Ölçülerden biri tahmindir; kesin karar için parçayı ölç.' : undefined) }
   // ---- şimdiki açıda: ısı, vida, dışarıda kalan
   const G = govdePozlari(S), P = C.map(q => yerPozu(q.y, G)), degen = new Set([...kotu.values()].map(e => e.a + '|' + e.b))
   C.forEach((q, i) => {
@@ -96,6 +120,6 @@ export function cisimDenetle(S: Sistem, C: ReturnType<typeof cisimler>, aglar: M
       const u = uygula(M, [d.p[0], d.p[1], ust + 0.5]), en = S.govdeler.some(g => { const a = aglar.get(g.ad); if (!a || g.kapak) return false; const N = carp(ters(G.get(g.ad)!), P[i]), o = uygula(N, [d.p[0], d.p[1], ust + 0.5]), y0 = uygula(N, [0, 0, 0]), y1 = uygula(N, [0, 0, 1]); return a.isin(o, [y1[0] - y0[0], y1[1] - y0[1], y1[2] - y0[2]], 60).length > 0 }); void u; void yukari; if (en) kapali++ }
     if (bos) add('uyari', 'SISTEM_DELIK', [q.y.ad, q.y.govde], `${q.y.ad} montaj deliklerinden ${bos} tanesinin altı boş${enUz < 59 ? ` (en çok ${f1(enUz)})` : ''}.`, 'Gövdeye bu deliklerin altına ayak ekle ya da kartı ayaklara oturt.', { p: P[i].t }); if (kapali) add('uyari', 'SISTEM_VIDA', [q.y.ad, q.y.govde], `${q.y.ad} üzerindeki ${kapali} vidaya yukarıdan ulaşılamıyor.`, 'Tornavida için açıklık bırak; üstteki parça sökülüyorsa gövde satırına kapak=evet yaz.', { p: P[i].t })
   })
-  const R = { hata: 0, uyari: 1, bilgi: 2 }; diags.sort((a, b) => R[a.sev] - R[b.sev]); return { diags, aralik: Object.fromEntries(S.eklemler.map(e => [e.ad, [e.en, e.cok]])), sayi: { cisim: C.length, ucgen: [...aglar.values()].reduce((s, a) => s + a.t.length / 9, 0), poz: pozlar.length } }
+  const R = { hata: 0, uyari: 1, bilgi: 2 }; diags.sort((a, b) => R[a.sev] - R[b.sev]); return { diags, aralik: Object.fromEntries(S.eklemler.map(e => [e.ad, [e.en, e.cok]])), sayi: { cisim: C.length, ucgen: [...aglar.values()].reduce((s, a) => s + a.t.length / 9, 0), poz: pozlar.length + T0.say }, tarama: { cift: H.length, adim: +T0.adim.toFixed(2), derece, tam: T0.tam } }
 }
 export { BIRIM_POZ }

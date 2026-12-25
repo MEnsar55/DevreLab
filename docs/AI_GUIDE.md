@@ -297,6 +297,7 @@ In connections, use the label printed on the board (`uno.13`, `esp.D23`). On ESP
 | `lm317` | LM317 Adjustable Regulator. Output = 1.25 × (1 + R2/R1). R1 between OUT-ADJ, R2 between ADJ-GND. | ADJ OUT IN | - | - |
 | `ams1117` | AMS1117 Regulator. Makes 3.3 V from a 5 V line. | GND OUT IN | output=3.3/5/1.8; package=tht/sot223 | - |
 | `lm2596` | LM2596 Buck Module. Steps a high voltage down efficiently (3 A). | IN+ IN- OUT+ OUT- | output (V, default 5); package=module/wired/terminal | - |
+| `xl4015` | XL4015 Step-Down Module. Steps a higher voltage down (5 A). Above 3 A it needs a heat sink and airflow. | IN+ IN- OUT+ OUT- | output (V, default 5); package=module/wired/terminal | - |
 | `mt3608` | MT3608 Boost Module. Steps a battery voltage up (2 A). | IN+ IN- OUT+ OUT- | output (V, default 9); package=module/wired/terminal | - |
 | `usb-power` | USB 5V Power. USB adapter or power bank. | + - | voltage (V, default 5); internal (Ω, default 0.15); package=pin/terminal | - |
 | `adapter-12v` | 12V Adapter. 12 V 2 A adapter. | + - | voltage (V, default 12); internal (Ω, default 0.2); current (A, default 2); package=pin/terminal | - |
@@ -444,7 +445,11 @@ cable srv path=arm:110,20,60
 setting clearance=0 heat=3 slack=10
 ```
 
-Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; `rot` turns about x, then y, then z. `pcb` is the board itself. A joint's `child` body must be drawn where it sits at angle 0. Write `lid=yes` on a cover that comes off. Place only wired parts; the others sit on the board.
+Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; `rot` turns about x, then y, then z. `pcb` is the board itself. A joint's `child` body must be drawn where it sits at angle 0. Write `lid=yes` on a cover that comes off.
+
+Every STL comes with its own origin. Put a body in place with `position=x,y,z` and `rot=x,y,z`: `body upper file=upperarm.stl position=150,0,35 rot=0,90,0`. That is its place in the scene with all joints at 0; `center` and `axis` are in the own axes of the body named by `body=`. A shaft and its bearing overlap by nature; give the radius around the axis that is not checked with `exempt=6`. A cable path is made of straight pieces: if it passes through a wall, add a waypoint with `path=`.
+
+ Place only wired parts; the others sit on the board.
 
 ## Choosing materials (optional)
 
@@ -466,10 +471,12 @@ devrelab run project.md --json --en
 devrelab power project.md --en
 devrelab pcb project.md --out board --search 40
 devrelab system project.md --json --en
+devrelab system project.md --out arm --en
+devrelab image project.md --view system --angle 35,25 --size 1920x1080 --out arm.png
 devrelab parts --search valve --json --en
 ```
 
-Exit code 0 means fine, 1 means an error or a failed test. Keep fixing until `check` and `run` are clean.
+Exit code 0 means fine, 1 means an error, a failed test or a body file that was not found (see the `denetlenemedi` field). Misspelled settings give a warning such as `There is no "colr" setting`; fix those too. Keep fixing until `check` and `run` are clean.
 
 ## A board that is not in the list
 

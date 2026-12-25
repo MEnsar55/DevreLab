@@ -44,6 +44,7 @@ irf520-modul 33 24 18 10 t d=3,3,3;30,3,3 sicak
 role 50 26 19 17 t d=3,3,3;47,3,3;3,23,3;47,23,3
 pca9685 62.5 25.4 12 9 v d=3.2,3.2,2.5;59.3,3.2,2.5;3.2,22.2,2.5;59.3,22.2,2.5
 lm2596 43 21 14 11 v d=6.7,2.5,3;36.3,18.5,3 sicak
+xl4015 54 24 18 20 t sicak
 mt3608 36 17 7 4 t sicak
 tp4056 28 17 4 2 t s=sol:8.5:8:25:USB sicak
 seviye-cevirici 15.5 13.5 3 2 t
@@ -133,7 +134,7 @@ for (const l of HAM.split('\n')) {
 const SICAK = new Set(['7805', 'lm317', 'ams1117', 'nmos', 'pmos', 'l293d', 'uln2003'])
 /** Parçanın gerçek gövdesi. Tanımda yoksa çizimden kestirilir ve "tahmin" olarak işaretlenir. */
 export function fizikOf(d: PartDef, props: Record<string, any> = {}): Fizik {
-  const t = T.get(d.id + ':' + props.model) ?? T.get(d.id), y: Fizik = t ?? { en: +(d.mm?.w ?? d.w * 0.254).toFixed(1), boy: +(d.mm?.h ?? d.h * 0.254).toFixed(1), yukseklik: d.yukseklik ?? 10, kaynak: 'tahmin', ...(SICAK.has(d.id) ? { sicak: true } : {}) }
+  const t = d.custom ? undefined : T.get(d.id + ':' + props.model) ?? T.get(d.id), y: Fizik = t ?? { en: +(d.mm?.w ?? d.w * 0.254).toFixed(1), boy: +(d.mm?.h ?? d.h * 0.254).toFixed(1), yukseklik: d.yukseklik ?? 10, kaynak: 'tahmin', ...(SICAK.has(d.id) ? { sicak: true } : {}) }
   return d.fizik ? { ...y, ...(d.fizik.en ? { delikler: undefined, soketler: undefined } : {}), ...d.fizik, kaynak: d.fizik.kaynak ?? y.kaynak } : y
 }
 export const fizikVar = (id: string) => T.has(id) || [...T.keys()].some(k => k.startsWith(id + ':'))

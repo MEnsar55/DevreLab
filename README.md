@@ -65,13 +65,15 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 | Gerçek kart | USB'den tek tuşla yükleme (Arduino, ESP32/8266, Deneyap, Pico; STM32 için ST-Link), Türkçe derleme hataları, gerçek seri monitör |
 | PCB | Otomatik yerleşim ve yol, hattın akımına göre yol genişliği, daha iyi yerleşim arama, elle çizim (canlı kural denetimiyle), SMD, toprak dolgusu, yazı, montaj deliği; Gerber, delik, malzeme ve dizgi listesi, evde baskı |
 | 3B | Devre ve PCB, simülasyonla birlikte canlı; kart GLB ve STL olarak dışa aktarılır |
-| Sistem | Kartı, motorları ve algılayıcıları kendi 3B gövdenin (STL, GLB) içine yerleştirme; eklemin bütün açılarında çarpışma, kapalı soket, ulaşılmayan vida ve sıcak parça denetimi; kablo boyu, kesiti ve kesim listesi |
+| Sistem | Kartı, motorları ve algılayıcıları kendi 3B gövdenin (STL, GLB) içine yerleştirme; gövde–gövde ve parça–gövde çarpışması eklemin bütün aralığında, başladığı açıyla; kapalı soket, ulaşılmayan vida, sıcak parça ve duvardan geçen kablo denetimi; kablo boyu, kesiti, kesim listesi, açı–boşluk tablosu |
 | Güç | Her besleme hattının ortalama ve en yüksek akımı, kaynağın payı, pil süresi, gereken PCB yolu |
 | Malzeme | Alınacak ürün, mağaza, TL fiyat, elindekiler, muadiller ve toplam; CSV olarak iner |
 
 ## 3B gövdeye yerleştirme
 
-**Sistem** sekmesinde gövde dosyanı aç, parçaları fareyle taşı ya da `sistem` bloğuna yaz; ikisi aynı metni değiştirir. Hazır örnek: **Robot Eklemi (3B gövde)**. Gövde dosyası projenin içine yazılmaz, yalnız yolu tutulur; dosya yoksa proje yine açılır.
+**Sistem** sekmesinde gövde dosyanı aç, parçaları fareyle taşı ya da `sistem` bloğuna yaz; ikisi aynı metni değiştirir. Hazır örnek: **Robot Eklemi (3B gövde)**. Gövde dosyası projenin içine yazılmaz, yalnız yolu tutulur; dosya yoksa proje yine açılır ama denetim "denetlenemedi" der ve komut satırı 1 döner.
+
+Her STL kendi sıfır noktasıyla gelir: gövdeyi panelde adına tıklayıp fareyle ya da `konum=0,0,-120 don=0,90,0` yazarak yerine oturt. Mil ve yatak için eklem satırına `muaf=6` yaz. Eklem açıları sabit adımla denenmez: her duruşta gerçek boşluk ölçülür, uçtaki nokta o boşluktan fazla ilerletilmez; boşluk kalmayan yerde adım tek eklemde 1 mm, çok eklemde en çok 3 mm'dir. Süre yetmezse kullanılan adım uyarıyla yazılır.
 
 ## Komut satırı
 
@@ -86,11 +88,11 @@ node dist-cli/devrelab.mjs --help
 | `denetle proje.md` | Devre, kod, güç ve yerleşim hataları |
 | `calistir proje.md` | Senaryoyu koşar; başarısızsa çıkış kodu 1 |
 | `pcb proje.md --cikti kart` | Gerber, delik, malzeme listesi, GLB, STL |
-| `malzeme` · `guc` · `sistem` | Alışveriş toplamı · akım payları · çarpışma ve kablolar |
-| `goruntu proje.md --gorunum sistem` | Resim (Chrome ya da Edge gerekir) |
+| `malzeme` · `guc` · `sistem` | Alışveriş toplamı · akım payları · çarpışma ve kablolar (`--cikti` ile `kablolar.csv` ve `aciklar.csv`) |
+| `goruntu proje.md --gorunum sistem --aci 35,25 --boyut 1920x1080` | Resim (Chrome ya da Edge gerekir) |
 | `parcalar --ara vana` · `rehber` | Parça ve pin adları · yapay zekâ rehberi |
 
-Hepsinde `--json` ve `--en` vardır; İngilizce komut adları da çalışır (`check`, `run`, `system`…). Çıkış kodu: 0 sorunsuz, 1 hata, 2 yanlış kullanım.
+Hepsinde `--json` ve `--en` vardır; İngilizce komut adları da çalışır (`check`, `run`, `system`…). Çıkış kodu: 0 sorunsuz, 1 hata ya da bulunamayan gövde dosyası, 2 yanlış kullanım.
 
 ## Gerçek karta yükleme
 
@@ -116,7 +118,7 @@ Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://g
 - `tests/dogruluk.test.ts` RC, RLC, 555, bölücü ve op-amp sonuçlarını formülle karşılaştırır (sapma %1'in altında). Diyot ve transistör değerleri tipiktir; parçadan parçaya değişir.
 - Mega'nın çift sıralı yan başlığında iç sıranın kabloları dış pinlerin üstünden geçer.
 - Mega, ESP32 DevKit ve NodeMCU'nun PCB pin aralıkları üreticiye göre değişir; üretimden önce elindeki kartla ölç.
-- Sistem denetimi parçaları kutu olarak ele alır; iki gövdenin birbirine çarpması denetlenmez. STEP dosyası açılmaz, CAD programından STL ya da GLB al. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
+- Sistem denetimi parçaları kutu, kabloları düz parçalar olarak ele alır; esneme ve üretim payı hesaba katılmaz. Çarpışma sayılması için 0,15 mm'den fazla iç içe geçme gerekir. STEP dosyası açılmaz, CAD programından STL ya da GLB al. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
 - Güç hesabındaki akımlar tipik değerlerdir; motorların kalkış akımı modele göre değişir.
 - `tests/gerber.test.ts` üretilen Gerber dosyalarını devreyle ayrıca karşılaştırır (kısa devre ve kopukluk). Yine de Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
 
