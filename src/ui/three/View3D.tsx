@@ -4,25 +4,18 @@ import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { getS, kabloCek, kabloTak, move, setInput, setS, toast, useS, viewOf } from '../store'
 import { useTahta } from '../tahtaHazir'
-import { footBox } from '../../core/pcb/pcb'
 import { boyutlu, gercekPin } from '../../core/pcb/kilif'
 import { box, pinPos, rotPt, type Pt } from '../../core/geom'
 import { netColor, parcaKaydir, tasinanYol, yakinParca, type Route } from '../../core/router'
 import type { Comp } from '../../core/types'
 import { indir } from '../dosya'
 import { usePcb } from '../usePcb'
-import { dolguYolu, silk } from '../../core/pcb/gerber'
 import { ozelCizim } from '../draw'
-import { boxM, build3D, cyl, dispose, mat, type P3 } from './parts3d'
+import { build3D, dispose, mat, type P3 } from './parts3d'
+import { kartEk, kartLevha, KART_UST, oda } from './gercek'
 /** Sürüklenen şey: parça(lar), kablonun bir parçası ya da kablonun ucu */
 type Surukle = { ne: 'parca'; ids: Set<string>; dx: number; dy: number; kotu: boolean } | { ne: 'kablo'; i: number; j: number; d: number } | { ne: 'uc'; i: number; yan: 'a' | 'b'; hedef: { c: string; p: string } | null }
 const VURGU = '#ff9a3d'
-/** Yansımalar için ışıklı oda. Işığı önceden boyanmış düz yüzeylerdir: hazır oda gerçek ışık hesabıyla açılışta 1 saniye bekletiyordu */
-function oda(): T.Scene {
-  const s = new T.Scene(), renk = (v: number) => { const m = new T.MeshBasicMaterial({ side: T.DoubleSide }); m.color.setScalar(v); return m }, G = new T.BoxGeometry(), kutu = (m: T.Material | T.Material[], p: number[], b: number[]) => { const o = new T.Mesh(G, m); o.position.fromArray(p); o.scale.fromArray(b); s.add(o) }
-  kutu([0.55, 0.55, 1.5, 0.35, 0.55, 0.55].map(renk), [-0.76, 9.7, 0.72], [31.7, 28.3, 28.6]); for (const [x, y, z, a, b, c] of [[-10.9, -1.6, 1.8, 2.3, 7.4, 4], [-5.6, -4.3, -0.8, 2, 2.5, 4.5], [6.2, -2, -8, 3.2, 5, 3.6], [8, -3.6, 7, 2.6, 3.6, 3]]) kutu(renk(0.3), [x, y, z], [a, b, c])
-  for (const [v, x, y, z, a, b, c] of [[50, -16.1, 11, 8.2, 0.1, 2.4, 2.7], [50, -16.1, 14.5, -8.2, 0.1, 2.4, 2.8], [17, 14.9, 8.7, -1.8, 0.15, 4.3, 6.3], [43, -0.5, 5.4, 14.5, 4.4, 5.4, 0.1], [20, 3.2, 8.1, -14.1, 4.4, 4, 0.1], [100, 0, 16.5, 0, 1, 0.1, 1]]) kutu(renk(v), [x, y, z], [a, b, c]); return s
-}
 /** Kablo ucunun yüksekliği */
 const ucY = (cc: { defs: Map<string, any> }, c: string) => { const d = cc.defs.get(c)!; return d.id === 'breadboard' ? 3.35 : d.board && /uno|mega|^raspberry-pi-/.test(d.id) ? 4.9 : d.board || d.kat === 'Sensörler' ? 1.6 : 1 }
 /** Taşınan parçaların yeni yerinde başka bir parça var mı. Breadboard üstüne konabilir */
@@ -75,9 +68,8 @@ export default function View3D() {
     const eski: Map<string, P3> = s.eski, kalan = new Set<string>(); for (const c of [...s.root.children]) { s.root.remove(c); if (!c.userData.sakla) dispose(c) } s.parts.clear(); s.kablolar = []; let X0 = 0, Z0 = 0, X1 = 10, Z1 = 10
     const put = (id: string, x: number, z: number, y: number, rot: number) => { const c = cc.comps.find(c => c.id === id)!, d = pcbM ? gercekPin(cc.defs.get(id)!, c.props) : cc.defs.get(id)!, anah = [id, d.id, mod, JSON.stringify(c.props), d.pins.map(p => p.x + ',' + p.y).join(), d.ad, d.w, d.h, d.renk].join('|'), bo = pcbM && !ozelCizim(d) ? boyutlu(d, c.props) : null, p = eski.get(anah) ?? (() => { const as = tahtaVar ? K!.asil.get(id) : undefined, oz = as && ozelCizim(as.d), q = build3D(oz ? as.d : bo?.d ?? d, c.props, s.draw), dx = oz ? -as.kx : bo?.kx ?? 0, dy = oz ? -as.ky : bo?.ky ?? 0; if (!dx && !dy) return q; const g = new T.Group(); q.g.position.set(dx / 10, 0, dy / 10); g.add(q.g); return { g, upd: q.upd, isik: q.isik } })(); eski.set(anah, p); kalan.add(anah); p.g.position.set(x, y, z); p.g.rotation.y = -rot * Math.PI / 180; Object.assign(p.g.userData, { id, x, y, z, sakla: true }); s.root.add(p.g); s.parts.set(id, p) }
     if (pcbM) {
-      const k = 1 / 2.54; X1 = pcb.w * k; Z1 = pcb.h * k; const y = 0.8, cv = (side: 0 | 1) => { const q = Math.min(24, 3000 / Math.max(pcb.w, pcb.h)), c = document.createElement('canvas'); c.width = pcb.w * q; c.height = pcb.h * q; const x = c.getContext('2d')!; if (side) { x.translate(0, c.height); x.scale(q, -q) } else x.scale(q, q); x.fillStyle = '#0c5a34'; x.fillRect(0, 0, pcb.w, pcb.h); x.lineCap = 'round'; x.fillStyle = x.strokeStyle = '#11693e'; for (const d of pcb.dolgu) if (d.kat === side) { x.lineWidth = 0.2; const y = new Path2D(dolguYolu(d)); x.fill(y, 'evenodd'); x.stroke(y) } x.strokeStyle = '#17834d'; for (const t of pcb.tracks) if (t.layer === side) { x.lineWidth = t.w; x.beginPath(); x.moveTo(t.x1, t.y1); x.lineTo(t.x2, t.y2); x.stroke() } x.fillStyle = '#d9c07a'; for (const p of pcb.pads) if (!p.smd || p.kat === side) { x.beginPath(); x.roundRect(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h, p.sk === 'o' ? Math.min(p.w, p.h) / 2 : 0); x.fill() } x.fillStyle = '#111'; for (const p of [...pcb.pads.filter(p => p.drill), ...pcb.vias, ...pcb.delikler.map(d => ({ x: d.x, y: d.y, drill: d.d }))]) { x.beginPath(); x.arc(p.x, p.y, p.drill / 2, 0, 7); x.fill() } x.strokeStyle = '#f3f1e8'; for (const l of silk(pcb, side)) { x.lineWidth = l[4]; x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke() } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; return new T.MeshStandardMaterial({ map: t, roughness: 0.35 }) }
-      const e = mat('#0c5a34'); s.root.add(boxM(X1, 0.63, Z1, [e, e, cv(0), cv(1), e, e], X1 / 2, y, Z1 / 2)); const top = y + 0.32
-      for (const f of pcb.feet) { const d = cc.defs.get(f.c)!; if (f.sm) { const q = footBox(f), W = (q.x1 - q.x0) * k, D = (q.y1 - q.y0) * k, ic = f.kilif === 'soic', hh = ic ? 0.6 : 0.35, m = boxM(W * (ic ? 0.96 : 0.62), hh, D * (ic ? 0.5 : 0.62), mat(d.id === 'led' ? '#f3e9c0' : d.id === 'kondansator' ? '#b08a5a' : '#17191c'), (q.x0 + q.x1) / 2 * k, f.alt ? y - 0.32 - hh / 2 : top + hh / 2, (q.y0 + q.y1) / 2 * k); m.userData.id = f.c; s.root.add(m) } else if (f.ref.startsWith('J')) { const g = new T.Group(); const kl = f.kilif === 'klemens', cx = (f.ox + f.w / 2) * k, cz = (f.oy + f.h / 2) * k; if (kl) { g.add(boxM(f.w * k, 3.9, f.h * k, mat('#1f8a4c'), cx, 1.95, cz)); f.pads.forEach(p => g.add(cyl(0.62, 0.12, mat('#c9ced5', 0.3, 0.8), p.x * k, 3.95, cz, 0.62, 16), boxM(0.95, 0.07, 0.16, mat('#4a4f57'), p.x * k, 4.03, cz), boxM(1.3, 1.5, 0.12, mat('#0d2416'), p.x * k, 1.2, (f.oy + f.h) * k))) } else g.add(boxM(f.w * k, 1, f.h * k, mat('#17191c'), cx, 0.5, cz)); f.pads.forEach(p => kl || g.add(cyl(0.13, 3.4, mat('#d3d7dd', 0.3, 0.9), p.x * k, 1.5, p.y * k, 0.13, 8))); g.position.set(f.x * k, top, f.y * k); g.rotation.y = -f.rot * Math.PI / 180; g.userData.id = f.c; s.root.add(g) } else { put(f.c, f.x * k, f.y * k, top + (d.board ? 0.9 : 0), f.rot) } }
+      const k = 1 / 2.54, top = KART_UST; X1 = pcb.w * k; Z1 = pcb.h * k; s.root.add(kartLevha(pcb))
+      for (const f of pcb.feet) { const e = kartEk(f, cc); if (e) { e.userData.id = f.c; s.root.add(e) } else put(f.c, f.x * k, f.y * k, top + (cc.defs.get(f.c)!.board ? 0.9 : 0), f.rot) }
     } else {
       X0 = Z0 = 1e9; X1 = Z1 = -1e9; for (const c of cc.comps) { const d = cc.defs.get(c.id)!, b = box(c, d), [ox, oy] = rotPt(0, 0, d, c.rot); X0 = Math.min(X0, b.x0 / 10); X1 = Math.max(X1, b.x1 / 10); Z0 = Math.min(Z0, b.y0 / 10); Z1 = Math.max(Z1, b.y1 / 10); const bb = c.type === 'breadboard', on = tahtaVar ? K!.govde.has(c.id) : cc.comps.find(q => q.type === 'breadboard' && q !== c && b.x0 >= q.x - 20 && b.y0 >= q.y - 40 && b.x0 < q.x + 320 && b.y0 < q.y + 210); put(c.id, (c.x + ox) / 10, (c.y + oy) / 10, bb ? 3.3 : on ? 3.3 : 1, c.rot) } if (X0 > X1) { X0 = Z0 = 0; X1 = Z1 = 20 }
       const bbs = cc.comps.filter(c => c.type === 'breadboard').map(c => box(c, cc.defs.get(c.id)!)), hOf = (e: { c: string }) => ucY(cc, e.c)

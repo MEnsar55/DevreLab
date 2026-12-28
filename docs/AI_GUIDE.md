@@ -469,10 +469,12 @@ vent 30,10 face=back type=slots
 - text "Project" size=7 height=0.6 face=front @ -10,0
 ```
 
-- Shapes: `box w,d,h` `cylinder dia,h` `cone bottom,top,h` `sphere dia` `tube outer,inner,h` `ring dia,thickness` `hexagon size,h` `wedge w,d,h` `polygon x,y;x,y;… height=5` `revolve x,z;x,z;…` `text "words" size=8 height=1` `gear teeth,module,h bore=5` `post M3 height=6` `shape name` `file x.stl`.
+- Shapes: `box w,d,h` `cylinder dia,h` `cone bottom,top,h` `sphere dia` `tube outer,inner,h` `ring dia,thickness` `hexagon size,h` `wedge w,d,h` `polygon x,y;x,y;… height=5` `revolve x,z;x,z;…` `text "words" size=8 height=1` `gear teeth,module,h bore=5` `loft w1,d1,w2,d2,h round=2,10` (changes form from bottom to top) `path x,y,z;x,y,z;… diameter=6 inner=4 round=8` (pipe, wire, handle; `section=8,4` for a square one) `thread M8,20` (outer thread; `- thread M8,15 face=top` cuts a threaded hole) `clip width,length` (snap-fit clip for a lid) `post M3 height=6` `shape name` `file x.stl`.
 - These cut by themselves: `hole dia` or `hole M3 head=countersink` (cylinder, countersink, nut), `slot length,width`, `window w,h` or a socket name (usb-c, usb-b, micro-usb, hdmi, rj45, dc-jak), `vent w,h`. Without `depth=` only the first wall is cut; `depth=all` goes right through.
 - Position: `@ x,y,z` is the middle of the shape's base; the first box is centered on 0,0 with its base at z=0. With `face=top|bottom|front|back|right|left` the position is measured from the middle of that face, to the right and up as seen from outside.
 - Settings: `round=` upright corners, `edge=` top and bottom edges, `chamfer=`, `wall=` hollow, `open=top|bottom|both`, `rot=x,y,z`, `repeat=3x2 spacing=20,15`, `circle=6,40`, `mirror=x|y|xy`.
+- `fillet=3` rounds the edge where an added shape joins the body, at any angle, and makes it stronger; on a cutting line it rounds the mouth of the hole. To round a single corner of a drawing, write a third number: `polygon 0,0;40,0,8;40,30;0,30 height=5`.
+- A printed screw thread comes out clean at M5 and above; for smaller screws use `post` or `hole M3 head=nut`.
 - A lid that is printed separately is a separate block; with `use case` as its first line it uses the variables of the case. In the `system` block put it in place without a file: `body lid position=0,0,30`.
 - No spaces inside numbers: `w/2-3`. Keep walls at least 1.2 mm and leave 0.15–0.3 mm of play on every side of press-fit parts.
 

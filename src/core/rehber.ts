@@ -230,10 +230,12 @@ izgara 30,10 yuz=arka tur=cizgi
 - yazi "Projem" boy=7 h=0.6 yuz=on @ -10,0
 ${T}
 
-- Şekiller: ${'`kutu en,boy,yük`'} ${'`silindir çap,yük`'} ${'`koni altçap,üstçap,yük`'} ${'`kure çap`'} ${'`boru dış,iç,yük`'} ${'`halka çap,kalınlık`'} ${'`altigen ölçü,yük`'} ${'`kama en,boy,yük`'} ${'`cokgen x,y;x,y;… h=5`'} ${'`cevir x,z;x,z;…`'} ${'`yazi "metin" boy=8 h=1`'} ${'`disli diş,modül,yük delik=5`'} ${'`ayak M3 h=6`'} ${'`sekil ad`'} ${'`dosya x.stl`'}.
+- Şekiller: ${'`kutu en,boy,yük`'} ${'`silindir çap,yük`'} ${'`koni altçap,üstçap,yük`'} ${'`kure çap`'} ${'`boru dış,iç,yük`'} ${'`halka çap,kalınlık`'} ${'`altigen ölçü,yük`'} ${'`kama en,boy,yük`'} ${'`cokgen x,y;x,y;… h=5`'} ${'`cevir x,z;x,z;…`'} ${'`yazi "metin" boy=8 h=1`'} ${'`disli diş,modül,yük delik=5`'} ${'`gecis alten,altboy,üsten,üstboy,yük yuvarla=2,10`'} (altından üstüne biçim değiştirir) ${'`yol x,y,z;x,y,z;… cap=6 ic=4 yuvarla=8`'} (boru, tel, kulp; ${'`kesit=8,4`'} köşeli) ${'`vida M8,20`'} (dış diş; ${'`- vida M8,15 yuz=ust`'} dişli delik açar) ${'`tirnak en,boy`'} (geçmeli kapak tırnağı) ${'`ayak M3 h=6`'} ${'`sekil ad`'} ${'`dosya x.stl`'}.
 - Kendiliğinden oyanlar: ${'`delik çap`'} ya da ${'`delik M3 kafa=havsa`'} (silindir, havsa, somun), ${'`yarik uzunluk,genişlik`'}, ${'`pencere en,yük`'} ya da soket adı (usb-c, usb-b, micro-usb, hdmi, rj45, dc-jak), ${'`izgara en,yük`'}. ${'`derin=`'} yazılmazsa yalnız ilk duvarı deler; ${'`derin=hepsi`'} boydan boya deler.
 - Yer: ${'`@ x,y,z`'} şeklin tabanının ortasıdır; ilk kutu 0,0 merkezli ve tabanı z=0'dır. ${'`yuz=ust|alt|on|arka|sag|sol`'} yazılırsa yer, o yüzün ortasından dışarıdan bakarken sağa ve yukarı ölçülür.
 - Ayarlar: ${'`yuvarla=`'} dik köşeler, ${'`kenar=`'} üst ve alt kenarlar, ${'`pah=`'}, ${'`kalinlik=`'} içi boş, ${'`acik=ust|alt|iki`'}, ${'`don=x,y,z`'}, ${'`tekrar=3x2 ara=20,15`'}, ${'`cember=6,40`'}, ${'`ayna=x|y|xy`'}.
+- ${'`dip=3`'}, eklenen şeklin gövdeyle birleştiği kenarı hangi açıda olursa olsun yuvarlar, parçayı sağlamlaştırır; oyan satırda deliğin ağzını yuvarlar. Çizimde tek köşeyi yuvarlamak için üçüncü sayı yaz: ${'`cokgen 0,0;40,0,8;40,30;0,30 h=5`'}.
+- Vida dişi 3B yazıcıda M5 ve üstünde temiz çıkar; küçük vidada ${'`ayak`'} ya da ${'`delik M3 kafa=somun`'} kullan.
 - Ayrı basılacak kapak ayrı bloktur; ilk satırına ${'`kullan kutu`'} yazınca kutunun değişkenlerini kullanır. ${'`sistem`'} bloğunda dosya yazmadan ${'`govde kapak konum=0,0,30`'} ile yerine koy.
 - Sayıların içinde boşluk olmaz: ${'`en/2-3`'}. Duvar en az 1,2 mm, geçmeli parçalarda her yanda 0,15–0,3 mm pay bırak.
 

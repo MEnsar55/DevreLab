@@ -15,6 +15,7 @@ await Promise.all([
     await p.getByRole('tab', { name: '3' }).click(); await p.waitForTimeout(3000); await cek(p, '3b') })(),
   (async () => { const p = await ac('tr-TR', '07-555.md'); const pin = (c, n) => p.locator(`[data-pin="${c}|${n}"]`).click({ button: 'right' })
     await pin('ic', 'OUT'); await pin('c1', '+'); await p.keyboard.press('F5'); await alt(p, 'Osiloskop'); const z = p.locator('.bottom select').first(); await z.selectOption({ index: await z.locator('option').count() - 1 }); const t = await p.locator('.bottom .tabs').boundingBox(); await p.mouse.move(600, t.y - 2); await p.mouse.down(); await p.mouse.move(600, t.y - 90, { steps: 5 }); await p.mouse.up(); await p.waitForTimeout(6500); await cek(p, 'osiloskop') })(),
+  (async () => { const p = await ac('tr-TR', '18-mesafe-olcer.md'); await p.getByRole('tab', { name: 'Sistem' }).click(); await p.waitForFunction(() => /Çarpışma bulunmadı/.test(document.querySelector('.bar button.drc')?.textContent ?? '')); await p.keyboard.press('F5'); await p.waitForTimeout(1800); await cek(p, 'sistem'); await p.getByRole('button', { name: 'Dağıt', exact: true }).click(); await p.waitForTimeout(1500); await cek(p, 'dagit') })(),
   (async () => { const p = await ac('en-US', 'en/03-lcd.md'); await p.keyboard.press('F5'); await p.waitForTimeout(2500); await cek(p, 'english') })(),
 ])
 await b.close()

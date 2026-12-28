@@ -2322,3 +2322,153 @@ Basmadan önce ⇒ Before printing
 Ekran, düğme ve kablolara yer aç ⇒ Openings for displays, buttons and wires
 Tamam ⇒ OK
 GND iki yüzü de kapladığı için güç hattına yer kalmıyor: kuralda GND dolgusunu tek yüze al. ⇒ GND covers both sides, which leaves no room for the power net: set the GND fill to one side in the rules.
+{} köşe {} ⇒ {} corner {}
+{} vida {} ⇒ {} screw {}
+Yol olduğu yerde geri dönüyor. ⇒ The path doubles back on itself.
+Dönüşe bir ara nokta ekle. ⇒ Add a point at the turn.
+Yolun noktaları aynı yerde. ⇒ The points of the path are in the same place.
+İç çap dış çaptan küçük olmalı. ⇒ The inner diameter must be smaller than the outer diameter.
+Adım bu çap için çok büyük. ⇒ The pitch is too large for this diameter.
+adim değerini küçült. ⇒ Make pitch smaller.
+Çok fazla diş var. ⇒ There are too many turns.
+adim değerini büyüt ya da boyu kısalt. ⇒ Make pitch larger or the thread shorter.
+Adım {} mm; bu kadar ince diş 3B yazıcıda çıkmaz. ⇒ The pitch is {} mm; a thread this fine will not come out on a 3D printer.
+En az M5 kullan ya da somun yuvası aç. ⇒ Use at least M5, or make a pocket for a nut.
+Çıkıntı kalınlığa göre büyük; takarken kırılabilir. ⇒ The hook is large for this thickness; it may break when you fit it.
+cikinti değerini küçült ya da boyu uzat. ⇒ Make hook smaller or the clip longer.
+Tırnak kısa; esnemeden kırılabilir. ⇒ The clip is short; it may break instead of bending.
+Boyunu kalınlığın en az 5 katı yap. ⇒ Make its length at least 5 times its thickness.
+--- Buradan sonrası senin: kutu yenilenince korunur ⇒ --- Everything below is yours: it is kept when the case is updated
+Kapağın altına oturur: {}. Çerçevesine tak, kenarından sıcak yapıştırıcıyla sabitle. ⇒ Fits under the lid: {}. Push it into its frame and fix the edge with hot glue.
+Girişi duvardan uzakta kalıyor: {}. Fişin yetiştiğini ölç. ⇒ The socket is away from the wall: {}. Measure that the plug can reach it.
+Vidalı kavanoz ⇒ Screw-top jar
+Tırnaklı kutu ⇒ Snap-fit box
+Fan adaptörü (40 mm) ⇒ Fan adapter (40 mm)
+Duvar kancası ⇒ Wall hook
+Boru dirseği ⇒ Pipe elbow
+Gövdeyi hazırla: {} ⇒ Prepare the body: {}
+Destekleri temizle, vida deliklerini bir kez vidayla aç. ⇒ Remove the supports and drive a screw into each screw hole once.
+{} gövdesini {} gövdesine tak ⇒ Attach {} to {}
+Mili {} servosuna bağla. ⇒ Connect the shaft to servo {}.
+Milin rahat döndüğünü elle dene. ⇒ Check by hand that the shaft turns freely.
+{} parçasını kapağın altına tak ⇒ Fit {} under the lid
+{} yerine otursun ⇒ Put {} in its place
+{} adet {} vidayla sabitle. ⇒ Fix it with {} {} screws.
+Vida deliği yok: yuvasına oturt, gerekirse bantla ya da yapıştırıcıyla sabitle. ⇒ No screw holes: set it in its frame and fix it with tape or glue if needed.
+Isınan parça var: çevresinde hava boşluğu bırak. ⇒ It has a part that gets hot: leave air around it.
+Kabloları bağla ⇒ Connect the wires
+{} → {}: {} tel, {} mm ⇒ {} → {}: {} wires, {} mm
+Kapağı kapat ⇒ Close the lid
+Kapatmadan önce devreyi bir kez çalıştırıp dene; kablo sıkışmasın. ⇒ Power the circuit and test it once before closing; do not pinch a wire.
+Alt en ⇒ Bottom width
+Alt boy ⇒ Bottom depth
+Üst en ⇒ Top width
+Üst boy ⇒ Top depth
+Yol boyunca ⇒ Path
+Vida dişi ⇒ Screw thread
+Tırnak ⇒ Clip
+Yazılırsa içi boş boru olur ⇒ If set, it becomes a hollow pipe
+Köşeli kesit ⇒ Square section
+Yuvarlak yerine en,boy ⇒ Width,height instead of round
+Adım ⇒ Pitch
+Dişler arası uzaklık; boş: vidanın standart adımı ⇒ Distance between threads; empty: the standard pitch of the screw
+Boşluk payı ⇒ Play
+Oyulan dişte çapa eklenir; yazıcıda rahat dönmesi için ⇒ Added to the diameter of a cut thread so that it turns easily when printed
+Çıkıntı ⇒ Hook
+Tırnağın tuttuğu diş ⇒ The part of the clip that holds
+Üstün kayması ⇒ Top offset
+Üst yüzün x,y kayması ⇒ The x,y offset of the top face
+Köşe yarıçapı sıfırdan küçük olamaz. ⇒ A corner radius cannot be less than zero.
+Nokta x,y,z biçiminde olmalı: "{}" ⇒ A point must be written as x,y,z: "{}"
+Yol için en az 2 nokta gerekir. ⇒ A path needs at least 2 points.
+M2 ile M64 arası yaz ya da çapı mm olarak ver. ⇒ Write a size from M2 to M64, or give the diameter in mm.
+Vida dişi için çap ve yükseklik gerekir. ⇒ A thread needs a diameter and a height.
+Dönüş yarıçapı ⇒ Turn radius
+Köşe: alt,üst ⇒ Corner: bottom,top
+Uzaklık ⇒ Distance
+Yarıçap ⇒ Radius
+Noktalar ⇒ Points
+İkinci noktaya tıkla. Köşelere kendiliğinden yapışır. ⇒ Click the second point. It snaps to corners.
+Ölçülecek ilk noktaya tıkla · Esc: bitir ⇒ Click the first point to measure · Esc: finish
+Saydam ⇒ See-through
+Gövdeyi saydam gösterir: içindeki devre görünür ⇒ Shows the body see-through so that you can see the circuit inside
+İki nokta arasını ölçer (M) ⇒ Measures between two points (M)
+Gövdenin içindeki kartı ve parçaları gerçek görünüşüyle gösterir ⇒ Shows the board and parts inside the body as they really look
+{} şekil seçili ⇒ {} shapes selected
+Shift ile tıklayarak ekle ya da çıkar. ⇒ Shift-click to add or remove.
+Sola ⇒ Left
+Sağa ⇒ Right
+Ortaya ⇒ Center
+Öne ⇒ Front
+Arkaya ⇒ Back
+Alta ⇒ Bottom
+Üste ⇒ Top
+Dağıt ⇒ Spread
+{}: Eşit aralık ⇒ {}: Equal gaps
+Uçtakiler yerinde kalır, aralar eşitlenir (en az 3 şekil) ⇒ The outer ones stay and the gaps become equal (at least 3 shapes)
+Sağa–sola aynala ⇒ Mirror left–right
+Seçilenlerin karşı tarafta da olmasını sağlar ⇒ Puts the selected shapes on the opposite side too
+Noktaları sürükle: üstten bakınca sağa ve öne, önden bakınca yukarı gider. ⇒ Drag the points: from the top they move across, from the front they move up.
+Yarım kesiti çiz: eksene uzaklık ve yükseklik. ⇒ Draw half of the section: distance from the axis and height.
+Altına nokta ekle ⇒ Add a point below
+Karttan al ⇒ Take from the board
+Bu gövdenin içinde ya da yakınında kart yok. ⇒ There is no board in or near this body.
+İçindeki kartın ve parçaların bu gövdeden istedikleri: ⇒ What the board and parts inside need from this body:
+Eksiklerin hepsini ekle ⇒ Add everything missing
+Fiş girişi ⇒ Socket opening
+Dışarı açılan yer ⇒ Opening to the outside
+Vidalı ayak ⇒ Screw post
+Kablo çıkışı ⇒ Cable exit
+Köşe desteği ⇒ Corner support
+Gövdede bu yer hazır ⇒ The body already has this
+Kutu yenilendi. Senin eklediğin satırlar duruyor. ⇒ The case is updated. The lines you added are still there.
+Var olan kutuyu yenile ⇒ Update the existing case
+Senin eklediğin satırlar korunur ⇒ The lines you added are kept
+Yerleştirilemedi:  ⇒ Could not be placed: 
+Yer bulunamadı: {}. Gövdeyi büyüt ya da başka gövdeye koy. ⇒ No room for: {}. Make the body larger or use another body.
+Hepsi yerleşti. ⇒ Everything is in place.
+Hepsine yer bul ⇒ Find a place for all
+Parçaları gövdenin tabanına, birbirine değmeden dizer ⇒ Lays the parts on the floor of the body without touching each other
+Gövdeyi, içindekileri ve kapağı birbirinden ayırıp gösterir ⇒ Shows the body, its contents and the lid pulled apart
+Dağıtma miktarı ⇒ Amount of spread
+Montaj ⇒ Assembly
+Parçaların gövdeye hangi sırayla takılacağını adım adım gösterir ⇒ Shows step by step in which order the parts go into the body
+Baskı tablası ⇒ Print plate
+Gövdeleri 3B yazıcının tablasına, basılacakları yönde dizer ⇒ Lays the bodies on the plate of the 3D printer, turned the way they are printed
+Görünüm ⇒ View
+Gerçek görünüş ⇒ Realistic look
+Saydam gövdeler ⇒ See-through bodies
+Adları göster ⇒ Show names
+Önceki adım ⇒ Previous step
+Sonraki adım ⇒ Next step
+Yazıcının baskı alanı ⇒ Print area of the printer
+Tablaya sığmıyor: gövdeyi böl ya da daha büyük yazıcı seç. ⇒ Does not fit the plate: split the body or choose a larger printer.
+{}. tabla · yaklaşık {} g ⇒ Plate {} · about {} g
+Toplam yaklaşık {} g PLA (%20 dolgu). Kırmızı yüzeyler destek isteyebilir. ⇒ About {} g of PLA in total (20% infill). Red surfaces may need support.
+Tablayı indir (3MF) ⇒ Download the plate (3MF)
+Montaja dön ⇒ Back to the assembly
+Resim (PNG) ⇒ Picture (PNG)
+Kutuya girecek diğer parçalar ⇒ Other parts that go into the case
+Duvara asma kulakları ⇒ Ears for wall mounting
+Geçişli ⇒ Loft
+Bu noktayı sil ⇒ Delete this point
+Birleşim yuvarlama ⇒ Joint fillet
+Gövdeyle birleştiği kenarı yuvarlar; oyarken deliğin ağzını yuvarlar ⇒ Rounds the edge where it joins the body; when cutting, rounds the mouth of the hole
+Yuvarlama {} mm uygulandı; istenen {} mm buraya sığmıyor. ⇒ A fillet of {} mm was used; the requested {} mm does not fit here.
+dip değerini küçült ya da şekli gövdeye biraz daha göm. ⇒ Make fillet smaller or sink the shape a little deeper into the body.
+Birleşen kenarların {} tanesi yuvarlanamadı. ⇒ {} of the joined edges could not be rounded.
+dip değerini küçült. ⇒ Make fillet smaller.
+Yuvarlama buraya sığmadı; uygulanmadı. ⇒ The fillet does not fit here; it was not used.
+Yuvarlanacak birleşim yok. ⇒ There is no joint to round.
+Şekil gövdeye değmeli. ⇒ The shape must touch the body.
+Gövde kapalı değil. ⇒ The body is not closed.
+Gövde boş. ⇒ The body is empty.
+STEP hazırlanamadı:  ⇒ Could not prepare the STEP file: 
+STEP (CAD programı için) ⇒ STEP (for CAD programs)
+Bütün gövdeler (STEP) ⇒ All bodies (STEP)
+Isıl somun deliği yap ⇒ Make it a heat-set insert hole
+Vidanın kendi açacağı delik yap ⇒ Make it a self-tapping screw hole
+Bu incelikte diş yazıcıda çıkmaz; metal vidayla sağlam tutar ⇒ A thread this fine cannot be printed; this holds firmly with a metal screw
+Deneme parçası (geçme payı) ⇒ Test piece (fit clearance)
+İkisini de bas; pimin elle rahat girdiği en dar delik senin yazıcının payıdır ⇒ Print both; the tightest hole the pin slides into by hand is the clearance of your printer
+dip değerini küçült. Vida dişi ve yazı gibi çok ayrıntılı yerler yuvarlanmaz. ⇒ Make fillet smaller. Very detailed places such as threads and text are not rounded.

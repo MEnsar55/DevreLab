@@ -83,5 +83,10 @@
   "dosya": "17-kutu.md",
   "ad": "Night Light in a Case (3D print)",
   "aciklama": "A lamp that turns on in the dark; its case and lid are drawn in the project, ready to print. Open the System tab."
+ },
+ {
+  "dosya": "18-mesafe-olcer.md",
+  "ad": "Distance Meter in a Case (3D print)",
+  "aciklama": "Sensor and screen in the lid, board and battery in the case. Try Spread, Assembly and Print plate in the System tab."
  }
 ]

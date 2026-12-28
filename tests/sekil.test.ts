@@ -66,7 +66,7 @@ describe('katı gövde', () => {
   it('üçgenler hangi satırdan geldiğini bilir, 300 delik hızlıdır', async () => { const t = Date.now(), k = await temiz('kutu 200,200,4\ndelik 3 tekrar=17x17 ara=10'); expect(new Set(k.sat)).toEqual(new Set([1, 2])); expect(Date.now() - t).toBeLessThan(6000) })
 })
 describe('hazır şekiller ve karta göre kutu', () => {
-  it('hazır şekillerin hepsi temiz ve tek parça; İngilizcesi de aynı', async () => { for (const h of HAZIR) { const k = await temiz(h.metin); expect(k.parca, h.ad).toBe(1); dil.en = true; const e = dilde(h.metin); dil.en = false; expect((await temiz(e)).hacim, h.ad).toBeCloseTo(k.hacim, 3) } })
+  it('hazır şekillerin hepsi temiz ve tek parça; İngilizcesi de aynı', async () => { for (const h of HAZIR) { const k = await temiz(h.metin); expect(k.parca, h.ad).toBe(1); dil.en = true; const e = dilde(h.metin); dil.en = false; expect((await temiz(e)).hacim, h.ad).toBeCloseTo(k.hacim, 3) } }, 20000)
   it('karta göre kutu: kart, soketler ve kapak çakışmaz', async () => {
     kur(); for (const tip of ['arduino-uno', 'raspberry-pi-4', 'esp32-devkit', 'raspberry-pico', 'arduino-mega', 'servo']) for (const kapak of ['oturan', 'vidali', 'yok'] as const) {
       const cc = parseCircuit(`u = ${tip}`, registry), r = kutula(cisimYap('u', cc, null)!, { ...KUTU_AYAR, kapak }), metin: Record<string, string> = { kutu: r.kutu, ...(r.kapak ? { kapak: r.kapak } : {}) }, ag = new Map<string, Agac>()

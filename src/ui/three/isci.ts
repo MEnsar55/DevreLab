@@ -14,6 +14,8 @@ export const isit = async () => { if (isci) return; await iste({ is: 'sekil', an
 /** Kullanılmayan eski gövdeleri iki tarafta birden bırakır */
 export function unut(kalan: Set<string>) { for (const [k, a] of okunan) { if (okunan.size <= 24) return; if (kalan.has(k)) continue; okunan.delete(k); if ('geo' in a) a.geo.dispose(); void iste({ is: 'unut', anahtar: k }) } }
 export function geoYap(tri: Float32Array): T.BufferGeometry { let q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(tri, 3)); if (tri.length < 9 * 60000) q = toCreasedNormals(q, 0.5); else q.computeVertexNormals(); q.computeBoundingSphere(); return q }
+/** Kenar çizgileri; vida dişi gibi çok ince yüzeylerde yalnız keskin kenarlar çizilir */
+export function kenarlar(g: T.BufferGeometry): T.BufferGeometry { let e: T.BufferGeometry = new T.EdgesGeometry(g, 28); if (e.getAttribute('position').count > 9000) { e.dispose(); e = new T.EdgesGeometry(g, 62) } return e }
 export async function dosyalar(ad: string, metin: Record<string, string>) { const o: Record<string, ArrayBuffer> = {}; for (const y of sekilDosyalari(ad, metin)) { const b = await govdeGetir(y); if (!('err' in b)) o[y] = b } return o }
 /** Çizilen gövdeyi kurar ve denetim için işçide saklar */
 export async function sekilAg(anahtar: string, ad: string, metin: Record<string, string>): Promise<Ag> { const r = await iste({ is: 'sekil', anahtar, ad, metin, dosya: await dosyalar(ad, metin), taslak: false }); if (r.err) return { err: r.err }; const k = r.k as Kati; if (!k.tri.length || k.diags.some(d => d.sev === 'hata')) return { err: k.diags.find(d => d.sev === 'hata')?.msg ?? 'Şekil boş' }; return { geo: geoYap(k.tri), s: k.s } }
