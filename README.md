@@ -69,6 +69,23 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 | Güç | Her besleme hattının ortalama ve en yüksek akımı, kaynağın payı, pil süresi, gereken PCB yolu |
 | Malzeme | Alınacak ürün, mağaza, TL fiyat, elindekiler, muadiller ve toplam; CSV olarak iner |
 
+## Gövde çizme
+
+STL dosyan yoksa gövdeyi DevreLab'da çiz: **Sistem → Yeni gövde çiz**.
+
+- **Karta göre kutu:** PCB'ne ya da seçtiğin karta göre kutuyu kapağı, vida ayakları, soket açıklıkları ve havalandırmasıyla hazırlar.
+- **Fareyle:** paletten şekli seç, gövdenin yüzüne tıkla; turuncu noktalardan tutup boyutlandır, oklarla taşı. *Çizim* ile köşelere tıklayarak serbest biçim çizilir. Kendi STL dosyana da delik ve yazı eklenir.
+- **Kısayollar:** G taşı, R döndür, ok tuşları 1 mm (Shift ile 0,1), Ctrl+D çoğalt, Delete sil, Esc vazgeç. Tutamaçta Shift ince ayar, Alt iki yana büyütür.
+- **Ölçüler birbirine bağlanabilir:** `duvar = 2` yazıp her yerde `duvar` kullan; `kullan kutu` satırı kapağa kutunun ölçülerini verir.
+- **Baskı:** 3MF ya da STL olarak alınır. Gövde her zaman kapalıdır; ince duvar, ayrı parça, boşa giden delik ve destek isteyen yüzeyler gösterilir.
+
+```sekil kutu
+duvar = 2
+kutu 80,60,30 yuvarla=4 kalinlik=duvar acik=ust
+ayak M3 h=5 @ 0,0,duvar tekrar=2x2 ara=64,44
+pencere usb-c yuz=sol
+```
+
 ## 3B gövdeye yerleştirme
 
 **Sistem** sekmesinde gövde dosyanı aç, parçaları fareyle taşı ya da `sistem` bloğuna yaz; ikisi aynı metni değiştirir. Hazır örnek: **Robot Eklemi (3B gövde)**. Gövde dosyası projenin içine yazılmaz, yalnız yolu tutulur; dosya yoksa proje yine açılır ama denetim "denetlenemedi" der ve komut satırı 1 döner.
@@ -89,6 +106,7 @@ node dist-cli/devrelab.mjs --help
 | `calistir proje.md` | Senaryoyu koşar; başarısızsa çıkış kodu 1 |
 | `pcb proje.md --cikti kart` | Gerber, delik, malzeme listesi, GLB, STL |
 | `malzeme` · `guc` · `sistem` | Alışveriş toplamı · akım payları · çarpışma ve kablolar (`--cikti` ile `kablolar.csv` ve `aciklar.csv`) |
+| `sekil proje.md --cikti baski` | Çizilen gövdelerin ölçüsü, denetimi, STL ve 3MF dosyaları |
 | `goruntu proje.md --gorunum sistem --aci 35,25 --boyut 1920x1080` | Resim (Chrome ya da Edge gerekir) |
 | `parcalar --ara vana` · `rehber` | Parça ve pin adları · yapay zekâ rehberi |
 
@@ -119,6 +137,7 @@ Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://g
 - Mega'nın çift sıralı yan başlığında iç sıranın kabloları dış pinlerin üstünden geçer.
 - Mega, ESP32 DevKit ve NodeMCU'nun PCB pin aralıkları üreticiye göre değişir; üretimden önce elindeki kartla ölç.
 - Sistem denetimi parçaları kutu, kabloları düz parçalar olarak ele alır; esneme ve üretim payı hesaba katılmaz. Çarpışma sayılması için 0,15 mm'den fazla iç içe geçme gerekir. STEP dosyası açılmaz, CAD programından STL ya da GLB al. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
+- Çizilen gövdede kenar yuvarlama kutu, silindir, altıgen ve içe girintisi olmayan çizimlerde yapılır; birleşen iki şeklin arasındaki kenar yuvarlanamaz, vida dişi açılmaz. STEP olarak dışa aktarılmaz. Vida ve soket ölçüleri standart değerlerdir; yazıcının payına göre bir deneme parçası bas.
 - Güç hesabındaki akımlar tipik değerlerdir; motorların kalkış akımı modele göre değişir.
 - `tests/gerber.test.ts` üretilen Gerber dosyalarını devreyle ayrıca karşılaştırır (kısa devre ve kopukluk). Yine de Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
 

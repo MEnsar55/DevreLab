@@ -451,6 +451,29 @@ Every STL comes with its own origin. Put a body in place with `position=x,y,z` a
 
  Place only wired parts; the others sit on the board.
 
+## Drawing a body (optional)
+
+Without an STL file, build the body yourself: write one `shape <name>` block per body. Lines are applied in order; a line starting with `-` cuts, `&` keeps only the common part.
+
+```shape case
+w = 80
+d = 60
+wall = 2
+box w,d,30 round=4 wall=wall open=top
+post M3 height=5 @ 0,0,wall repeat=2x2 spacing=w-16,d-16
+window usb-c face=left @ 0,-4
+hole 8 face=front @ 20,0
+vent 30,10 face=back type=slots
+- text "Project" size=7 height=0.6 face=front @ -10,0
+```
+
+- Shapes: `box w,d,h` `cylinder dia,h` `cone bottom,top,h` `sphere dia` `tube outer,inner,h` `ring dia,thickness` `hexagon size,h` `wedge w,d,h` `polygon x,y;x,y;… height=5` `revolve x,z;x,z;…` `text "words" size=8 height=1` `gear teeth,module,h bore=5` `post M3 height=6` `shape name` `file x.stl`.
+- These cut by themselves: `hole dia` or `hole M3 head=countersink` (cylinder, countersink, nut), `slot length,width`, `window w,h` or a socket name (usb-c, usb-b, micro-usb, hdmi, rj45, dc-jak), `vent w,h`. Without `depth=` only the first wall is cut; `depth=all` goes right through.
+- Position: `@ x,y,z` is the middle of the shape's base; the first box is centered on 0,0 with its base at z=0. With `face=top|bottom|front|back|right|left` the position is measured from the middle of that face, to the right and up as seen from outside.
+- Settings: `round=` upright corners, `edge=` top and bottom edges, `chamfer=`, `wall=` hollow, `open=top|bottom|both`, `rot=x,y,z`, `repeat=3x2 spacing=20,15`, `circle=6,40`, `mirror=x|y|xy`.
+- A lid that is printed separately is a separate block; with `use case` as its first line it uses the variables of the case. In the `system` block put it in place without a file: `body lid position=0,0,30`.
+- No spaces inside numbers: `w/2-3`. Keep walls at least 1.2 mm and leave 0.15–0.3 mm of play on every side of press-fit parts.
+
 ## Choosing materials (optional)
 
 ```materials
@@ -472,6 +495,7 @@ devrelab power project.md --en
 devrelab pcb project.md --out board --search 40
 devrelab system project.md --json --en
 devrelab system project.md --out arm --en
+devrelab shape project.md --out print --en
 devrelab image project.md --view system --angle 35,25 --size 1920x1080 --out arm.png
 devrelab parts --search valve --json --en
 ```

@@ -10,7 +10,7 @@ createRoot(document.getElementById('kok')!).render(<Kok />)
 if (import.meta.env.DEV) Object.assign(window, { devrelab: { getS, openDoc, kur, start, registry } })
 if (import.meta.env.PROD && !masaustu && !location.hash.startsWith('#goruntu=') && 'serviceWorker' in navigator) {
   // 3B, PCB ve dil bölümleri de ilk boş anda önbelleğe alınır, böylece internetsiz açılır
-  void navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(() => { void import('./ui/three/View3D'); void import('./ui/three/SistemView'); void import('jszip'); void import('./core/en.txt?raw') }, 4000)).catch(() => { })
+  void navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then(() => setTimeout(() => { void import('./ui/three/View3D'); void import('./ui/three/SistemView'); void import('./ui/three/isci').then(m => m.isit()); void import('jszip'); void import('./core/en.txt?raw') }, 4000)).catch(() => { })
 }
 void masaustu?.dinle(dosyadanAc)
 if (location.hash.startsWith('#goruntu=')) void import('./ui/goruntu').then(m => m.goruntuCek())

@@ -449,7 +449,30 @@ Birim mm ve derece, z yukarıdır. Konum parçanın tabanının ortasıdır ve b
 
 Her STL kendi sıfır noktasıyla gelir. Gövdeyi yerine `konum=x,y,z` ve `don=x,y,z` ile oturt: `govde ust dosya=ustkol.stl konum=150,0,35 don=0,90,0`. Bunlar bütün eklemler 0 iken sahnedeki yeridir; `merkez` ve `eksen` ise `govde=` ile yazılan gövdenin kendi eksenlerindedir. Mil ve yatak doğal olarak iç içedir; eksenin çevresinde denetlenmeyecek yarıçapı `muaf=6` ile yaz. Kablo yolu düz parçalardan oluşur: duvardan geçiyorsa `yol=` ile ara nokta ver.
 
- Yalnız kablolu parçaları yerleştir; diğerleri kartın üstünde durur.
+Yalnız kablolu parçaları yerleştir; diğerleri kartın üstünde durur.
+
+## Gövde çizimi (isteğe bağlı)
+
+STL dosyası yoksa gövdeyi kendin kur: her gövde için `sekil <ad>` bloğu yaz. Satırlar sırayla uygulanır; başına `-` konan satır oyar, `&` yalnız ortak kısmı bırakır.
+
+```sekil kutu
+en = 80
+boy = 60
+duvar = 2
+kutu en,boy,30 yuvarla=4 kalinlik=duvar acik=ust
+ayak M3 h=5 @ 0,0,duvar tekrar=2x2 ara=en-16,boy-16
+pencere usb-c yuz=sol @ 0,-4
+delik 8 yuz=on @ 20,0
+izgara 30,10 yuz=arka tur=cizgi
+- yazi "Projem" boy=7 h=0.6 yuz=on @ -10,0
+```
+
+- Şekiller: `kutu en,boy,yük` `silindir çap,yük` `koni altçap,üstçap,yük` `kure çap` `boru dış,iç,yük` `halka çap,kalınlık` `altigen ölçü,yük` `kama en,boy,yük` `cokgen x,y;x,y;… h=5` `cevir x,z;x,z;…` `yazi "metin" boy=8 h=1` `disli diş,modül,yük delik=5` `ayak M3 h=6` `sekil ad` `dosya x.stl`.
+- Kendiliğinden oyanlar: `delik çap` ya da `delik M3 kafa=havsa` (silindir, havsa, somun), `yarik uzunluk,genişlik`, `pencere en,yük` ya da soket adı (usb-c, usb-b, micro-usb, hdmi, rj45, dc-jak), `izgara en,yük`. `derin=` yazılmazsa yalnız ilk duvarı deler; `derin=hepsi` boydan boya deler.
+- Yer: `@ x,y,z` şeklin tabanının ortasıdır; ilk kutu 0,0 merkezli ve tabanı z=0'dır. `yuz=ust|alt|on|arka|sag|sol` yazılırsa yer, o yüzün ortasından dışarıdan bakarken sağa ve yukarı ölçülür.
+- Ayarlar: `yuvarla=` dik köşeler, `kenar=` üst ve alt kenarlar, `pah=`, `kalinlik=` içi boş, `acik=ust|alt|iki`, `don=x,y,z`, `tekrar=3x2 ara=20,15`, `cember=6,40`, `ayna=x|y|xy`.
+- Ayrı basılacak kapak ayrı bloktur; ilk satırına `kullan kutu` yazınca kutunun değişkenlerini kullanır. `sistem` bloğunda dosya yazmadan `govde kapak konum=0,0,30` ile yerine koy.
+- Sayıların içinde boşluk olmaz: `en/2-3`. Duvar en az 1,2 mm, geçmeli parçalarda her yanda 0,15–0,3 mm pay bırak.
 
 ## Malzeme seçimi (isteğe bağlı)
 
@@ -472,6 +495,7 @@ devrelab guc proje.md
 devrelab pcb proje.md --cikti kart --ara 40
 devrelab sistem proje.md --json
 devrelab sistem proje.md --cikti kol
+devrelab sekil proje.md --cikti baski
 devrelab goruntu proje.md --gorunum sistem --aci 35,25 --boyut 1920x1080 --cikti kol.png
 devrelab parcalar --ara vana --json
 ```

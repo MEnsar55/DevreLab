@@ -78,5 +78,10 @@
   "dosya": "16-robot-eklemi.md",
   "ad": "Robot Eklemi (3B gövde)",
   "aciklama": "Pompa, vanalar ve servo; kart ve parçalar 3B gövdenin içinde. Sistem sekmesini aç."
+ },
+ {
+  "dosya": "17-kutu.md",
+  "ad": "Kutulu Gece Lambası (3B baskı)",
+  "aciklama": "Karanlıkta yanan lamba; kutusu ve kapağı projede çizili, 3B yazıcıya hazır. Sistem sekmesini aç."
  }
 ]

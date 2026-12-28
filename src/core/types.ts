@@ -43,5 +43,5 @@ export interface Comp { id: string; type: string; props: Record<string, any>; li
 export interface End { c: string; p: string; fixed?: boolean }
 export interface Wire { a: End; b: End; color?: string; line: number }
 export type Sev = 'hata' | 'uyari' | 'bilgi'
-export interface Diag { sev: Sev; kod: string; msg: string; neden?: string; coz?: string; line?: number; src?: 'devre' | 'kod' | 'kart' | 'sim' | 'pcb' | 'senaryo' | 'sistem' | 'malzeme'; comps?: string[]; fix?: { ad: string; run: (src: string) => string }; t?: number }
+export interface Diag { sev: Sev; kod: string; msg: string; neden?: string; coz?: string; line?: number; src?: 'devre' | 'kod' | 'kart' | 'sim' | 'pcb' | 'senaryo' | 'sistem' | 'malzeme' | 'sekil'; /** Şekil iletisinin ait olduğu gövde */ govde?: string; comps?: string[]; fix?: { ad: string; run: (src: string) => string }; t?: number }
 export interface Circuit { comps: Comp[]; wires: Wire[]; diags: Diag[]; defs: Map<string, PartDef> }

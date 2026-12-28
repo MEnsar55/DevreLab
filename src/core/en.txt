@@ -1873,3 +1873,270 @@ Gövdeyi seç: yerini ve dönmesini değiştir ⇒ Select the body to change its
 Eklemler 0° iken sahnedeki yeri. Üstündeki parçalar onunla gelir. ⇒ Its place in the scene with the joints at 0°. The parts on it move with it.
 Eksenin çevresindeki bu bölge denetlenmez ⇒ This region around the axis is not checked
 Mil ve yatak: muaf tut ⇒ Shaft and bearing: exempt
+Projede sekil bloğu yok. ⇒ The project has no shape block.
+en çok {} g PLA ⇒ at most {} g PLA
+{} mm · {} cm³ · en çok {} g PLA ⇒ {} mm · {} cm³ · at most {} g PLA
+Çizilen gövdeleri kurar; --cikti ile her biri için STL ve 3MF yazar ⇒ (shape) Builds the drawn bodies; with --out writes an STL and a 3MF for each
+Her şekle ayrı ad ver: ```sekil kapak ⇒ Give each shape its own name: ```shape lid
+"{}" şekli iki kez yazılmış; ilki kullanıldı. ⇒ Shape "{}" is written twice; the first one was used.
+0,8 mm altındaki duvarlar 3B yazıcıda çıkmayabilir ya da kırılır. ⇒ Walls under 0.8 mm may not print or may break.
+Alanı büyüt ya da cap değerini küçült. ⇒ Make the area larger or the diameter value smaller.
+Borunun iç çapı dış çapından küçük olmalı. ⇒ The inner diameter of the tube must be smaller than the outer one.
+Bu harfler yazılamadı: {} ⇒ These letters could not be written: {}
+Yerlerine ? kondu. ⇒ They were replaced with ?.
+Bu satır gövdede bir şey değiştirmiyor. ⇒ This line changes nothing on the body.
+Bu satır hesaplanamadı ({}). ⇒ This line could not be computed ({}).
+Diş sayısı 6 ile 400 arasında olmalı. ⇒ The number of teeth must be between 6 and 400.
+Dosyayı CAD programında ya da bir STL onarma aracında onar. ⇒ Repair the file in a CAD program or an STL repair tool.
+Dosyayı projenin yanına koy ya da yeniden seç. ⇒ Put the file next to the project or choose it again.
+Duvar bu şekil için çok kalın; içi boşaltılamadı. ⇒ The wall is too thick for this shape; it could not be hollowed.
+Döndürme çiziminde x sıfırdan küçük olamaz. ⇒ In a revolve profile x cannot be below zero.
+Halkanın kalınlığı çapından küçük olmalı. ⇒ The ring's thickness must be smaller than its diameter.
+Havalandırma alanına delik sığmadı. ⇒ No opening fits in the vent area.
+Kenar sayısı 3 ile 60 arasında olmalı. ⇒ The number of sides must be between 3 and 60.
+Kenar yuvarlama ya da pah şeklin yarısından büyük olamaz. ⇒ Edge rounding or chamfer cannot be larger than half of the shape.
+Köşe yuvarlama bu çizim için çok büyük; uygulanmadı. ⇒ The corner rounding is too large for this drawing; it was not applied.
+Noktaları sırayla, çizgi kesişmeyecek biçimde yaz. ⇒ Write the points in order so that no lines cross.
+Oyma satırları gövdenin tamamını siliyor. ⇒ The cutting lines remove the whole body.
+Oyulacak bir gövde yok. ⇒ There is no body to cut.
+Pah yalnız içe girintisi olmayan çizimlerde yapılabiliyor. ⇒ A chamfer is only possible on drawings without inward corners.
+Parçalar: {} mm. Tek gövde olacaksa birbirine değdir. ⇒ Pieces: {} mm. If it should be one body, make them touch.
+Yazının çizgisi {} mm; yazıcıda çıkmayabilir. ⇒ The text stroke is {} mm; it may not print.
+Yerini denetle; şekil gövdeye değmiyor olabilir. ⇒ Check its position; the shape may not touch the body.
+"{}" şekli dolaylı olarak kendini içeriyor. ⇒ Shape "{}" indirectly contains itself.
+"{}" şeklinde hata var. ⇒ Shape "{}" has an error.
+boy ya da kalin değerini büyüt. ⇒ Increase the size or stroke value.
+cap ya da aralik değerini büyüt. ⇒ Increase the diameter or web value.
+kalinlik değerini küçült. ⇒ Make the wall value smaller.
+x eksene uzaklık, y yüksekliktir. ⇒ x is the distance from the axis, y is the height.
+yuvarla değerini küçült. ⇒ Make the round value smaller.
+yuz ve @ değerlerini denetle; yer yüzün ortasından ölçülür. ⇒ Check the face and @ values; the position is measured from the middle of the face.
+{} birbirine değmeyen {} parçadan oluşuyor. ⇒ {} consists of {} pieces that do not touch.
+{} gövdeye değmiyor. ⇒ {} does not touch the body.
+{} kapalı bir gövde değil; üstünde işlem yapılamıyor. ⇒ {} is not a closed body; it cannot be worked on.
+{} şekli boş. ⇒ Shape {} is empty.
+{}: en ince yer {} mm ({} noktasında). ⇒ {}: the thinnest place is {} mm (at {}).
+{}: geriye hiç katı kalmadı. ⇒ {}: nothing solid is left.
+{}: {} kopyanın {} tanesi gövdeye değmiyor. ⇒ {}: {3} of {2} copies do not touch the body.
+Çizgi kalınlığı harf boyundan küçük olmalı. ⇒ The stroke must be thinner than the letter size.
+Çizimin alanı sıfır. ⇒ The drawing has no area.
+Çizimin kenarları birbirini kesiyor. ⇒ The edges of the drawing cross each other.
+Çok fazla delik var. ⇒ There are too many openings.
+Ölçüleri denetle. ⇒ Check the dimensions.
+Önce kutu ya da silindir gibi bir şekil ekle. ⇒ First add a shape such as a box or a cylinder.
+Örnek: boru 20,14,30 ⇒ Example: tube 20,14,30
+Örnek: halka 40,6 ⇒ Example: ring 40,6
+Örnek: kutu 40,30,20 ⇒ Example: box 40,30,20
+Bazı parçaların ölçüsü tahmini; basmadan önce ölç. ⇒ Some part sizes are estimates; measure them before printing.
+Kartta vida deliği yok; köşelerine destek kondu. ⇒ The board has no screw holes; supports were placed under its corners.
+Karta göre kutu ⇒ Case for the board
+Parçaya göre kutu ⇒ Case for the part
+Kartın altında kalan boşluk ⇒ Space below the board
+Kartın çevresinde kalan boşluk ⇒ Space around the board
+Kartın altından en yüksek parçaya ⇒ From the underside of the board to the tallest part
+Kapağın kenarlardan boşluğu ⇒ Gap between the lid and the walls
+Kartın altı, duvarın ortasından ⇒ Underside of the board, from the middle of the wall
+Servonu ölç, gerekirse değiştir ⇒ Measure your servo and change these if needed
+Düz yüzlü 6 mm mil için ⇒ For a 6 mm D-shaft
+Boş kutu ⇒ Empty case
+L braket ⇒ L bracket
+Dişli ⇒ Gear
+Tekerlek ⇒ Wheel
+Potansiyometre düğmesi ⇒ Potentiometer knob
+Servo yuvası (SG90) ⇒ Servo mount (SG90)
+Yuvarlak kutu ⇒ Round case
+İsimlik ⇒ Name plate
+Kutu ⇒ Box
+Silindir ⇒ Cylinder
+Koni ⇒ Cone
+Küre ⇒ Sphere
+Boru ⇒ Tube
+Halka ⇒ Ring
+Altıgen ⇒ Hexagon
+Kama ⇒ Wedge
+Döndürme ⇒ Revolve
+Delik ⇒ Hole
+Yarık ⇒ Slot
+Pencere ⇒ Window
+Havalandırma ⇒ Vent
+Vida ayağı ⇒ Screw post
+Başka şekil ⇒ Other shape
+STL dosyası ⇒ STL file
+Yükseklik ⇒ Height
+Alt çap ⇒ Bottom Ø
+Üst çap ⇒ Top Ø
+Dış çap ⇒ Outer Ø
+İç çap ⇒ Inner Ø
+Kalınlık ⇒ Thickness
+Karşılıklı yüz ⇒ Across flats
+Diş sayısı ⇒ Teeth
+Modül ⇒ Module
+Vida ⇒ Screw
+Köşe yuvarlama ⇒ Corner radius
+Dik köşelerin yarıçapı ⇒ Radius of the upright corners
+Kenar yuvarlama ⇒ Edge radius
+Üst ve alt kenarların yarıçapı; yalnız üst için 3,0 yaz ⇒ Radius of the top and bottom edges; write 3,0 for the top only
+Pah ⇒ Chamfer
+Kenarı 45° kırpar; yalnız üst için 1,0 yaz ⇒ Cuts the edge at 45°; write 1,0 for the top only
+İçi boş: duvar ⇒ Hollow: wall
+Yazılırsa içi boşalır; duvar kalınlığı ⇒ If given, the shape is hollow; this is the wall thickness
+Açık yüzü ⇒ Open side
+İçi boş şeklin açık tarafı ⇒ The open side of a hollow shape
+Üst ölçü ⇒ Top size
+Daralan şekil için üstteki en,boy ⇒ Width,depth at the top of a tapering shape
+Kenar sayısı ⇒ Sides
+3 üçgen, 6 altıgen, 8 sekizgen ⇒ 3 triangle, 6 hexagon, 8 octagon
+Kalınlık ya da yükseklik ⇒ Thickness or height
+Döndürme açısı ⇒ Revolve angle
+Harf boyu ⇒ Letter size
+Büyük harfin yüksekliği ⇒ Height of a capital letter
+Çizgi kalınlığı ⇒ Stroke
+0,8 mm altı yazıcıda çıkmayabilir ⇒ May not print below 0.8 mm
+Hiza ⇒ Align
+Yazının duracağı yer ⇒ Where the text sits
+Mil deliği ⇒ Shaft hole
+Ortadaki deliğin çapı ⇒ Diameter of the hole in the middle
+Diş boşluğu ⇒ Backlash
+Eş dişliyle arasında kalacak boşluk ⇒ Gap left to the mating gear
+Derinlik ⇒ Depth
+Boş: ilk duvarı deler. hepsi: gövdeyi boydan boya deler ⇒ Empty: goes through the first wall. all: goes through the whole body
+Vida başı yuvası ⇒ Head recess
+Vida başı ya da somun için yuva ⇒ Recess for a screw head or a nut
+Tür ⇒ Type
+Delik ölçüsü ⇒ Opening size
+Bir deliğin ya da çizginin genişliği ⇒ Width of one opening or slot
+Kalan et ⇒ Web
+Delikler arasında kalan kalınlık ⇒ Material left between the openings
+Ayağın dış çapı ⇒ Outer diameter of the post
+Birim ⇒ Unit
+Dosyanın birimi ⇒ Unit of the file
+Yer bu yüzün ortasından ölçülür ⇒ The position is measured from the middle of this face
+Dönme ⇒ Rotation
+x,y,z açıları ⇒ x,y,z angles
+Tekrar ⇒ Repeat
+3x2: üç sütun, iki satır; ortası @ noktasıdır ⇒ 3x2: three columns, two rows; the middle is at the @ point
+Aralık ⇒ Spacing
+Tekrarların merkezleri arası: 20,15 ⇒ Between the centres of the copies: 20,15
+Çembere diz ⇒ Around a circle
+adet,çap ⇒ count,diameter
+Aynala ⇒ Mirror
+Eşini karşı tarafa koyar ⇒ Puts a twin on the opposite side
+Satır yokmuş gibi davranır ⇒ Acts as if the line were not there
+Başka bir değişken adı seç. ⇒ Choose another variable name.
+Fazla sayı var: "{}" ⇒ Too many numbers: "{}"
+Kenar yuvarlama ile pah birlikte olmaz; pah kullanıldı. ⇒ Edge rounding and chamfer cannot be used together; the chamfer was used.
+Nokta x,y biçiminde olmalı: "{}" ⇒ A point must be written as x,y: "{}"
+Parantez kapanmamış: "{}" ⇒ Parenthesis not closed: "{}"
+Sayı anlaşılamadı: "{}" ⇒ Number not understood: "{}"
+Sayı eksik. ⇒ A number is missing.
+Sayının içinde boşluk var. ⇒ There is a space inside a number.
+Sıfıra bölünüyor. ⇒ Division by zero.
+Tekrar sayısı uygun değil: "{}" ⇒ This repeat count does not work: "{}"
+Yer x,y ya da x,y,z biçiminde olmalı. ⇒ A position must be x,y or x,y,z.
+"{}" adı kullanılamaz. ⇒ The name "{}" cannot be used.
+"{}" adında bir değişken yok. ⇒ There is no variable named "{}".
+"{}" adında bir şekil yok. ⇒ There is no shape named "{}".
+"{}" diye bir şekil yok. ⇒ There is no shape type "{}".
+"{}" sıfırdan küçük olamaz. ⇒ "{}" cannot be below zero.
+"{}" sıfırdan büyük olmalı. ⇒ "{}" must be greater than zero.
+{} için {} ölçü gerekir: {}. ⇒ {} needs {} dimensions: {}.
+{} satırı eksik. ⇒ The {} line is incomplete.
+{} vidası bilinmiyor. ⇒ Screw {} is unknown.
+Vidalar: {} ⇒ Screws: {}
+Çember anlaşılamadı: "{}" ⇒ Circle not understood: "{}"
+Çizim için en az 3 nokta gerekir. ⇒ A drawing needs at least 3 points.
+Ölçü çok büyük; birim mm. ⇒ The dimension is very large; the unit is mm.
+Ölçüler sıfırdan büyük olmalı. ⇒ Dimensions must be greater than zero.
+Önce o ada bir sekil bloğu yaz. ⇒ First write a shape block with that name.
+Örnek: @ 10,0,5 ⇒ Example: @ 10,0,5
+Örnek: cember=6,40 ⇒ Example: circle=6,40
+Örnek: duvar = 2 ⇒ Example: wall = 2
+Örnek: tekrar=3x2 ara=20,15 ⇒ Example: repeat=3x2 spacing=20,15
+Örnek: {} ⇒ Example: {}
+İşlemi boşluksuz yaz: en/2+3 ⇒ Write the expression without spaces: w/2+3
+Şekiller: {} ⇒ Shapes: {}
+{} gövdesinin dosyası ya da şekli yok. ⇒ Body {} has no file and no shape.
+Örnek: govde kol dosya=onkol.stl birim=mm. Kendin çizmek için aynı ada bir sekil bloğu yaz. ⇒ Example: body arm file=arm.stl unit=mm. To draw it yourself, write a shape block with the same name.
+Şekil ⇒ Shape
+{} nokta ⇒ {} points
+Ekle ⇒ Add
+Oy ⇒ Cut
+Ortak ⇒ Intersect
+Bağla ve süsle ⇒ Join and decorate
+3B yazıcıda destek isteyebilecek yerleri kırmızı gösterir ⇒ Shows in red the places that may need supports on a 3D printer
+3MF (birimi belli, önerilen) ⇒ 3MF (unit included, recommended)
+STL (mm) ⇒ STL (mm)
+Adımlar ⇒ Steps
+Baskı ⇒ Print
+Baskıya hazır ⇒ Ready to print
+Boş ⇒ Empty
+Delik çapı ⇒ Hole Ø
+Destek gerekebilir: {} cm² sarkan yüzey ⇒ May need supports: {} cm² of overhang
+Destek gerekmiyor ⇒ No supports needed
+Doğrudan vida ⇒ Screw into plastic
+Isıl somun ⇒ Heat-set insert
+Geçici olarak kapat ⇒ Turn off for now
+Gövdenin içindeki kart ve parçaları soluk gösterir ⇒ Shows the board and parts inside the body faintly
+Silindir baş ⇒ Socket head
+Havşa baş ⇒ Countersunk
+Somun ⇒ Nut
+Hayır ⇒ No
+Evet ⇒ Yes
+Ön ⇒ Front
+Arka ⇒ Back
+Sağ ⇒ Right
+Sol ⇒ Left
+Orta ⇒ Center
+Petek ⇒ Honeycomb
+Yuvarlak ⇒ Round
+Çizgi ⇒ Slots
+Sağ–sol ⇒ Left–right
+Ön–arka ⇒ Front–back
+İkisi de ⇒ Both
+Hesaplanamadı: ⇒ Could not compute:
+Koyacağın yere tıkla · Enter: ortaya koy · Esc: vazgeç ⇒ Click where it should go · Enter: place at the center · Esc: cancel
+Köşelere tıkla. İlk noktaya tıkla ya da Enter: bitir · Backspace: son noktayı sil · Esc: vazgeç ⇒ Click the corners. Click the first point or Enter: finish · Backspace: remove the last point · Esc: cancel
+Köşeleri sürükle; yeni köşe için kenara çift tıkla. ⇒ Drag the corners; double-click an edge for a new corner.
+Noktalar: eksene uzaklık, yükseklik. Metinden düzenlenir. ⇒ Points: distance from the axis, height. Edit them in the text.
+Oymak için gövdenin bir yüzüne tıkla ⇒ Click a face of the body to cut
+Oyulacak yüze tıkla · Enter: üst yüzün ortası · Esc: vazgeç ⇒ Click the face to cut · Enter: middle of the top face · Esc: cancel
+Serbest çap ⇒ Any diameter
+Serbest ölçü ⇒ Any size
+Soket ⇒ Socket
+Sona al: daha sonra uygulansın ⇒ Move down: apply later
+Öne al: daha önce uygulansın ⇒ Move up: apply earlier
+Taşı (G) ⇒ Move (G)
+Vida türü ⇒ Screw type
+Yalnız bu şeklin içinde kalan kısım kalır ⇒ Only the part inside this shape remains
+Yukarıdan bir şekil seçerek başla. ⇒ Start by picking a shape above.
+Çizime başlayacağın yere tıkla: tabla ya da gövdenin bir yüzü ⇒ Click where the drawing should start: the bed or a face of the body
+Çoğaltma ve aynalama ⇒ Copies and mirroring
+Bitir ⇒ Finish
+Ölçüler ⇒ Dimensions
+İçindekiler ⇒ Contents
+‹ Sisteme dön ⇒ ‹ Back to system
+ilk duvar ⇒ first wall
+Boşluk ⇒ Gap
+Duvar ⇒ Wall
+Kapak ⇒ Lid
+Geçmeli ⇒ Press-fit
+Hatayı göster ⇒ Show the error
+Karta göre kutu yap ⇒ Make a case for the board
+Parçaya göre kutu yap ⇒ Make a case for the part
+Kutu hazır. Ölçülerini kalem düğmesinden değiştirebilirsin. ⇒ The case is ready. Change its dimensions with the pencil button.
+Kutuyu kendin çizmeden hazırla ⇒ Get a case without drawing it
+Vidalı (M3) ⇒ Screwed (M3)
+Ya da birinden başla: ⇒ Or start from one of these:
+Yeni gövde çiz ⇒ Draw a new body
+Yeni gövde ⇒ New body
+{} şekli kurulamadı. ⇒ Shape {} could not be built.
+İçine girecek ⇒ What goes inside
+Şekli düzenle ⇒ Edit the shape
+Şekli düzenle: hatalı satır orada yazar. ⇒ Edit the shape: it shows which line is wrong.
+Şekil boş ⇒ The shape is empty
+En (X) ⇒ Width (X)
+Boy (Y) ⇒ Depth (Y)
+Yükseklik (Z) ⇒ Height (Z)
+Uzunluk ⇒ Length
+Hangi yüz ⇒ Face
+Vida geçişi ⇒ Clearance hole

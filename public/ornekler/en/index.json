@@ -78,5 +78,10 @@
   "dosya": "16-robot-eklemi.md",
   "ad": "Robot Joint (3D body)",
   "aciklama": "Pump, valves and servo; board and parts inside a 3D body. Open the System tab."
+ },
+ {
+  "dosya": "17-kutu.md",
+  "ad": "Night Light in a Case (3D print)",
+  "aciklama": "A lamp that turns on in the dark; its case and lid are drawn in the project, ready to print. Open the System tab."
  }
 ]

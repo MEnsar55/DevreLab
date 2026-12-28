@@ -119,8 +119,8 @@ export function parseCircuit(src: string, reg: Registry = registry, customs: Par
 }
 
 /** Proje dosyası: insan ve yapay zekânın okuyabildiği tek bir .md */
-export interface Doc { devre: string; kod: Record<string, string>; kartlar: string[]; yerlesim: string; senaryo: string; baslik: string; aciklama: string; pcb: string; /** 3B yerleşim */ sistem: string; /** Satın alma seçimleri */ malzeme: string; /** Tanınmayan bloklar: ilk satır blok başlığı, gerisi içeriği. Aynen geri yazılır */ diger: string[]; /** Açık belgenin kimliği: geri almada da doğru dosyaya kaydedilsin diye belgeyle taşınır */ no?: number }
-export const emptyDoc = (): Doc => ({ devre: '', kod: { '': '' }, kartlar: [], yerlesim: '', senaryo: '', baslik: t('Yeni Proje'), aciklama: '', pcb: '', sistem: '', malzeme: '', diger: [] })
+export interface Doc { devre: string; kod: Record<string, string>; kartlar: string[]; yerlesim: string; senaryo: string; baslik: string; aciklama: string; pcb: string; /** 3B yerleşim */ sistem: string; /** Projede çizilen gövdeler: ad ve satırlar */ sekil: Record<string, string>; /** Satın alma seçimleri */ malzeme: string; /** Tanınmayan bloklar: ilk satır blok başlığı, gerisi içeriği. Aynen geri yazılır */ diger: string[]; /** Açık belgenin kimliği: geri almada da doğru dosyaya kaydedilsin diye belgeyle taşınır */ no?: number }
+export const emptyDoc = (): Doc => ({ devre: '', kod: { '': '' }, kartlar: [], yerlesim: '', senaryo: '', baslik: t('Yeni Proje'), aciklama: '', pcb: '', sistem: '', sekil: {}, malzeme: '', diger: [] })
 export function parseDoc(md: string): { doc: Doc; diags: Diag[] } {
   md = md.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n')
   const doc = emptyDoc(), diags: Diag[] = [], bs = blocks(md); doc.kod = {}
@@ -134,9 +134,12 @@ export function parseDoc(md: string): { doc: Doc; diags: Diag[] } {
     else if (b.lang === 'senaryo') doc.senaryo += (doc.senaryo ? '\n' : '') + body
     else if (b.lang === 'pcb') doc.pcb = body
     else if (b.lang === 'sistem') doc.sistem += (doc.sistem ? '\n' : '') + body
+    else if (b.lang === 'sekil') { const k = b.info.trim().split(/\s+/)[1] || 'govde'; if (doc.sekil[k] !== undefined) { doc.diger.push(b.info + '\n' + b.body); diags.push({ sev: 'uyari', kod: 'COK_SEKIL', msg: `"${k}" şekli iki kez yazılmış; ilki kullanıldı.`, coz: 'Her şekle ayrı ad ver: ```sekil kapak', src: 'sekil', govde: k }) } else doc.sekil[k] = body }
     else if (b.lang === 'malzeme') doc.malzeme += (doc.malzeme ? '\n' : '') + body
     else doc.diger.push(b.info + '\n' + b.body)
   }
+  // çizilen her gövde sahnede de görünür
+  for (const k of Object.keys(doc.sekil)) if (!new RegExp(`^\\s*(?:govde|gövde|body)\\s+${k}(?=\\s|$)|\\s(?:sekil|şekil|shape)=${k}(?=\\s|$)`, 'imu').test(doc.sistem) && !Object.entries(doc.sekil).some(([a, s]) => a !== k && new RegExp(`^\\s*(?:[-+&]\\s*)?(?:sekil|shape)\\s+"?${k}"?(?=\\s|$)`, 'im').test(s))) doc.sistem += (doc.sistem ? '\n' : '') + `${dil.en ? 'body' : 'govde'} ${k}`
   const open = (md.match(/^```/gm) || []).length; if (open % 2) diags.push({ sev: 'hata', kod: 'BLOK', msg: 'Kapatılmamış bir ``` bloğu var.', coz: 'Her bloğu tek başına ``` satırıyla kapat.', src: 'devre' })
   if (!bs.some(b => b.lang === 'devre')) {
     if (!bs.length && (baglantiVar(md) || /^\s*[\w-]+\s*=/m.test(md))) doc.devre = md.trim()
@@ -144,12 +147,12 @@ export function parseDoc(md: string): { doc: Doc; diags: Diag[] } {
   }
   doc.baslik = md.match(/^#\s+(.+)$/m)?.[1].trim() || t('Adsız Proje')
   let txt = md; for (const b of [...bs].reverse()) txt = txt.slice(0, b.index) + txt.slice(b.index + b.len)
-  doc.aciklama = (bs.length ? txt : '').replace(/^#\s+.+$/m, '').replace(/^## (Devre|Kod|Özel kartlar|Senaryo|Yerleşim|Sistem|Malzeme|Circuit|Code|Custom boards|Test|Layout|System|Materials)\s*$/gm, '').replace(/\n{3,}/g, '\n\n').trim()
+  doc.aciklama = (bs.length ? txt : '').replace(/^#\s+.+$/m, '').replace(/^## (Devre|Kod|Özel kartlar|Senaryo|Yerleşim|Sistem|Gövdeler|Malzeme|Circuit|Code|Custom boards|Test|Layout|System|Bodies|Materials)\s*$/gm, '').replace(/\n{3,}/g, '\n\n').trim()
   if (!Object.keys(doc.kod).length) doc.kod[''] = ''
   return { doc, diags }
 }
 export function writeDoc(d: Doc): string {
-  const B = (s: string) => dil.en ? blokEn(s) : s, H = (s: string) => `## ${t(s)}\n\n`, f = (l: string, b: string) => '```' + B(l) + '\n' + b.replace(/\n+$/, '') + '\n```\n'
+  const B = (s: string) => dil.en ? s.replace(/^\S+/, blokEn) : s, H = (s: string) => `## ${t(s)}\n\n`, f = (l: string, b: string) => '```' + B(l) + '\n' + b.replace(/\n+$/, '') + '\n```\n'
   let o = `# ${d.baslik}\n\n` + (d.aciklama ? d.aciklama + '\n\n' : '')
   if (d.kartlar.length) o += H('Özel kartlar') + d.kartlar.map(k => { const i = k.indexOf('\n'); return f(k.slice(0, i), k.slice(i + 1)) }).join('\n') + '\n'
   o += H('Devre') + f('devre', d.devre)
@@ -157,6 +160,7 @@ export function writeDoc(d: Doc): string {
   if (d.senaryo.trim()) o += '\n' + H('Senaryo') + f('senaryo', d.senaryo)
   if (d.yerlesim.trim() || d.pcb.trim()) o += '\n' + H('Yerleşim') + (d.yerlesim.trim() ? f('yerlesim', d.yerlesim) : '') + (d.pcb.trim() ? f('pcb', d.pcb) : '')
   if (d.sistem.trim()) o += '\n' + H('Sistem') + f('sistem', d.sistem)
+  if (Object.keys(d.sekil).length) o += '\n' + H('Gövdeler') + Object.entries(d.sekil).map(([k, v]) => f('sekil ' + k, v)).join('\n')
   if (d.malzeme.trim()) o += '\n' + H('Malzeme') + f('malzeme', d.malzeme)
   for (const k of d.diger) { const i = k.indexOf('\n'); o += '\n```' + k.slice(0, i) + '\n' + k.slice(i + 1) + '```\n' }
   return o

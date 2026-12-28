@@ -27,7 +27,7 @@ export const sozTr = (s: string) => ters.get(s) ?? s
 export const belirtec = (s: string) => s.replace(/[\p{L}][\p{L}\d-]*[+-]?/gu, x => /^(ust|alt)[+-]?$/.test(x) ? x.replace('ust', 'top').replace('alt', 'bottom') : SOZ.get(x) ?? TIP.get(x)?.split('/')[0] ?? x)
 /** Kart ve parça tanımı anahtarları */
 export const ANAHTAR: Record<string, string> = Object.fromEntries('name=ad description=aciklama alias=takma category=kategori color=renk left=sol right=sag top=ust bottom=alt slider=surgu output=cikis load=yuk shape=sekil constants=sabit wireless=kablosuz ledinverted=ledters width=genislik height=yukseklik size=olcu weight=agirlik voltage=gerilim connection=baglanti holes=delikler sockets=soketler'.split(' ').map(x => x.split('=')))
-export const BLOK: Record<string, string> = { circuit: 'devre', test: 'senaryo', board: 'kart', part: 'parca', layout: 'yerlesim', system: 'sistem', materials: 'malzeme' }
+export const BLOK: Record<string, string> = { circuit: 'devre', test: 'senaryo', board: 'kart', part: 'parca', layout: 'yerlesim', system: 'sistem', materials: 'malzeme', shape: 'sekil' }
 const BLOKEN: Record<string, string> = Object.fromEntries(Object.entries(BLOK).map(([a, b]) => [b, a]))
 export const blokEn = (b: string) => BLOKEN[b] ?? b
 const DURUM = cift('on=yanıyor lit=yanıyor off=sönük beeping=ötüyor sounding=ötüyor silent=sessiz spinning=dönüyor stopped=duruyor engaged=çekili released=bırakılmış open=açık closed=kapalı'), NICE = cift('angle=açı current=akım voltage=gerilim speed=devir')
