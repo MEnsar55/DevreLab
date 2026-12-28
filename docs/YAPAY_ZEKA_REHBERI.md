@@ -435,7 +435,7 @@ Güç yolları hattın akımına göre kendiliğinden kalınlaşır, 0,8 A üst�
 
 ## 3B yerleşim (isteğe bağlı)
 
-Kart ve parçalar bir 3B gövdenin içine konacaksa `sistem` bloğu yaz; gövde dosyası (STL, GLB) projenin yanında durur.
+Kart ve parçalar bir 3B gövdenin içine konacaksa `sistem` bloğu yaz; gövde dosyası (STEP, STL, GLB) projenin yanında durur.
 
 ```sistem
 govde kol dosya=onkol.stl birim=mm saydam=0.4
@@ -449,7 +449,7 @@ ayar bosluk=0 isi=3 pay=10
 
 Birim mm ve derece, z yukarıdır. Konum parçanın tabanının ortasıdır ve bağlı olduğu gövdeye göredir; `don` önce x, sonra y, sonra z ekseninde döndürür. `pcb` kartın kendisidir. Eklemde `bagli` gövde, açı 0 iken durduğu yerde çizilmiş olmalıdır. Sökülen kapağa `kapak=evet` yaz.
 
-Her STL kendi sıfır noktasıyla gelir. Gövdeyi yerine `konum=x,y,z` ve `don=x,y,z` ile oturt: `govde ust dosya=ustkol.stl konum=150,0,35 don=0,90,0`. Bunlar bütün eklemler 0 iken sahnedeki yeridir; `merkez` ve `eksen` ise `govde=` ile yazılan gövdenin kendi eksenlerindedir. Mil ve yatak doğal olarak iç içedir; eksenin çevresinde denetlenmeyecek yarıçapı `muaf=6` ile yaz. Kablo yolu düz parçalardan oluşur: duvardan geçiyorsa `yol=` ile ara nokta ver.
+STEP dosyasının birimi içindedir, `birim=` yazma; montajdan tek parça almak için `govde kol dosya=robot.step parca="On kol"`. Her dosya kendi sıfır noktasıyla gelir. Gövdeyi yerine `konum=x,y,z` ve `don=x,y,z` ile oturt: `govde ust dosya=ustkol.stl konum=150,0,35 don=0,90,0`. Bunlar bütün eklemler 0 iken sahnedeki yeridir; `merkez` ve `eksen` ise `govde=` ile yazılan gövdenin kendi eksenlerindedir. Mil ve yatak doğal olarak iç içedir; eksenin çevresinde denetlenmeyecek yarıçapı `muaf=6` ile yaz. Kablo yolu düz parçalardan oluşur: duvardan geçiyorsa `yol=` ile ara nokta ver.
 
 Yalnız kablolu parçaları yerleştir; diğerleri kartın üstünde durur.
 

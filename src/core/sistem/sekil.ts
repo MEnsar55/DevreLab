@@ -40,7 +40,7 @@ export const TURLER: Record<string, Tanim> = {
   izgara: { ad: 'Havalandırma', ornek: 'izgara 30,20 yuz=ust', boy: ['En', 'Yükseklik'], kes: true, ayar: ['tur', 'cap', 'aralik', 'derin'], grup: 'oyma' },
   ayak: { ad: 'Vida ayağı', ornek: 'ayak M3 h=6', boy: ['Vida'], ayar: ['h', 'dis', 'tur', 'derin', 'dip'], grup: 'baglanti' },
   sekil: { ad: 'Başka şekil', ornek: 'sekil kapak @ 0,0,20', boy: [], ayar: ['dip'], grup: 'ozel' },
-  dosya: { ad: 'STL dosyası', ornek: 'dosya onkol.stl', boy: [], ayar: ['birim', 'dip'], grup: 'ozel' }
+  dosya: { ad: '3B dosya (STL, STEP)', ornek: 'dosya onkol.stl', boy: [], ayar: ['birim', 'dip'], grup: 'ozel' }
 }
 const ORTAK = ['yuz', 'don', 'tekrar', 'ara', 'cember', 'ayna', 'gizli']
 /** Ayar açıklamaları ve düzenleyicide gösterilecek adları */

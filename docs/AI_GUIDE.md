@@ -435,7 +435,7 @@ Power traces get wider by themselves according to the current, and nets above 0.
 
 ## 3D placement (optional)
 
-If the board and parts go inside a 3D body, write a `system` block; the body file (STL, GLB) sits next to the project.
+If the board and parts go inside a 3D body, write a `system` block; the body file (STEP, STL, GLB) sits next to the project.
 
 ```system
 body arm file=forearm.stl unit=mm opacity=0.4
@@ -449,7 +449,7 @@ setting clearance=0 heat=3 slack=10
 
 Units are mm and degrees, z is up. A position is the centre of the part's base, relative to its body; `rot` turns about x, then y, then z. `pcb` is the board itself. A joint's `child` body must be drawn where it sits at angle 0. Write `lid=yes` on a cover that comes off.
 
-Every STL comes with its own origin. Put a body in place with `position=x,y,z` and `rot=x,y,z`: `body upper file=upperarm.stl position=150,0,35 rot=0,90,0`. That is its place in the scene with all joints at 0; `center` and `axis` are in the own axes of the body named by `body=`. A shaft and its bearing overlap by nature; give the radius around the axis that is not checked with `exempt=6`. A cable path is made of straight pieces: if it passes through a wall, add a waypoint with `path=`.
+A STEP file carries its own unit, do not write `unit=`; to take a single part of an assembly: `body arm file=robot.step part="Forearm"`. Every file comes with its own origin. Put a body in place with `position=x,y,z` and `rot=x,y,z`: `body upper file=upperarm.stl position=150,0,35 rot=0,90,0`. That is its place in the scene with all joints at 0; `center` and `axis` are in the own axes of the body named by `body=`. A shaft and its bearing overlap by nature; give the radius around the axis that is not checked with `exempt=6`. A cable path is made of straight pieces: if it passes through a wall, add a waypoint with `path=`.
 
  Place only wired parts; the others sit on the board.
 

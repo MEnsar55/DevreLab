@@ -68,7 +68,7 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 | PCB | Otomatik yerleşim ve yol, hattın akımına göre yol genişliği, daha iyi yerleşim arama, elle çizim (canlı kural denetimiyle), SMD, toprak ve güç alanları, yazı, montaj deliği; siparişten önce baskı denetimi, akım ve ısı haritası; Gerber X2, delik, malzeme ve dizgi listesi, evde baskı |
 | Breadboard | Devrenin breadboard'a kurulmuş hâli: hangi bacak hangi deliğe, hangi kablo nereden nereye; adım adım kurulum, gereken kablolar, simülasyonla canlı. Parçalar gerçek boyundadır; `@` ile kendin dizdiysen dizilimin korunur |
 | 3B | Devre, breadboard ve PCB, simülasyonla birlikte canlı; **Taşı** ile parçaları ve kabloları fareyle yerleştirme; kart GLB ve STL olarak dışa aktarılır |
-| Sistem | Kartı, motorları ve algılayıcıları kendi 3B gövdenin (STL, GLB) içine yerleştirme ve gerçek görünüşüyle görme; dağıtılmış görünüm, adım adım montaj, baskı tablası; gövde–gövde ve parça–gövde çarpışması eklemin bütün aralığında, başladığı açıyla; kapalı soket, ulaşılmayan vida, sıcak parça ve duvardan geçen kablo denetimi; kablo boyu, kesiti, kesim listesi, açı–boşluk tablosu |
+| Sistem | Kartı, motorları ve algılayıcıları kendi 3B gövdenin (STEP, STL, GLB) içine yerleştirme ve gerçek görünüşüyle görme; dağıtılmış görünüm, adım adım montaj, baskı tablası; gövde–gövde ve parça–gövde çarpışması eklemin bütün aralığında, başladığı açıyla; kapalı soket, ulaşılmayan vida, sıcak parça ve duvardan geçen kablo denetimi; kablo boyu, kesiti, kesim listesi, açı–boşluk tablosu |
 | Güç | Her besleme hattının ortalama ve en yüksek akımı, kaynağın payı, pil süresi, gereken PCB yolu |
 | Malzeme | Alınacak ürün, mağaza, TL fiyat, elindekiler, muadiller ve toplam; CSV olarak iner |
 
@@ -93,7 +93,7 @@ STL dosyan yoksa gövdeyi DevreLab'da çiz: **Sistem → Yeni gövde çiz**.
 - **Zor işler hazır:** vida dişi (dış ve iç), geçmeli kapak tırnağı, yol boyunca boru ve kulp, biçim değiştiren geçiş, birleşen kenarları yuvarlama, köşe başına yarıçap, dişli. Vidalı kavanoz, tırnaklı kutu, fan adaptörü gibi hazır gövdeler kapağıyla gelir.
 - **Kısayollar:** G taşı, R döndür, ok tuşları 1 mm (Shift ile 0,1), Ctrl+D çoğalt, Delete sil, M ölç, Esc vazgeç. Tutamaçta Shift ince ayar, Alt iki yana büyütür.
 - **Ölçüler birbirine bağlanabilir:** `duvar = 2` yazıp her yerde `duvar` kullan; `kullan kutu` satırı kapağa kutunun ölçülerini verir.
-- **Baskı:** 3MF, STL ya da CAD programları için STEP olarak alınır; STEP'te düz yüzler tek parça, delik ve miller gerçek silindirdir. Gövde her zaman kapalıdır; ince duvar, ayrı parça, boşa giden delik ve destek isteyen yüzeyler gösterilir. **Baskı tablası** gövdeleri en az destek isteyecek yönde yazıcının tablasına dizer, yaklaşık filamenti söyler.
+- **Baskı ve CAD:** 3MF, STL ya da CAD programları için STEP olarak alınır. STEP'te düzlem, silindir, koni, küre ve kavisler gerçek yüzeydir, delikler yazdığın çaptadır; dosya yazıldıktan sonra geri okunup hacmi karşılaştırılır, tutmazsa daha sade yüzlerle yeniden yazılır. Gövde her zaman kapalıdır; ince duvar, ayrı parça, boşa giden delik ve destek isteyen yüzeyler gösterilir. **Baskı tablası** gövdeleri en az destek isteyecek yönde yazıcının tablasına dizer, yaklaşık filamenti söyler.
 - **Montaj:** parçaların hangi sırayla, kaç vidayla takılacağını adım adım gösterir; **Dağıt** her şeyi ayırıp içini gösterir. Hazır örnek: **Kutulu Mesafe Ölçer**.
 
 ```sekil kutu
@@ -107,7 +107,9 @@ pencere usb-c yuz=sol
 
 **Sistem** sekmesinde gövde dosyanı aç, parçaları fareyle taşı ya da `sistem` bloğuna yaz; ikisi aynı metni değiştirir. Hazır örnek: **Robot Eklemi (3B gövde)**. Gövde dosyası projenin içine yazılmaz, yalnız yolu tutulur; dosya yoksa proje yine açılır ama denetim "denetlenemedi" der ve komut satırı 1 döner.
 
-Her STL kendi sıfır noktasıyla gelir: gövdeyi panelde adına tıklayıp fareyle ya da `konum=0,0,-120 don=0,90,0` yazarak yerine oturt. Mil ve yatak için eklem satırına `muaf=6` yaz. Eklem açıları sabit adımla denenmez: her duruşta gerçek boşluk ölçülür, uçtaki nokta o boşluktan fazla ilerletilmez; boşluk kalmayan yerde adım tek eklemde 1 mm, çok eklemde en çok 3 mm'dir. Süre yetmezse kullanılan adım uyarıyla yazılır.
+CAD programından STEP ver: ölçü birimi dosyanın içindedir, yüzeyler en çok 0,03 mm sapmayla açılır. Montaj dosyasındaki parçaları tek gövde ya da ayrı gövdeler olarak ekleyebilirsin (`govde kol dosya=robot.step parca="On kol"`); ayrı gövdeler arasına eklem konur. STEP şekil düzenleyicisinde de açılır, üstüne delik ve ayak eklenir.
+
+Her dosya kendi sıfır noktasıyla gelir: gövdeyi panelde adına tıklayıp fareyle ya da `konum=0,0,-120 don=0,90,0` yazarak yerine oturt. Mil ve yatak için eklem satırına `muaf=6` yaz. Eklem açıları sabit adımla denenmez: her duruşta gerçek boşluk ölçülür, uçtaki nokta o boşluktan fazla ilerletilmez; boşluk kalmayan yerde adım tek eklemde 1 mm, çok eklemde en çok 3 mm'dir. Süre yetmezse kullanılan adım uyarıyla yazılır.
 
 ## Komut satırı
 
@@ -153,8 +155,8 @@ Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://g
 - `tests/dogruluk.test.ts` RC, RLC, 555, bölücü ve op-amp sonuçlarını formülle karşılaştırır (sapma %1'in altında). Diyot ve transistör değerleri tipiktir; parçadan parçaya değişir.
 - Mega'nın çift sıralı yan başlığında iç sıranın kabloları dış pinlerin üstünden geçer.
 - Mega, ESP32 DevKit ve NodeMCU'nun PCB pin aralıkları üreticiye göre değişir; üretimden önce elindeki kartla ölç.
-- Sistem denetimi parçaları kutu, kabloları düz parçalar olarak ele alır; esneme ve üretim payı hesaba katılmaz. Çarpışma sayılması için 0,15 mm'den fazla iç içe geçme gerekir. STEP dosyası açılmaz, CAD programından STL ya da GLB al. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
-- Çizilen gövdede kenar yuvarlama kutu, silindir, altıgen ve içe girintisi olmayan çizimlerde yapılır; şekillerin birleştiği kenar `dip` ile her açıda yuvarlanır; yarıçap sığmıyorsa küçülür ve söylenir. Vida dişi yazıcıda M5 altında çıkmaz; tek tıkla ısıl somun ya da vida deliğine çevrilir. Filament miktarı yaklaşıktır. Gerçek görünüşteki modeller ölçüye göre ayarlanmış temsildir. STEP çıktısında küre, kavis ve vida dişi küçük düz yüzlerden oluşur; çok girintili gövdeyi CAD programında açınca ölçüsünü denetle. Yazıcının geçme payını **Deneme parçası** ile ölç. Vida ve soket ölçüleri standart değerlerdir; yazıcının payına göre bir deneme parçası bas.
+- Sistem denetimi parçaları kutu, kabloları düz parçalar olarak ele alır; esneme ve üretim payı hesaba katılmaz. Çarpışma sayılması için 0,15 mm'den fazla iç içe geçme gerekir. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
+- Çizilen gövdede kenar yuvarlama kutu, silindir, altıgen ve içe girintisi olmayan çizimlerde yapılır; şekillerin birleştiği kenar `dip` ile her açıda yuvarlanır; yarıçap sığmıyorsa küçülür ve söylenir. Vida dişi yazıcıda M5 altında çıkmaz; tek tıkla ısıl somun ya da vida deliğine çevrilir. Filament miktarı yaklaşıktır. Gerçek görünüşteki modeller ölçüye göre ayarlanmış temsildir. STEP çıktısında vida dişi, geçişli şekil ve eğik birleşimin kavisi küçük yüzlerden oluşur. Yazıcının geçme payını **Deneme parçası** ile ölç. Vida ve soket ölçüleri standart değerlerdir; yazıcının payına göre bir deneme parçası bas.
 - Güç hesabındaki akımlar tipik değerlerdir; motorların kalkış akımı modele göre değişir.
 - PCB akım hesabı bütün yüklerin aynı anda en yüksek akımı çektiğini sayar. Isı haritası yalnız bakırda doğan ısıyı gösterir; regülatör ve transistör gibi parçaların kendi ısısı dahil değildir. Sınırlar IPC-2221'e göre 10 °C ısınmadır.
 - `tests/gerber.test.ts` üretilen Gerber dosyalarını devreyle ayrıca karşılaştırır (kısa devre ve kopukluk), `tests/gucrastgele.test.ts` rastgele yüksek akımlı kartları zorlar. Hiçbir kart henüz bir üreticide bastırılıp denenmedi. Yine de Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
@@ -186,4 +188,4 @@ DevreLab'ı kendi bilgisayarında ücretsiz kullanabilir, kodunu inceleyebilirsi
 
 **English:** Free to use on your own computers. Publishing a copy or a modified version requires prior written permission, and commercial products are possible only together with the copyright holder. See [LICENSE](LICENSE).
 
-Kullanılan açık kaynak parçalar / third-party components: [UCUNCU_TARAF_LISANSLARI.txt](UCUNCU_TARAF_LISANSLARI.txt) (`npm run lisanslar`).
+Kullanılan açık kaynak parçalar / third-party components: [UCUNCU_TARAF_LISANSLARI.txt](UCUNCU_TARAF_LISANSLARI.txt) (`npm run lisanslar`). STEP okuyucusu (occt-import-js, Open CASCADE Technology) LGPL-2.1 lisanslıdır ve derlemede ayrı dosyadır; `node_modules/occt-import-js/dist` içindekini değiştirip yeniden derleyerek kendi sürümünü kullanabilirsin.

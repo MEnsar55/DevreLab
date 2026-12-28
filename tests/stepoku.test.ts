@@ -1,0 +1,19 @@
+/** STEP içeri alma: birim, montaj parçaları, kapalılık, çizimde kullanma, açıklayıcı hatalar */
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { hacim, sinir, stlYaz, kutu3 } from '../src/core/sistem/ag3'
+import { agNumarala, katiYap } from '../src/core/sistem/kati'
+import { sistemCoz } from '../src/core/sistem/sistem'
+import { stepYaz } from '../src/core/sistem/step'
+import { stepHazirla } from '../src/core/sistem/stepver'
+import { govdeAc, parcalari, stepParcalari } from '../src/core/sistem/stepoku'
+const K = 'node_modules/occt-import-js/test/testfiles/', oku = (y: string) => { const b = readFileSync(K + y); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer }, met = (s: string) => new TextEncoder().encode(s).buffer as ArrayBuffer, boyu = (t: Float32Array) => { const s = sinir(t); return s.b.map((v, i) => +(v - s.a[i]).toFixed(2)) }
+describe('STEP içeri alma', () => {
+  it('birim dosyadan gelir: metre, inç ve mm aynı ölçüyü verir', async () => { for (const b of ['m', 'in', 'mm']) expect(boyu(await govdeAc('k.step', oku(`cube-units/cube-${b}.step`), 'inc'))).toEqual([1000, 1000, 1000]) })
+  it('montaj: parçalar adıyla ve yerinde; tek parça seçilir', async () => { const b = oku('cax-if/as1-oc-214.stp'), P = await stepParcalari(b); expect(P.length).toBe(18); expect(new Set(P.map(p => p.ad)).size).toBe(18); expect(P.map(p => p.ad)).toContain('nut (2)'); expect(boyu(await govdeAc('a.stp', b))).toEqual([200, 150, 84]); const n = await govdeAc('a.stp', b, 'mm', 'NUT (2)'); expect(hacim(n)).toBeCloseTo(hacim(P.find(p => p.ad === 'nut')!.tri), 0); await expect(govdeAc('a.stp', b, 'mm', 'yok')).rejects.toThrow('adında parça yok') })
+  it('birbirine değen parçalı montaj STEP olarak yeniden yazılınca parçalar kaynamaz', async () => { const t = await govdeAc('a.stp', oku('cax-if/as1-oc-214.stp')), r = await stepHazirla([{ ad: 'm', ...await agNumarala(parcalari(t)) }]); expect(r.sapan).toEqual([]); const P = await stepParcalari(met(r.metin)); expect(P.length).toBe(18); expect(Math.abs(P.reduce((s, p) => s + hacim(p.tri), 0) / hacim(t) - 1)).toBeLessThan(0.003) }, 30000)
+  it('şekilde kullanılır: üstüne delik açılır, kapalı kalır', async () => { const k = await katiYap('a', { metin: { a: 'dosya k.stp\ndelik 4 yuz=ust' }, dosya: { 'k.stp': oku('cax-if/dm1-id-214.stp') } }); expect(k.diags.filter(d => d.sev === 'hata')).toEqual([]); expect(k.hacim).toBeGreaterThan(1e5) })
+  it('çizdiğimiz gövde STEP olarak çıkıp geri gelince aynı', async () => { const k = await katiYap('a', { metin: { a: 'kutu 40,30,20 yuvarla=5 kalinlik=2 acik=ust\ndelik 6 yuz=on\nayak M3 h=6 @ 0,0,2 tekrar=2x2 ara=24,16' }, sade: 0.01 }), t = await govdeAc('a.step', met(stepYaz([{ ad: 'Gövde', tri: k.tri, kose: k.kose }]))); expect(Math.abs(hacim(t) / k.hacim - 1)).toBeLessThan(0.002); expect(boyu(t)).toEqual([40, 30, 20]) })
+  it('hatalar ne yapılacağını söyler', async () => { await expect(govdeAc('a.step', met('merhaba'))).rejects.toThrow('STEP biçiminde değil'); await expect(govdeAc('a.step', met('ISO-10303-21;\nHEADER;\nbozuk'))).rejects.toThrow('okunamadı'); await expect(govdeAc('a.stp', oku('cax-if/s1-tu-203/s1-tu-203.stp'))).rejects.toThrow('başka dosyalarda'); const k = await katiYap('a', { metin: { a: 'dosya k.step' }, dosya: { 'k.step': met('x') } }); expect(k.diags[0].msg).toContain('STEP biçiminde değil') })
+  it('STL eskisi gibi açılır; parca ayarı metinden okunur', async () => { expect(boyu(await govdeAc('a.stl', stlYaz([kutu3(0, 0, 0, 1, 2, 3)]).buffer as ArrayBuffer, 'cm'))).toEqual([10, 20, 30]); for (const s of ['govde kol dosya=r.step parca="On kol"', 'body kol file=r.step part="On kol"']) { const S = sistemCoz(s, { comps: [], defs: new Map() } as any, []); expect(S.govdeler[0].parca).toBe('On kol'); expect(S.diags).toEqual([]) } })
+})

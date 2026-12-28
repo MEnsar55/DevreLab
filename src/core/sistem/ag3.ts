@@ -24,7 +24,7 @@ export function glbOku(buf: ArrayBuffer): Tri {
   const I = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; for (const k of j?.scenes?.[j.scene ?? 0]?.nodes ?? []) gez(k, I); return denetle(Float32Array.from(T))
 }
 export function govdeOku(ad: string, buf: ArrayBuffer, birim = 'mm'): Tri {
-  if (/\.gl(b|tf)$/i.test(ad)) return glbOku(buf); if (/\.(step|stp)$/i.test(ad)) throw Error('STEP dosyası açılamıyor; CAD programından STL ya da GLB olarak dışa aktar.')
+  if (/\.gl(b|tf)$/i.test(ad)) return glbOku(buf);
   const t = stlOku(buf), k = BIRIM[birim] ?? 1; if (k !== 1) for (let i = 0; i < t.length; i++) t[i] *= k; return t
 }
 const normal = (t: Tri, i: number): V3 => { const a = t[i + 3] - t[i], b = t[i + 4] - t[i + 1], c = t[i + 5] - t[i + 2], d = t[i + 6] - t[i], e = t[i + 7] - t[i + 1], f = t[i + 8] - t[i + 2], x = b * f - c * e, y = c * d - a * f, z = a * e - b * d, L = Math.hypot(x, y, z) || 1; return [x / L, y / L, z / L] }

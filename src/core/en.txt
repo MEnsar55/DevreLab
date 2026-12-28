@@ -1694,7 +1694,15 @@ Dosyada üçgen bulunamadı. ⇒ No triangles were found in the file.
 Dosyada geçersiz sayı var. ⇒ The file contains an invalid number.
 Dosya GLB biçiminde değil. ⇒ The file is not a GLB file.
 Sıkıştırılmış GLB (Draco/Meshopt) açılamıyor; sıkıştırmadan dışa aktar. ⇒ Compressed GLB (Draco/Meshopt) cannot be opened; export it without compression.
-STEP dosyası açılamıyor; CAD programından STL ya da GLB olarak dışa aktar. ⇒ STEP files cannot be opened; export as STL or GLB from your CAD program.
+Dosya STEP biçiminde değil. ⇒ The file is not a STEP file.
+STEP dosyası okunamadı; dosya bozuk olabilir. ⇒ The STEP file could not be read; it may be damaged.
+STEP dosyasında katı gövde yok. ⇒ The STEP file contains no solid body.
+Bu montajın parçaları başka dosyalarda; parça dosyalarını tek tek aç ya da CAD programından tek dosya olarak dışa aktar. ⇒ The parts of this assembly are in other files; open the part files one by one or export a single file from your CAD program.
+Dosyada "{}" adında parça yok. Parçalar: {} ⇒ The file has no part named "{}". Parts: {}
+Dosyada {} parça var ⇒ The file has {} parts
+Hepsi montajdaki yerinde durur. Eklemle dönecek ya da ayrı basılacak parçaları ayrı gövde yap. ⇒ All keep their place in the assembly. Make parts that turn on a joint or print separately their own bodies.
+Hepsini tek gövde yap ⇒ Add all as one body
+Seçilenleri ayrı gövde yap ({}) ⇒ Add selected as separate bodies ({})
 {} {} girişinin önü kapalı: {}{}. ⇒ The {} {} opening is blocked: {}{}.
 Kartı döndür ya da gövdeye fiş için açıklık bırak. ⇒ Rotate the board or leave an opening for the plug in the body.
 {}, {} gövdesine {} giriyor{}. ⇒ {} goes {3} into body {2}{4}.
@@ -1801,7 +1809,7 @@ Gizle ⇒ Hide
 Dosyayı göster ⇒ Locate file
 Saydamlık ⇒ Opacity
 Gövdeyi kaldır ⇒ Remove body
-3B gövde aç (STL, GLB) ⇒ Open 3D body (STL, GLB)
+3B gövde aç (STEP, STL, GLB) ⇒ Open 3D body (STEP, STL, GLB)
 Eklemler ⇒ Joints
 Bağlı olduğu gövde ⇒ Attached to body
 · tahmini ölçü ⇒ · estimated size
@@ -1961,7 +1969,7 @@ Pencere ⇒ Window
 Havalandırma ⇒ Vent
 Vida ayağı ⇒ Screw post
 Başka şekil ⇒ Other shape
-STL dosyası ⇒ STL file
+3B dosya (STL, STEP) ⇒ 3D file (STL, STEP)
 Yükseklik ⇒ Height
 Alt çap ⇒ Bottom Ø
 Üst çap ⇒ Top Ø
@@ -2472,3 +2480,9 @@ Bu incelikte diş yazıcıda çıkmaz; metal vidayla sağlam tutar ⇒ A thread 
 Deneme parçası (geçme payı) ⇒ Test piece (fit clearance)
 İkisini de bas; pimin elle rahat girdiği en dar delik senin yazıcının payıdır ⇒ Print both; the tightest hole the pin slides into by hand is the clearance of your printer
 dip değerini küçült. Vida dişi ve yazı gibi çok ayrıntılı yerler yuvarlanmaz. ⇒ Make fillet smaller. Very detailed places such as threads and text are not rounded.
+Seçimi kaldır ⇒ Clear selection
+Hepsini seç ⇒ Select all
+STEP yazıldı ama CAD programında farklı açılabilir: {}. Ölçüsünü denetle ya da 3MF kullan. ⇒ The STEP file was written but may open differently in a CAD program: {}. Check its size or use 3MF.
+{}: STEP dosyası geri okununca hacim %{} farklı. ⇒ {}: the STEP file reads back with a volume that differs by {}%.
+Ölçüsünü CAD programında denetle ya da 3MF kullan. ⇒ Check its size in a CAD program or use 3MF.
+STEP hazırlanıyor ve geri okunup denetleniyor… ⇒ Preparing the STEP file and reading it back to check…

@@ -76,11 +76,11 @@ fn goreli(kok: Option<&Path>, y: &Path) -> String {
     if n < 2 { return duz(y.into()); }
     duz(std::iter::repeat_n(Component::ParentDir, a.len() - n).chain(b[n..].iter().copied()).collect())
 }
-/// Projede yazan gövde yolu. Yalnız STL/GLB okunur; ağ yolları (\\\\sunucu) açılmaz, çünkü Windows oraya oturum bilgisi gönderir.
+/// Projede yazan gövde yolu. Yalnız STEP/STL/GLB okunur; ağ yolları (\\\\sunucu) açılmaz, çünkü Windows oraya oturum bilgisi gönderir.
 fn govde_yolu(kok: Option<&Path>, s: &str) -> Result<PathBuf, String> {
     let y = Path::new(s);
     if s.starts_with("//") || s.starts_with("\\\\") || s.starts_with("/\\") || s.starts_with("\\/") { return Err(dilde("Ağ yolundaki gövde açılmaz; dosyayı projenin yanına koy.", "Bodies on a network path are not opened; put the file next to the project.").into()); }
-    if !matches!(y.extension().and_then(|u| u.to_str()).map(str::to_lowercase).as_deref(), Some("stl" | "glb")) { return Err(dilde("Yalnız STL ve GLB açılır.", "Only STL and GLB files can be opened.").into()); }
+    if !matches!(y.extension().and_then(|u| u.to_str()).map(str::to_lowercase).as_deref(), Some("stl" | "glb" | "step" | "stp")) { return Err(dilde("Yalnız STEP, STL ve GLB açılır.", "Only STEP, STL and GLB files can be opened.").into()); }
     if y.is_absolute() { return Ok(y.into()); }
     if y.has_root() || matches!(y.components().next(), Some(Component::Prefix(_))) { return Err(dilde("Gövde yolu geçersiz.", "Invalid body path.").into()); }
     kok.map(|k| k.join(y)).ok_or_else(|| dilde("Önce projeyi kaydet; gövde dosyası projenin yanında aranır.", "Save the project first; the body file is looked up next to it.").into())
@@ -89,7 +89,7 @@ impl Dosyalar { fn klasor(&self, no: Option<usize>) -> Option<PathBuf> { no.and_
 #[tauri::command]
 async fn govde_sec(w: WebviewWindow, d: State<'_, Dosyalar>, no: Option<usize>) -> Result<Option<String>, String> {
     let k = d.klasor(no);
-    let y = spawn_blocking(move || w.dialog().file().set_parent(&w).set_title(dilde("3B gövde aç", "Open 3D body")).add_filter(dilde("3B gövde", "3D body"), &["stl", "glb"]).blocking_pick_file()).await.map_err(|e| e.to_string())?;
+    let y = spawn_blocking(move || w.dialog().file().set_parent(&w).set_title(dilde("3B gövde aç", "Open 3D body")).add_filter(dilde("3B gövde", "3D body"), &["step", "stp", "stl", "glb"]).blocking_pick_file()).await.map_err(|e| e.to_string())?;
     y.map(|f| f.into_path().map(|p| goreli(k.as_deref(), &p)).map_err(|e| e.to_string())).transpose()
 }
 #[tauri::command]

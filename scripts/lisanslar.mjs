@@ -30,6 +30,7 @@ const EK = { isarray: () => ek('isarray'), 'qrcode-generator': () => ek('qrcode-
   selectors: () => bul('cssparser'), 'webview2-com': () => ek('webview2-com'), 'webview2-com-macros': () => ek('webview2-com'), 'webview2-com-sys': () => ek('webview2-com') }
 for (const p of parcalar) if (!p.metin.length) p.metin = EK[p.ad]?.() ?? []
 parcalar.push({ ad: 'Microsoft WebView2 Loader', surum: '', lisans: 'BSD-3-Clause', kaynak: 'https://www.nuget.org/packages/Microsoft.Web.WebView2', metin: ek('webview2-loader') },
+  { ad: 'Open CASCADE Technology (occt-import-js içinde / inside occt-import-js)', surum: '', lisans: 'LGPL-2.1', kaynak: 'https://dev.opencascade.org', metin: [readFileSync('node_modules/occt-import-js/dist/license.occt.txt', 'utf8')] },
   { ad: 'Rust standard library', surum: '', lisans: 'MIT OR Apache-2.0', kaynak: 'https://github.com/rust-lang/rust', metin: ek('rust-std') })
 
 const grup = new Map(), eksik = []
@@ -44,6 +45,13 @@ writeFileSync('UCUNCU_TARAF_LISANSLARI.txt', `DevreLab - Üçüncü taraf lisans
 DevreLab aşağıdaki parçaları kullanır. Her parça kendi lisansına tabidir.
 DevreLab uses the components below. Each is covered by its own license.
 Kaynak kodları listedeki adreslerdedir. / Source code is at the listed addresses.
+
+STEP okuyucusu (occt-import-js, Open CASCADE Technology) GNU LGPL 2.1 ile lisanslıdır ve ayrı dosyadır. Kendi
+derlediğin sürümü kullanmak için DevreLab kaynağında (github.com/MEnsar55/DevreLab) node_modules/occt-import-js/dist
+içindeki dosyaları değiştirip yeniden derle; komut satırı paketinde occt-import-js dosyalarını doğrudan değiştir.
+The STEP reader (occt-import-js, Open CASCADE Technology) is licensed under the GNU LGPL 2.1 and is a separate file.
+To use your own build, replace the files in node_modules/occt-import-js/dist in the DevreLab source and rebuild;
+in the command line package replace the occt-import-js files directly.
 
 ${parcalar.map(p => `${p.ad} ${p.surum} | ${p.lisans} | ${String(p.kaynak ?? '').replace(/^git\+/, '')}`).join('\n')}${[...grup].map(([t, a]) => `${cizgi}${a.join(', ')}\n${'-'.repeat(78)}\n${t}`).join('')}
 `)
