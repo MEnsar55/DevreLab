@@ -97,7 +97,7 @@ ${T}
 | ${'`uno.{2..9} > x.{A,B,C,D,E,F,G,DP}`'} | Range |
 | ${'`net SDA: uno.A4, lcd.SDA, oled.SDA`'} | Ends joined on the same line |
 | ${'`uno.5V > lcd.VCC : red`'} | Wire color (${Object.keys(WIRE_COLORS).map(sozEn).join(', ')}). Chosen automatically if you leave it out |
-| ${'`led1 @ bb.a5`'} | Plugs the first pin of the part into a breadboard hole |
+| ${'`led1 @ bb.a5`'} | Plugs the first pin of the part into a breadboard hole. **Not needed:** the Breadboard tab works out the build of every circuit hole by hole; do not add a ${'`breadboard`'} part, connect the pins directly. If you do place parts yourself and they physically fit, your layout is kept |
 | ${'`# note`'} | Comment |
 
 Values: ${'`220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`'}. For parts with three or more leads the pin name is **required** (exception: a potentiometer in a chain is 1→3).
@@ -194,7 +194,9 @@ ${T}
 
 Units are mm. ${'`kart`'} is the board size and corner radius; ${'`kural`'} sets signal trace, power trace and clearance; ${'`delik`'} is a mounting hole (diameter, position); ${'`yazi ust`'} / ${'`yazi alt`'} is text on the top / bottom side (height, position). ${'`<name> x,y [angle] [alt] [kilit]`'} fixes a part (${'`alt`'}: bottom side, ${'`kilit`'}: locked). For SMD, write the package on the part: ${'`r1 = resistor 10k package=0805`'}. Use parts such as ${'`connector-2`'} for wires.
 
-Power traces get wider by themselves according to the current. Write ${'`terminal`'} on parts that draw more than 2.5 A or are screwed on, and ${'`wired`'} on modules that sit away from the board: ${'`v1 = valve 24V terminal`'}, ${'`angle = as5600 wired`'}.
+For mounting holes in the corners write ${'`delik kose 3.2`'}; for boards above 5 A, ${'`kural bakir=2`'} selects 2 oz copper.
+
+Power traces get wider by themselves according to the current, and nets above 0.8 A spread into the free copper around them (${'`kural alan=yok`'} turns this off). Add 100 nF at the supply of bare chips: ${'`c1 = capacitor 100nF`'}. Write ${'`terminal`'} on parts that draw more than 2.5 A or are screwed on, and ${'`wired`'} on modules that sit away from the board: ${'`v1 = valve 24V terminal`'}, ${'`angle = as5600 wired`'}.
 
 ## 3D placement (optional)
 

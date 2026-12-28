@@ -206,11 +206,11 @@
   {
    "id": "sensorler",
    "ad": "Ek Sensörler",
-   "surum": "1.1.0",
+   "surum": "1.2.0",
    "aciklama": "Alev, ses, engel, çizgi, yağmur, gaz, ışık, dokunmatik, nabız, pH ve benzeri modüller",
    "dosya": "sensorler.md",
-   "boyut": 9195,
-   "sha256": "2de4f08addcffb2307a1d97f4d4324008097a191ebb3b8e01563c10d4e174dc4",
+   "boyut": 9423,
+   "sha256": "89640e709780b88ea78a8c3c51ab790f01268b7dd11f2d32579d64f3b5a845c1",
    "parcalar": [
     {
      "id": "alev-sensoru",

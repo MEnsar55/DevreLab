@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getS, useS } from './store'
+import type { Kontrol } from '../core/pcb/uretim'
 import { footprints, kartKur, parsePcb, type Pcb } from '../core/pcb/pcb'
 let isci: Worker | null = null, no = 0, mesgul = 0; const bekleyen = new Map<number, { ok: (b: Pcb) => void; red: (e: Error) => void }>()
 /** Kartı arka planda kurar. Yeni istek gelince süren eski iş bırakılır. */
@@ -8,6 +9,8 @@ export function arkada(metin: string, is: 'kur' | 'eksik' | 'ara' = 'kur'): Prom
   if (!isci) { isci = new Worker(new URL('./pcb.isci.ts', import.meta.url), { type: 'module' }); const bit = (f: () => void) => { mesgul--; f() }; isci.onmessage = e => { const p = bekleyen.get(e.data.no); if (!p) return; bekleyen.delete(e.data.no); bit(() => e.data.err ? p.red(Error(e.data.err)) : p.ok({ ...e.data.b, nets: p2.get(e.data.no) })); p2.delete(e.data.no) }; isci.onerror = e => { for (const p of bekleyen.values()) p.red(Error(e.message)); bekleyen.clear(); mesgul = 0; isci = null } }
   const n = ++no; mesgul++; p2.set(n, nl); return new Promise((ok, red) => { bekleyen.set(n, { ok, red }); isci!.postMessage({ no: n, feet: footprints(cc, nl), nets: nl.nets.map(q => ({ ...q, pins: [] })), comps: cc.comps.map(c => ({ id: c.id, x: c.x, y: c.y })), metin, is }) })
 }
+/** Baskı denetimi: kartın son hâli ayrı bir işte incelenir, dosyaları üretilip geri okunur */
+export function denetle(b: Pcb): { son: Promise<Kontrol[]>; birak: () => void } { const w = new Worker(new URL('./pcb.isci.ts', import.meta.url), { type: 'module' }); return { birak: () => w.terminate(), son: new Promise((ok, red) => { w.onmessage = e => { w.terminate(); if (e.data.err) red(Error(e.data.err)); else ok(e.data.K) }; w.onerror = e => { w.terminate(); red(Error(e.message)) }; w.postMessage({ no: 0, is: 'denetle', b: { ...b, nets: { nets: b.nets.nets.map(q => ({ ...q, pins: [] })) } } }) }) } }
 const p2 = new Map<number, any>()
 let son: { cc: any; y: string; b: Pcb } | null = null; const dinle = new Set<() => void>(); let istenen: { cc: any; y: string } | null = null, hata = ''
 /** Güncel kart; hesap sürerken eldeki en iyi hâl gösterilir */

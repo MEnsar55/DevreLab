@@ -14,3 +14,5 @@ export function cek(w: number, h: number, aci?: string): Promise<Blob | null> {
   if (aci) { const [a, e] = (YON[aci] ?? aci.split(',').map(Number)).map(v => v * Math.PI / 180); if (z) d.set(Math.sin(a) * Math.cos(e), -Math.cos(a) * Math.cos(e), Math.sin(e)); else d.set(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)) }
   const f = cam.fov * Math.PI / 360, u = Math.min(f, Math.atan(Math.tan(f) * w / h)); cam.clearViewOffset(); cam.aspect = w / h; cam.position.copy(m).addScaledVector(d, R / Math.sin(u) * 0.92); cam.near = R / 100; cam.far = R * 40; cam.lookAt(m); cam.updateProjectionMatrix(); r.setPixelRatio(1); r.setSize(w, h, false); r.render(sc, cam); return new Promise(ok => r.domElement.toBlob(ok))
 }
+/** 3B noktanın ekrandaki yeri; tarayıcı testleri fareyi buraya götürür */
+export function izdusum(x: number, y: number, z: number): [number, number] | null { if (!c) return null; c.cam.updateMatrixWorld(); const v = new T.Vector3(x, y, z).project(c.cam), b = c.r.domElement.getBoundingClientRect(); return [b.left + (v.x + 1) / 2 * b.width, b.top + (1 - v.y) / 2 * b.height] }

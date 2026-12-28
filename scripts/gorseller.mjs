@@ -10,6 +10,7 @@ const ac = async (yerel, dosya) => {
 const cek = (p, ad) => p.screenshot({ path: `docs/gorseller/${ad}.png` }), alt = (p, k) => p.locator('.bottom .tabs button', { hasText: k }).first().click()
 await Promise.all([
   (async () => { const p = await ac('tr-TR', '02-trafik.md'); await p.keyboard.press('F5'); await p.waitForTimeout(1500); await cek(p, 'devre')
+    await p.getByRole('tab', { name: 'Breadboard' }).click(); await p.locator('.tadim li').first().waitFor(); await p.waitForTimeout(700); await cek(p, 'breadboard')
     await p.keyboard.press('F5'); await p.getByRole('tab', { name: 'PCB' }).click(); await p.waitForTimeout(3000); await cek(p, 'pcb')
     await p.getByRole('tab', { name: '3' }).click(); await p.waitForTimeout(3000); await cek(p, '3b') })(),
   (async () => { const p = await ac('tr-TR', '07-555.md'); const pin = (c, n) => p.locator(`[data-pin="${c}|${n}"]`).click({ button: 'right' })

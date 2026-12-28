@@ -93,7 +93,7 @@ ${T}
 | ${'`uno.{2..9} > x.{A,B,C,D,E,F,G,DP}`'} | Aralık |
 | ${'`net SDA: uno.A4, lcd.SDA, oled.SDA`'} | Aynı hatta birleşen uçlar |
 | ${'`uno.5V > lcd.VCC : kirmizi`'} | Kablo rengi (${Object.keys(WIRE_COLORS).join(', ')}). Yazmazsan otomatik seçilir |
-| ${'`led1 @ bb.a5`'} | Parçanın ilk pinini breadboard deliğine takar |
+| ${'`led1 @ bb.a5`'} | Parçanın ilk pinini breadboard deliğine takar. **Gerekmez:** Breadboard sekmesi her devrenin kurulumunu delik delik kendisi çıkarır; devreye ${'`breadboard`'} parçası ekleme, uçları doğrudan bağla. Yine de kendin taktıysan ve gerçekte sığıyorsa dizilimin korunur |
 | ${'`# açıklama`'} | Yorum |
 
 Değerler: ${'`220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`'}. Üç uçlu ve daha büyük parçalarda pin adı **zorunludur** (istisna: potansiyometre zincirde 1→3).
@@ -190,7 +190,9 @@ ${T}
 
 Birim mm'dir. ${'`<ad> x,y [açı] [alt] [kilit]`'} parçayı sabitler. SMD için parçaya kılıf yaz: ${'`r1 = direnc 10k kilif=0805`'}. Kablolar için ${'`konnektor-2`'} gibi parçalar kullan.
 
-Güç yolları hattın akımına göre kendiliğinden kalınlaşır. 2,5 A üstü çeken ya da vidayla bağlanacak parçaya ${'`klemens`'}, karta oturmayıp kabloyla gelen modüle ${'`kablolu`'} yaz: ${'`v1 = vana 24V klemens`'}, ${'`aci = as5600 kablolu`'}.
+Köşelere montaj deliği için ${'`delik kose 3.2`'}, 5 A üstü kartlarda 2 oz bakır için ${'`kural bakir=2`'} yaz.
+
+Güç yolları hattın akımına göre kendiliğinden kalınlaşır, 0,8 A üstü hatlar çevrelerindeki boş bakıra yayılır (${'`kural alan=yok`'} kapatır). Çıplak entegrelerin beslemesine 100 nF ekle: ${'`c1 = kondansator 100nF`'}. 2,5 A üstü çeken ya da vidayla bağlanacak parçaya ${'`klemens`'}, karta oturmayıp kabloyla gelen modüle ${'`kablolu`'} yaz: ${'`v1 = vana 24V klemens`'}, ${'`aci = as5600 kablolu`'}.
 
 ## 3B yerleşim (isteğe bağlı)
 

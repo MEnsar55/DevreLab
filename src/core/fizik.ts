@@ -56,12 +56,12 @@ pil-9v 26.5 48.5 17.5 46 v
 pil-aa4 62 58 16 115 t
 lipo 34 60 10 38 t
 pil-18650x2 77 41 20 110 t
-pil-cr2032 21 24 6 5 t
+pil-cr2032 24 21 6 5 t
 hc-sr04 45 20 15 9 v d=1.5,1.5,1.5;43.5,1.5,1.5;1.5,18.5,1.5;43.5,18.5,1.5
 basinc-sensoru 27 27 60 70 t
 as5600 23 23 6 3 t d=2.6,2.6,3;20.4,2.6,3;2.6,20.4,3;20.4,20.4,3
 can-alici 27 14 5 3 t
-hx711 34 21 5 4 t
+hx711 21 34 5 4 t
 bmp280 15 11.5 3 1.3 t d=2.5,2.5,3;12.5,2.5,3
 bme280 15 11.5 3 1.3 t d=2.5,2.5,3;12.5,2.5,3
 mpu6050 21 16 4 2.1 t d=3,3,3;18,3,3
@@ -69,16 +69,16 @@ bh1750 18.5 14 3 1.5 t
 aht20 16 11 3 1 t
 sht31 18 13 3 1.3 t
 vl53l0x 25 10.7 4 1.5 t d=2.5,5.3,3;22.5,5.3,3
-max6675 32 16 13 5 t
+max6675 16 32 13 5 t
 ads1115 28 18 3 2 t
 ina219 25.5 22.3 12 5 t d=2.5,2.5,2.5;23,2.5,2.5;2.5,19.8,2.5;23,19.8,2.5
-ds3231 38 22 14 8 t
+ds3231 22 38 14 8 t
 ds1307 28 27 9 7 t
 ir-alici 19 15 9 2 t
 dht11 12 15.5 5.5 1 v
 dht22 15.1 25.1 7.7 2.4 v
 pir 32 24 25 8 v d=1.5,12,2;30.5,12,2
-gaz-mq2 32 20 22 8 t
+gaz-mq2 20 32 22 8 t
 joystick 26 34 32 12 t d=3,3,3;23,3,3;3,31,3;23,31,3
 encoder 19 26 30 10 t
 keypad 69 77 1 8 v
@@ -132,8 +132,12 @@ for (const l of HAM.split('\n')) {
   T.set(id, f)
 }
 const SICAK = new Set(['7805', 'lm317', 'ams1117', 'nmos', 'pmos', 'l293d', 'uln2003'])
+/** Elektrolitik kondansatörün çapı ve bacak aralığı (mm): sığa ve gerilimle büyür */
+export const elkoBoy = (F: number, V: number): [number, number] => { const cv = F * 1e6 * Math.max(V, 10) / 16; return cv <= 47 ? [5, 2] : cv <= 220 ? [6.3, 2.5] : cv <= 470 ? [8, 3.5] : cv <= 1500 ? [10, 5] : [13, 5] }
+const elkoYuk = (cap: number) => cap < 8 ? 11.5 : cap < 10 ? 12.5 : cap < 13 ? 17 : 21
 /** Parçanın gerçek gövdesi. Tanımda yoksa çizimden kestirilir ve "tahmin" olarak işaretlenir. */
 export function fizikOf(d: PartDef, props: Record<string, any> = {}): Fizik {
+  if (d.id === 'elektrolitik' && props.deger > 0) { const [cap] = elkoBoy(props.deger, props.gerilim); return { en: cap, boy: cap, yukseklik: elkoYuk(cap), kaynak: 'veri' } }
   const t = d.custom ? undefined : T.get(d.id + ':' + props.model) ?? T.get(d.id), y: Fizik = t ?? { en: +(d.mm?.w ?? d.w * 0.254).toFixed(1), boy: +(d.mm?.h ?? d.h * 0.254).toFixed(1), yukseklik: d.yukseklik ?? 10, kaynak: 'tahmin', ...(SICAK.has(d.id) ? { sicak: true } : {}) }
   return d.fizik ? { ...y, ...(d.fizik.en ? { delikler: undefined, soketler: undefined } : {}), ...d.fizik, kaynak: d.fizik.kaynak ?? y.kaynak } : y
 }

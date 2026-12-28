@@ -1577,7 +1577,7 @@ Besleme hattı bulunamadı. ⇒ No supply rail found.
 Projede sistem bloğu yok. ⇒ The project has no system block.
 dosya yok ⇒ file missing
 Bilinmeyen komut: {} ⇒ Unknown command: {}
-"{}" görünümü yok. Görünümler: devre, sema, pcb, 3b, sistem ⇒ There is no "{}" view. Views: circuit, schematic, pcb, 3d, system
+"{}" görünümü yok. Görünümler: devre, sema, tahta, pcb, 3b, sistem ⇒ There is no "{}" view. Views: circuit, schematic, breadboard, pcb, 3d, system
 Arayüz derlemesi bulunamadı; önce "npm run build" çalıştır. ⇒ The built interface was not found; run "npm run build" first.
 Görüntü için Chrome ya da Edge gerekli; bulunamadı. Yerini DEVRELAB_TARAYICI değişkenine yazabilirsin. ⇒ An image needs Chrome or Edge, and neither was found. You can put its path in the DEVRELAB_TARAYICI variable.
 Görüntü 60 saniyede alınamadı. ⇒ The image could not be taken within 60 seconds.
@@ -1598,7 +1598,7 @@ Sonucu JSON olarak yazar ⇒ Prints the result as JSON
 Dosyaların yazılacağı klasör; goruntu için resim dosyası ⇒ (--out) Output folder; for image, the picture file
 parcalar: yalnız uyanlar · pcb: denenecek yerleşim sayısı ⇒ (--search) parts: only matches · pcb: number of placements to try
 calistir: senaryo yoksa çalışma süresi (varsayılan 2000) ⇒ (--time) run: duration when there is no test (default 2000)
-goruntu: devre, sema, pcb, 3b ya da sistem ⇒ (--view) image: circuit, schematic, pcb, 3d or system
+goruntu: devre, sema, tahta (breadboard), pcb, 3b ya da sistem ⇒ (--view) image: circuit, schematic, breadboard, pcb, 3d or system
 pcb: bulunan yerleşimi proje dosyasının pcb bloğuna yazar ⇒ pcb: writes the placement found into the project's pcb block
 İngilizce çıktı ⇒ English output
 Çıkış kodu: 0 sorunsuz · 1 hata ya da başarısız senaryo · 2 yanlış kullanım ⇒ Exit code: 0 fine · 1 error or failed test · 2 wrong usage
@@ -2140,3 +2140,185 @@ Yükseklik (Z) ⇒ Height (Z)
 Uzunluk ⇒ Length
 Hangi yüz ⇒ Face
 Vida geçişi ⇒ Clearance hole
+Kart üretime hazır değil. ⇒ The board is not ready for manufacturing.
+Kart üretime hazır. ⇒ The board is ready for manufacturing.
+{}: {} ve {} pedleri birbirine değiyor. ⇒ {}: pads {} and {} touch each other.
+Parçanın pin yerlerini düzelt. ⇒ Fix the pin positions of the part.
+yolu ⇒ trace
+geçişi ⇒ via
+pedinin ısı kolu ⇒ pad's thermal spoke
+bakır alanı ⇒ copper area
+{} {} dar: {} A{} geçiyor, {} ısınır (en çok 10 °C olmalı). ⇒ {} {} is too narrow: it carries {} A{} and heats up by {} (10 °C at most is allowed).
+100 °C üstünde ⇒ more than 100 °C
+yaklaşık {} °C ⇒ about {} °C
+Kartı büyüt, parçaları yaklaştır ya da kuralda bakır kalınlığını 2 oz yap. ⇒ Enlarge the board, move the parts closer or set the copper thickness rule to 2 oz.
+Kartı büyüt ya da parçaları birbirine yaklaştır. ⇒ Enlarge the board or move the parts closer together.
+{}: {} kaynağa yalnız kartın içinden bağlı. ⇒ {}: {} reaches the supply only through the module's own board.
+{} beslemesi kart üstünde {} V düşüyor (%{}). ⇒ The supply of {} drops {} V on the board ({}%).
+Parçayı güç girişine yaklaştır ya da bakırı kalınlaştır. ⇒ Move the part closer to the power input or use thicker copper.
+Kartta parça yok. ⇒ There are no parts on the board.
+{} bağlantı çizilmemiş. ⇒ {} connections are not routed.
+{} hattın hepsi bağlı. ⇒ All {} nets are connected.
+"Eksikleri çiz"e bas ya da kartı büyüt. ⇒ Press "Route missing" or enlarge the board.
+Aralık ve kısa devre ⇒ Clearance and shorts
+Bütün bakırlar arasında en az {} mm var. ⇒ All copper is at least {} mm apart.
+Üretim dosyası devreyle aynı ⇒ Production files match the circuit
+Dosyada kısa devre: {} ⇒ Short circuit in the file: {}
+Dosyada kopukluk: {} ⇒ Open connection in the file: {}
+{} dosya geri okundu; bakır, devredeki bağlantılarla birebir aynı. ⇒ {} files were read back; the copper matches the circuit's connections exactly.
+Akım taşıma ⇒ Current capacity
+Yüksek akımlı hat yok. ⇒ There are no high-current nets.
+En yüklü yer {}: {} A geçerken yaklaşık {} °C ısınır (sınırın %{} kadarı). ⇒ Most loaded net is {}: at {} A it heats up by about {} °C ({}% of the limit).
+Bakır kalınlığını 2 oz yap ya da kartı büyüt. ⇒ Use 2 oz copper or enlarge the board.
+Kartı büyüt ya da parçaları yaklaştır. ⇒ Enlarge the board or move the parts closer.
+Kart sıcaklığı ⇒ Board temperature
+Bütün yükler çalışırken en sıcak yer ortamdan {} °C fazla (parçaların kendi ısısı hariç). ⇒ With all loads running, the hottest spot is {} °C above ambient (not counting the parts' own heat).
+Kartı büyüt ya da 2 oz bakır seç. ⇒ Enlarge the board or choose 2 oz copper.
+Gerilim düşümü ⇒ Voltage drop
+En çok {} beslemesinde: {} mV{}. ⇒ Largest at the supply of {}: {} mV{}.
+Parçayı güç girişine yaklaştır. ⇒ Move the part closer to the power input.
+Geçişler ⇒ Vias
+En yüklü geçişten {} A geçiyor, biri {} A taşır. ⇒ The most loaded via carries {} A; one via can carry {} A.
+Yanına ikinci bir geçiş koy. ⇒ Add a second via next to it.
+Konnektör akımı ⇒ Connector current
+Vidalı klemens 10 A taşır. ⇒ A screw terminal carries 10 A.
+Bütün uçlar akımını taşıyor. ⇒ Every terminal can carry its current.
+Besleme kondansatörü ⇒ Supply capacitor
+{} beslemesinin yanında 100 nF kondansatör yok. ⇒ There is no 100 nF capacitor next to the supply of {}.
+Ani akım çekişinde entegre sıfırlanabilir ya da şaşırabilir. ⇒ The chip can reset or misbehave when it suddenly draws current.
+{}, {} beslemesinden {} mm uzakta. ⇒ {} is {3} mm away from the supply of {2}.
+{} entegrenin hepsinde var. ⇒ All {} chips have one.
+10 mm içine al. ⇒ Move it within 10 mm.
+En ince yol {} mm. ⇒ Thinnest trace is {} mm.
+Aralık {} mm. ⇒ Clearance is {} mm.
+Kart {} x {} mm. ⇒ The board is {} x {} mm.
+{} deliğinin çevresindeki bakır {} mm (en az {}). ⇒ The copper ring around the hole of {} is {} mm (at least {} needed).
+{} deliği {} mm. ⇒ The hole of {} is {} mm.
+Üretici sınırları ⇒ Manufacturer limits
+Çoğu üretici bunu yapamaz. ⇒ Most manufacturers cannot make this.
+En ince yol {} mm, en küçük delik {} mm; yaygın üreticilerin standart sınırları içinde. ⇒ Thinnest trace {} mm, smallest hole {} mm; within the standard limits of common manufacturers.
+Lehim köprüsü ⇒ Solder bridging
+{} pedleri arası {} mm; arada maske kalmaz. ⇒ The pads of {} are {} mm apart; no solder mask fits between them.
+Pedler arasında en az {} mm var. ⇒ Pads are at least {} mm apart.
+GND bağlantısı ⇒ GND connection
+{} GND pedi alana tek koldan bağlı: {}. ⇒ {} GND pads reach the area through a single spoke: {}.
+{} GND pedi geniş bakır alana sağlam bağlı. ⇒ {} GND pads are firmly connected to the copper area.
+Kablo ve fiş yeri ⇒ Room for cables and plugs
+{} {} girişinin önünde {} var. ⇒ {3} blocks the {2} opening of {1}.
+Bütün girişlerin önü açık. ⇒ All openings are clear.
+Yazılar ⇒ Text
+"{}" yazısı {} mm; 0,8 mm altı okunmaz. ⇒ The text "{}" is {} mm high; below 0.8 mm it is not readable.
+Parça adları ve 1. pin işaretleri basılı. ⇒ Part names and pin 1 marks are printed.
+Yazı yok. ⇒ No text.
+{} delik var. ⇒ {} holes.
+Kartı vidalayacak delik yok. ⇒ There are no holes to mount the board.
+Bakır ⇒ Copper
+Yüzey ⇒ Finish
+kurşunsuz HASL ya da ENIG ⇒ lead-free HASL or ENIG
+kurşunsuz HASL ⇒ lead-free HASL
+En dar aralık ⇒ Smallest clearance
+En ince yol ⇒ Thinnest trace
+En küçük delik ⇒ Smallest hole
+Sipariş formunda 2 oz bakır seç; güç hesabı buna göre yapıldı. ⇒ Choose 2 oz copper in the order form; the power calculation relies on it.
+Bu zip dosyasını üreticinin sitesine olduğu gibi yükle. Ödemeden önce sitenin önizlemesinde kartı, delikleri ve yazıları kontrol et. ⇒ Upload this zip file to the manufacturer's site as it is. Before you pay, check the board, holes and text in the site's preview.
+Klemens yap ⇒ Use screw terminal
+Kondansatör ekle ⇒ Add capacitor
+Köşelere delik koy ⇒ Add corner holes
+2 oz bakır yap ⇒ Use 2 oz copper
+{} düzeltme yapıldı. Ctrl+Z geri alır. ⇒ {} fixes applied. Ctrl+Z undoes them.
+Baskı denetimi ⇒ Pre-order check
+Dosyalar üretilip geri okunuyor… ⇒ Generating the files and reading them back…
+Gönderme: {} sorun var ⇒ Do not send: {} problems
+Gönderilebilir, {} öneri var ⇒ Can be sent, {} suggestions
+Hepsini düzelt ({}) ⇒ Fix all ({})
+Üretim dosyalarını indir ⇒ Download production files
+yol ⇒ trace
+geçiş ⇒ via
+ped kolu ⇒ pad spoke
+bakır alan ⇒ copper area
+Akım ve ısı ⇒ Current and heat
+0,3 A üstü akım taşıyan hat yok. ⇒ No net carries more than 0.3 A.
+Bütün yükler aynı anda çalışırken bakır, kartı en çok {} °C ısıtır. ⇒ With all loads running at once, the copper heats the board by {} °C at most.
+Hat ⇒ Net
+Yük ⇒ Load
+Düşüm ⇒ Drop
+Yük, en dar yerin 10 °C ısınma sınırına oranıdır. Satıra tıkla, yerini göster. Parçaların kendi ısısı hesaba katılmaz. ⇒ Load is how close the narrowest spot is to its 10 °C heating limit. Click a row to see the spot. The parts' own heat is not included.
+Bakır kalınlığı ⇒ Copper thickness
+Güç alanları ⇒ Power areas
+Yüksek akımlı hatlar çevrelerindeki boş bakıra yayılır ⇒ High-current nets spread into the free copper around them
+Hatların akımı, ısınması ve gerilim düşümü ⇒ Current, heating and voltage drop of the nets
+Siparişten önce her şeyi denetler ⇒ Checks everything before you order
+Boyalı alanlar bakırdır: GND ve yüksek akımlı hatlar boş yerlere yayılır, böylece ısınmaz. ⇒ The colored areas are copper: GND and high-current nets spread into free space, so they stay cool.
+{} mm · yaklaşık {} A taşır{} ⇒ {} mm · carries about {} A{}
+{} A geçiyor ⇒ {} A now
+Akım hesabı yakınsamadı ({}) ⇒ The current calculation did not converge ({})
+Pin sıraları arası ⇒ Distance between pin rows
+Modül yuvası ⇒ Module socket
+{} pin sıraları arası kartta {} mm; bu modüller üreticiye göre değişir. ⇒ The pin rows of {} are {} mm apart on the board; these modules vary by manufacturer.
+Elindeki modülü ölç. Farklıysa parçanın 'Pin sıraları arası' değerini yaz. ⇒ Measure your module. If it differs, set the part's 'Distance between pin rows' value.
+Bu devre breadboard'a sığdırılamadı. ⇒ This circuit could not be fitted on a breadboard.
+{}.{} yerleştirilmemiş ⇒ {}.{} is not placed
+{}.{} kopuk ⇒ {}.{} is disconnected
+{}.{} kısa devre ⇒ {}.{} is short-circuited
+{}.{} deliği dolu ⇒ Hole {}.{} is already taken
+{}.{} deliğinin üstü kapalı ⇒ Hole {}.{} is covered
+üst + rayı ⇒ top + rail
+üst − rayı ⇒ top − rail
+alt + rayı ⇒ bottom + rail
+alt − rayı ⇒ bottom − rail
+{} → {} ⇒ {} → {}
+{}. tahta: {} ⇒ Board {}: {}
+{}. tahta {} ⇒ board {} {}
+{} pini {}, {} pini {} deliğine gelir ⇒ Pin {} goes in {}, pin {} goes in {}
+USB ucu solda ⇒ USB end on the left
+USB ucu sağda ⇒ USB end on the right
+1. pin ({}) {} deliğine gelir ⇒ Pin 1 ({}) goes in {}
+Çentik sağda, gövde ortadaki oluğun üstünde ⇒ Notch on the right, body over the centre gap
+Çentik solda, gövde ortadaki oluğun üstünde ⇒ Notch on the left, body over the centre gap
+Uzun bacak (+) {}, kısa bacak (−) {} ⇒ Long leg (+) {}, short leg (−) {}
++ bacak {}, − bacak {} ⇒ + leg {}, − leg {}
+Gövdedeki açık renkli şerit − bacağı gösterir ⇒ The light stripe on the body marks the − leg
+Çizgili uç K (katot) ucudur ⇒ The striped end is K (cathode)
+{}, {}, {} ve {} ⇒ {}, {}, {} and {}
+Ortadaki oluğun üstüne oturur ⇒ Sits over the centre gap
+{} ile {} arası, yönü fark etmez ⇒ Between {} and {}, either way round
+{} hattından {} A geçebilir; breadboard yaklaşık 1 A taşır. Bu hattı kalın kablo ve klemensle bağla. ⇒ Up to {1} A can flow through the {0} line; a breadboard carries about 1 A. Connect this line with thick wire and terminals.
+{} için yüzey montaj kılıfı seçili; breadboard'a delikli olanı takılır. ⇒ {} is set to a surface-mount package; use the through-hole version on a breadboard.
+Çekerek yolunu değiştirebilirsin. ⇒ Drag it to change its path.
+Kabloyu yeniden kendiliğinden çizer ⇒ Lets the app route the wire again
+Otomatik yol ⇒ Automatic path
+Kablo {}.{} pinine takıldı ⇒ Wire plugged into {}.{}
+Breadboard kurulumu hesaplanamadı: ⇒ The breadboard layout could not be computed:
+Devreye parça ekleyince breadboard kurulumu burada görünür. ⇒ Add parts to the circuit and the breadboard layout appears here.
+boş delik ⇒ free hole
+{} yarım boy breadboard ⇒ {} half-size breadboard
+{} erkek-erkek kablo ⇒ {} male-to-male jumper wires
+{} erkek-dişi kablo ⇒ {} male-to-female jumper wires
+{} dişi-dişi kablo ⇒ {} female-to-female jumper wires
+Kurulum ⇒ Build
+Adım adım kur ⇒ Build step by step
+Geri ⇒ Back
+İleri ⇒ Next
+Hepsi ⇒ All
+Gerekenler ⇒ You need
+1. Parçaları tak ⇒ 1. Insert the parts
+2. Kabloları tak ⇒ 2. Insert the wires
+Kabloları tak ⇒ Insert the wires
+Burada başka bir parça var ⇒ Another part is already here
+Taşımak için simülasyonu durdur ⇒ Stop the simulation to move things
+Parçaları ve kabloları fareyle taşı ⇒ Move parts and wires with the mouse
+Üstten bak ⇒ Top view
+Kabloyu çek ya da turuncu ucunu başka pine tak ⇒ Drag the wire, or plug its orange end into another pin
+Sürükle · R döndürür ⇒ Drag · R rotates
+Parçayı ya da kabloyu tutup sürükle ⇒ Grab a part or a wire and drag it
+Elindeki kartı ölç. Farklıysa Özel kartlar bölümünde genislik değeriyle kendi kartını tanımla. ⇒ Measure your board. If it differs, define your own board with a width value under Custom boards.
+Modül ölçüsü ⇒ Module size
+Tahmini yer ayrıldı: {}. ⇒ Space reserved from an estimate: {}.
+Elindeki modülü ölç. Daha büyükse PCB bağlantısını kablolu yap ya da kendi parçanı olcu satırıyla tanımla. ⇒ Measure your module. If it is larger, set its PCB connection to wired, or define your own part with a size line.
+Kapağın altında kalan düğmeler: {}. Uzun başlı düğme tak ya da delikten bas. ⇒ Buttons below the lid: {}. Use a button with a longer stem, or press it through the hole.
+Dışarıyı görmesi gerekebilir: {}. Yönü modele göre değişir; deliğini kendin ekle. ⇒ May need to see outside: {}. The direction depends on the model; add the hole yourself.
+Breadboard'a kendi yaptığın dizilim gerçekte sığmıyor: parçalar üst üste geliyor ya da bir deliğe iki uç düşüyor. Aşağıda yeniden dizildi. ⇒ Your own breadboard layout does not fit in reality: parts overlap, or two leads share a hole. It is laid out again below.
+Basmadan önce ⇒ Before printing
+Ekran, düğme ve kablolara yer aç ⇒ Openings for displays, buttons and wires
+Tamam ⇒ OK
+GND iki yüzü de kapladığı için güç hattına yer kalmıyor: kuralda GND dolgusunu tek yüze al. ⇒ GND covers both sides, which leaves no room for the power net: set the GND fill to one side in the rules.

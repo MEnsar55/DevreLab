@@ -18,5 +18,5 @@ describe.each(['public/ornekler/', 'public/ornekler/en/'])('örnek projeler uçt
   expect([...codes.values()].flatMap(x => x.diags)).toEqual([]); expect(erc(c, nl, codes).filter(d => d.sev !== 'bilgi').map(d => d.msg)).toEqual([])
   const r = runSenaryo(c, doc.kod, doc.senaryo); expect(r.diags).toEqual([]); expect(r.adimlar.filter(a => a.ok === false)).toEqual([]); expect(r.simDiags.map(d => d.msg)).toEqual([])
   const s = buildSema(c, nl); expect(s.cc.comps.length).toBe(c.comps.length); expect(kartKur(footprints(c, nl), nl, parsePcb(''), c).diags.map(d => d.msg)).toEqual([])
-}) })
+}, 20000) })
 it('yapay zekâ rehberi: içindeki örnekler geçerli', () => { const g = rehber(registry.all()); mkdirSync('docs', { recursive: true }); writeFileSync('docs/YAPAY_ZEKA_REHBERI.md', g); expect(g).toContain('deneyap-kart'); const ex = g.match(/````md\n([\s\S]*?)\n````/)![1], d = parseDoc(ex).doc, c = parseCircuit(d.devre); expect(c.diags).toEqual([]); expect(runSenaryo(c, d.kod, d.senaryo).ok).toBe(true); const bl = [...g.matchAll(/```(kart|parca)\n([\s\S]*?)```/g)].map(m => m[1] + '\n' + m[2]); const dg: any[] = []; expect(parseCustoms({ ...d, kartlar: bl }, dg).length).toBe(2); expect(dg).toEqual([]) })

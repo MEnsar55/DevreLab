@@ -83,7 +83,7 @@ lcd = lcd1602-i2c adres=0x27
 | `uno.{2..9} > x.{A,B,C,D,E,F,G,DP}` | Aralık |
 | `net SDA: uno.A4, lcd.SDA, oled.SDA` | Aynı hatta birleşen uçlar |
 | `uno.5V > lcd.VCC : kirmizi` | Kablo rengi (kirmizi, siyah, mavi, yesil, sari, turuncu, mor, beyaz, gri, kahverengi, pembe, camgobegi). Yazmazsan otomatik seçilir |
-| `led1 @ bb.a5` | Parçanın ilk pinini breadboard deliğine takar |
+| `led1 @ bb.a5` | Parçanın ilk pinini breadboard deliğine takar. **Gerekmez:** Breadboard sekmesi her devrenin kurulumunu delik delik kendisi çıkarır; devreye `breadboard` parçası ekleme, uçları doğrudan bağla. Yine de kendin taktıysan ve gerçekte sığıyorsa dizilimin korunur |
 | `# açıklama` | Yorum |
 
 Değerler: `220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`. Üç uçlu ve daha büyük parçalarda pin adı **zorunludur** (istisna: potansiyometre zincirde 1→3).
@@ -253,11 +253,11 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `role` | Röle Modülü 5V. IN aktifken COM-NO birleşir. | VCC GND IN NO COM NC | tetik=HIGH/LOW; kilif=pin/klemens | - |
 | `step-motor` | Step Motor + ULN2003. 2048 adım/tur redüktörlü motor ve sürücüsü. | IN1 IN2 IN3 IN4 GND VCC | kilif=pin/klemens | - |
 | `l298n` | L298N Motor Sürücü Modülü. İki motoru iki yönde sürer (2 A). ENA/ENB boşsa sürekli açık. | 12V GND 5V ENA IN1 IN2 IN3 IN4 ENB OUT1 OUT2 OUT3 OUT4 | kilif=modul/kablolu/klemens | - |
-| `tb6612` | TB6612FNG Motor Sürücü. Verimli, küçük motor sürücü (1,2 A). | VM VCC GND AO1 AO2 BO2 BO1 PWMA AIN2 AIN1 STBY BIN1 BIN2 PWMB | kilif=modul/kablolu/klemens | - |
-| `a4988` | A4988 Step Motor Sürücü. STEP her yükselişte bir adım atar. RST ile SLP birbirine bağlanmalı. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | kilif=modul/kablolu/klemens | - |
+| `tb6612` | TB6612FNG Motor Sürücü. Verimli, küçük motor sürücü (1,2 A). | VM VCC GND AO1 AO2 BO2 BO1 PWMA AIN2 AIN1 STBY BIN1 BIN2 PWMB | kilif=modul/kablolu/klemens; sira (mm, varsayılan 17.78) | - |
+| `a4988` | A4988 Step Motor Sürücü. STEP her yükselişte bir adım atar. RST ile SLP birbirine bağlanmalı. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | kilif=modul/kablolu/klemens; sira (mm, varsayılan 12.7) | - |
 | `nema17` | NEMA17 Step Motor. 200 adım/tur, iki bobinli. A4988 gibi sürücü ister. | 1A 1B 2A 2B | kilif=pin/klemens | - |
 | `pca9685` | PCA9685 16 Kanal Servo Sürücü. İki telle 16 servo ya da LED. VCC mantık, servoların beslemesi ayrı olmalı. | GND OE SCL SDA VCC V+ P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 | adres (metin, varsayılan 0x40); kilif=modul/kablolu/klemens | - |
-| `drv8833` | DRV8833 Motor Sürücü. Küçük robotlar için iki motorlu sürücü (1,5 A, 3-10 V). | IN1 IN2 IN3 IN4 GND VM OUT1 OUT2 OUT3 OUT4 | kilif=modul/kablolu/klemens | - |
+| `drv8833` | DRV8833 Motor Sürücü. Küçük robotlar için iki motorlu sürücü (1,5 A, 3-10 V). | IN1 IN2 IN3 IN4 GND VM OUT1 OUT2 OUT3 OUT4 | kilif=modul/kablolu/klemens; sira (mm, varsayılan 12.7) | - |
 | `l9110s` | L9110S Motor Sürücü. Ucuz iki motorlu sürücü (0,8 A). | A-1A A-1B B-1A B-1B VCC GND OA1 OA2 OB1 OB2 | kilif=modul/kablolu/klemens | - |
 | `vana` | Selenoid Vana. Elektrik verilince açılan vana (normalde kapalı). Transistör ya da röle ile sürülür, bobini koruma diyodu ister. | 1 2 | gerilim (V, varsayılan 24); akim (A, varsayılan 0.27); kilif=pin/klemens | - |
 | `pompa` | Diyaframlı Pompa. Basınç yükseldikçe daha çok akım çeker. Akım değeri en yüksek basınç içindir. | 1 2 | gerilim (V, varsayılan 24); akim (A, varsayılan 1); rpm (rpm, varsayılan 3000); kilif=pin/klemens | basinc (0…100 %) |
@@ -305,7 +305,7 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `pil-cr2032` | CR2032 Düğme Pil (3V). Küçük pil; birkaç mA verir. | + - | gerilim (V, varsayılan 3); icdirenc (Ω, varsayılan 15); kapasite (mAh, varsayılan 220) | - |
 | `irf520-modul` | IRF520 MOSFET Modülü. Küçük sinyalle motor, şerit LED gibi yükleri açıp kapatır. V+ ile VIN aynı hattır. | SIG VCC GND V+ V- VIN | kilif=modul/kablolu/klemens | - |
 | `tp4056` | TP4056 Lityum Pil Şarj Modülü. 5 V USB ile tek lityum pili 1 A akımla şarj eder. | IN+ IN- OUT+ BAT+ BAT- OUT- | kilif=modul/kablolu/klemens | - |
-| `seviye-cevirici` | Seviye Çevirici. 5 V ve 3,3 V kartları çift yönlü bağlar. I2C ile de çalışır. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | kilif=modul/kablolu/klemens | - |
+| `seviye-cevirici` | Seviye Çevirici. 5 V ve 3,3 V kartları çift yönlü bağlar. I2C ile de çalışır. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | kilif=modul/kablolu/klemens; sira (mm, varsayılan 10.16) | - |
 | `adaptor-24v` | 24V Adaptör. 24 V anahtarlamalı adaptör. Akım sınırını üstündeki etikete göre yaz. | + - | gerilim (V, varsayılan 24); icdirenc (Ω, varsayılan 0.15); akim (A, varsayılan 3); kilif=pin/klemens | - |
 
 ### Ölçüm
@@ -429,7 +429,9 @@ yazi ust 1.5 20,37 "Projem v1"
 
 Birim mm'dir. `<ad> x,y [açı] [alt] [kilit]` parçayı sabitler. SMD için parçaya kılıf yaz: `r1 = direnc 10k kilif=0805`. Kablolar için `konnektor-2` gibi parçalar kullan.
 
-Güç yolları hattın akımına göre kendiliğinden kalınlaşır. 2,5 A üstü çeken ya da vidayla bağlanacak parçaya `klemens`, karta oturmayıp kabloyla gelen modüle `kablolu` yaz: `v1 = vana 24V klemens`, `aci = as5600 kablolu`.
+Köşelere montaj deliği için `delik kose 3.2`, 5 A üstü kartlarda 2 oz bakır için `kural bakir=2` yaz.
+
+Güç yolları hattın akımına göre kendiliğinden kalınlaşır, 0,8 A üstü hatlar çevrelerindeki boş bakıra yayılır (`kural alan=yok` kapatır). Çıplak entegrelerin beslemesine 100 nF ekle: `c1 = kondansator 100nF`. 2,5 A üstü çeken ya da vidayla bağlanacak parçaya `klemens`, karta oturmayıp kabloyla gelen modüle `kablolu` yaz: `v1 = vana 24V klemens`, `aci = as5600 kablolu`.
 
 ## 3B yerleşim (isteğe bağlı)
 

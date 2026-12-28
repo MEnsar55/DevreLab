@@ -83,7 +83,7 @@ lcd = lcd1602-i2c address=0x27
 | `uno.{2..9} > x.{A,B,C,D,E,F,G,DP}` | Range |
 | `net SDA: uno.A4, lcd.SDA, oled.SDA` | Ends joined on the same line |
 | `uno.5V > lcd.VCC : red` | Wire color (red, black, blue, green, yellow, orange, purple, white, gray, brown, pink, cyan). Chosen automatically if you leave it out |
-| `led1 @ bb.a5` | Plugs the first pin of the part into a breadboard hole |
+| `led1 @ bb.a5` | Plugs the first pin of the part into a breadboard hole. **Not needed:** the Breadboard tab works out the build of every circuit hole by hole; do not add a `breadboard` part, connect the pins directly. If you do place parts yourself and they physically fit, your layout is kept |
 | `# note` | Comment |
 
 Values: `220`, `4k7`, `10k`, `1M`, `100nF`, `10uF`, `9V`. For parts with three or more leads the pin name is **required** (exception: a potentiometer in a chain is 1→3).
@@ -253,11 +253,11 @@ In connections, use the label printed on the board (`uno.13`, `esp.D23`). On ESP
 | `relay` | Relay Module 5V. COM and NO are joined while IN is active. | VCC GND IN NO COM NC | trigger=HIGH/LOW; package=pin/terminal | - |
 | `stepper-motor` | Stepper Motor + ULN2003. Geared motor with 2048 steps/turn and its driver. | IN1 IN2 IN3 IN4 GND VCC | package=pin/terminal | - |
 | `l298n` | L298N Motor Driver Module. Drives two motors in both directions (2 A). Always on if ENA/ENB are not connected. | 12V GND 5V ENA IN1 IN2 IN3 IN4 ENB OUT1 OUT2 OUT3 OUT4 | package=module/wired/terminal | - |
-| `tb6612` | TB6612FNG Motor Driver. Small, efficient motor driver (1.2 A). | VM VCC GND AO1 AO2 BO2 BO1 PWMA AIN2 AIN1 STBY BIN1 BIN2 PWMB | package=module/wired/terminal | - |
-| `a4988` | A4988 Stepper Driver. Takes one step on every rising edge of STEP. RST and SLP must be joined. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | package=module/wired/terminal | - |
+| `tb6612` | TB6612FNG Motor Driver. Small, efficient motor driver (1.2 A). | VM VCC GND AO1 AO2 BO2 BO1 PWMA AIN2 AIN1 STBY BIN1 BIN2 PWMB | package=module/wired/terminal; rowspacing (mm, default 17.78) | - |
+| `a4988` | A4988 Stepper Driver. Takes one step on every rising edge of STEP. RST and SLP must be joined. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | package=module/wired/terminal; rowspacing (mm, default 12.7) | - |
 | `nema17` | NEMA17 Stepper Motor. 200 steps/turn, two coils. Needs a driver such as the A4988. | 1A 1B 2A 2B | package=pin/terminal | - |
 | `pca9685` | PCA9685 16-Channel Servo Driver. 16 servos or LEDs over two wires. VCC is logic power; power the servos separately. | GND OE SCL SDA VCC V+ P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 | address (text, default 0x40); package=module/wired/terminal | - |
-| `drv8833` | DRV8833 Motor Driver. Dual motor driver for small robots (1.5 A, 3-10 V). | IN1 IN2 IN3 IN4 GND VM OUT1 OUT2 OUT3 OUT4 | package=module/wired/terminal | - |
+| `drv8833` | DRV8833 Motor Driver. Dual motor driver for small robots (1.5 A, 3-10 V). | IN1 IN2 IN3 IN4 GND VM OUT1 OUT2 OUT3 OUT4 | package=module/wired/terminal; rowspacing (mm, default 12.7) | - |
 | `l9110s` | L9110S Motor Driver. Low-cost dual motor driver (0.8 A). | A-1A A-1B B-1A B-1B VCC GND OA1 OA2 OB1 OB2 | package=module/wired/terminal | - |
 | `valve` | Solenoid Valve. A valve that opens when powered (normally closed). Driven by a transistor or relay; its coil needs a protection diode. | 1 2 | voltage (V, default 24); current (A, default 0.27); package=pin/terminal | - |
 | `pump` | Diaphragm Pump. Draws more current as pressure rises. The current value is for the highest pressure. | 1 2 | voltage (V, default 24); current (A, default 1); rpm (rpm, default 3000); package=pin/terminal | pressure (0…100 %) |
@@ -305,7 +305,7 @@ In connections, use the label printed on the board (`uno.13`, `esp.D23`). On ESP
 | `battery-cr2032` | CR2032 Coin Cell (3V). Small battery; supplies a few mA. | + - | voltage (V, default 3); internal (Ω, default 15); capacity (mAh, default 220) | - |
 | `irf520-module` | IRF520 MOSFET Module. Switches loads such as motors and LED strips with a small signal. V+ and VIN are the same line. | SIG VCC GND V+ V- VIN | package=module/wired/terminal | - |
 | `tp4056` | TP4056 Lithium Charger Module. Charges a single lithium cell at 1 A from 5 V USB. | IN+ IN- OUT+ BAT+ BAT- OUT- | package=module/wired/terminal | - |
-| `level-shifter` | Level Shifter. Connects 5 V and 3.3 V boards in both directions. Works with I2C too. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | package=module/wired/terminal | - |
+| `level-shifter` | Level Shifter. Connects 5 V and 3.3 V boards in both directions. Works with I2C too. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | package=module/wired/terminal; rowspacing (mm, default 10.16) | - |
 | `adapter-24v` | 24V Adapter. 24 V switching adapter. Enter the current limit printed on its label. | + - | voltage (V, default 24); internal (Ω, default 0.15); current (A, default 3); package=pin/terminal | - |
 
 ### Measurement
@@ -429,7 +429,9 @@ yazi ust 1.5 20,37 "My project v1"
 
 Units are mm. `kart` is the board size and corner radius; `kural` sets signal trace, power trace and clearance; `delik` is a mounting hole (diameter, position); `yazi ust` / `yazi alt` is text on the top / bottom side (height, position). `<name> x,y [angle] [alt] [kilit]` fixes a part (`alt`: bottom side, `kilit`: locked). For SMD, write the package on the part: `r1 = resistor 10k package=0805`. Use parts such as `connector-2` for wires.
 
-Power traces get wider by themselves according to the current. Write `terminal` on parts that draw more than 2.5 A or are screwed on, and `wired` on modules that sit away from the board: `v1 = valve 24V terminal`, `angle = as5600 wired`.
+For mounting holes in the corners write `delik kose 3.2`; for boards above 5 A, `kural bakir=2` selects 2 oz copper.
+
+Power traces get wider by themselves according to the current, and nets above 0.8 A spread into the free copper around them (`kural alan=yok` turns this off). Add 100 nF at the supply of bare chips: `c1 = capacitor 100nF`. Write `terminal` on parts that draw more than 2.5 A or are screwed on, and `wired` on modules that sit away from the board: `v1 = valve 24V terminal`, `angle = as5600 wired`.
 
 ## 3D placement (optional)
 

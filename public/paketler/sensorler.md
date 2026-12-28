@@ -1,6 +1,6 @@
 ---
 ad: Ek Sensörler
-surum: 1.1.0
+surum: 1.2.0
 aciklama: Alev, ses, engel, çizgi, yağmur, gaz, ışık, dokunmatik, nabız, pH ve benzeri modüller
 ---
 
@@ -61,6 +61,7 @@ ad: 5 Kanal Çizgi Sensörü
 takma: qtr-5 cizgi5
 kategori: Sensörler
 aciklama: Çizgi izleyen robot için. Çizginin altındaki kanal HIGH olur.
+baglanti: kabloyla
 ust: VCC GND S1 S2 S3 S4 S5
 surgu: cizgi -100..100 = 0 %
 cikis: S1 = eger(abs(cizgi-(-80))<30,VCC,0)
@@ -77,6 +78,7 @@ ad: Yağmur Sensörü
 takma: rain
 kategori: Sensörler
 aciklama: Islandıkça AO düşer.
+baglanti: kabloyla
 ust: VCC GND DO AO
 surgu: yagmur 0..100 = 0 %
 cikis: AO = VCC*(1-0.9*yagmur/100)
@@ -90,6 +92,7 @@ ad: Su Seviye Sensörü
 takma: water-level
 kategori: Sensörler
 aciklama: Su yükseldikçe çıkış artar.
+baglanti: kabloyla
 ust: VCC GND S
 surgu: su 0..100 = 0 %
 cikis: S = VCC*0.65*su/100
@@ -201,6 +204,7 @@ ad: Nabız Sensörü
 takma: pulse-sensor kalp-atisi
 kategori: Sensörler
 aciklama: Her kalp atışında çıkışta tepe oluşur.
+baglanti: kabloyla
 ust: VCC GND S
 surgu: nabiz 40..180 = 75 atım/dk
 cikis: S = VCC*(0.5+0.25*pow(max(0,sin(6.2832*nabiz/60*t)),6)-0.04*max(0,sin(6.2832*nabiz/60*t-1.2)))
@@ -213,6 +217,7 @@ ad: Sharp Kızılötesi Mesafe (10-80 cm)
 takma: gp2y0a21 sharp
 kategori: Sensörler
 aciklama: Uzaklaştıkça gerilim eğri biçimde düşer.
+baglanti: kabloyla
 ust: VCC GND OUT
 surgu: mesafe 10..80 = 30 cm
 cikis: OUT = min(3.1,27.86*pow(mesafe,-1.15))
@@ -248,6 +253,7 @@ ad: Kuvvet Sensörü (FSR)
 takma: fsr kuvvet
 kategori: Sensörler
 aciklama: Bastıkça çıkış artar.
+baglanti: kabloyla
 ust: VCC GND AO
 surgu: kuvvet 0..100 = 0 N
 cikis: AO = VCC*kuvvet/(kuvvet+25)
@@ -260,6 +266,7 @@ ad: Esneklik (Flex) Sensörü
 takma: flex
 kategori: Sensörler
 aciklama: Büküldükçe çıkış düşer.
+baglanti: kabloyla
 ust: VCC GND AO
 surgu: bukulme 0..90 = 0 °
 cikis: AO = VCC*10/(10+25+bukulme*0.8)
@@ -272,6 +279,7 @@ ad: pH Sensörü
 takma: ph
 kategori: Sensörler
 aciklama: pH 7 iken 2,5 V; asitte yükselir.
+baglanti: kabloyla
 ust: VCC GND PO
 surgu: ph 0..14 = 7
 cikis: PO = 2.5+(7-ph)*0.18
@@ -284,6 +292,7 @@ ad: TDS Su Kalitesi
 takma: tds
 kategori: Sensörler
 aciklama: Sudaki çözünmüş madde.
+baglanti: kabloyla
 ust: VCC GND A
 surgu: tds 0..1000 = 200 ppm
 cikis: A = 2.3*tds/1000
@@ -296,6 +305,7 @@ ad: Bulanıklık Sensörü
 takma: turbidity
 kategori: Sensörler
 aciklama: Su bulandıkça gerilim düşer.
+baglanti: kabloyla
 ust: VCC GND A
 surgu: bulanik 0..100 = 0 %
 cikis: A = 4.2*(1-bulanik/125)
@@ -369,6 +379,7 @@ ad: Kapasitif Toprak Nem Sensörü
 takma: capacitive-soil
 kategori: Sensörler
 aciklama: Paslanmaz. Nem arttıkça gerilim düşer.
+baglanti: kabloyla
 ust: GND VCC AOUT
 surgu: nem 0..100 = 40 %
 cikis: AOUT = min(VCC,3)*(0.93-0.0055*nem)
@@ -417,6 +428,7 @@ ad: Manyetik Kapı Sensörü Modülü
 takma: reed kapi-sensoru
 kategori: Sensörler
 aciklama: Kapı kapalıyken OUT LOW, açılınca HIGH olur.
+baglanti: kabloyla
 ust: VCC GND OUT
 surgu: acik 0..1 = 0
 cikis: OUT = eger(acik>0.5,VCC,0)

@@ -2,29 +2,35 @@ import type { Circuit, Diag } from '../types'
 import { fizikOf } from '../fizik'
 import type { Pcb } from '../pcb/pcb'
 import { don } from '../pcb/geo'
-import { KALINLIK, kartKutulari } from '../pcb/kart3b'
+import { KALINLIK, kartKutulari, milKare } from '../pcb/kart3b'
+import { footBox } from '../pcb/pcb'
+import { ACIK, GOZ, type AcikTanim } from './aciklik'
 import { sinir, type Tri, type V3 } from './ag3'
 import { ciftYap, enDerin, muafYaz, nesneYap, tara, zatenIcice, type Aci, type Deger, type Hareket, type Sure } from './tarama'
 import { BIRIM_POZ, carp, govdePozlari, ters, uygula, yerPozu, type Poz, type Sistem } from './sistem'
 /** Yerel eksenlerinde kutu: merkez + yarı boylar */
-export interface Kutu { ad: string; tur: 'kart' | 'parca' | 'bacak' | 'soket'; m: V3; h: V3; tahmin: boolean; sicak: boolean; etiket?: string }
+export interface Kutu { ad: string; tur: 'kart' | 'parca' | 'bacak' | 'soket'; m: V3; h: V3; tahmin: boolean; sicak: boolean; etiket?: string; /** Kapaktan dışarı çıkabilen ince uç */ mil?: boolean }
+/** Kapakta açılması gereken yer: p ortası, ust parçanın üstü */
+export interface Acik3 { ad: string; tur: AcikTanim['tur']; p: [number, number]; b: [number, number]; ust: number; dokun?: boolean }
 export interface Delik3 { ad: string; p: V3; r: number }
 /** Yerleştirilen şeyin (kart ya da parça) gövde kutuları, soketleri ve vida delikleri; başlangıç noktası tabanının ortası */
-export interface Cisim { ad: string; kutular: Kutu[]; soketler: Kutu[]; delikler: Delik3[]; taban: number; tahmin: boolean }
+export interface Cisim { ad: string; kutular: Kutu[]; soketler: Kutu[]; delikler: Delik3[]; taban: number; tahmin: boolean; acik: Acik3[]; /** Dışarıya kablo giden bağlantılar: başlığın ortası, eni ve z'si */ kablo: { ad: string; p: V3; en: number }[]; /** Yönü bilinmeyen sensörler */ goz: string[] }
 const kt = (ad: string, tur: Kutu['tur'], a: V3, b: V3, x: Partial<Kutu> = {}): Kutu => ({ ad, tur, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], h: [(b[0] - a[0]) / 2, (b[1] - a[1]) / 2, (b[2] - a[2]) / 2], tahmin: false, sicak: false, ...x })
 const PAY = 0.02
 export function cisimYap(ad: string, cc: Circuit, pcb: Pcb | null): Cisim | null {
   if (ad === 'pcb') {
     if (!pcb) return null; const w = pcb.w / 2, h = pcb.h / 2, soketler: Kutu[] = []
-    const K = kartKutulari(pcb, cc).map(k => kt(k.ad, k.tur, [k.x0 - w, k.y0 - h, k.z0], [k.x1 - w, k.y1 - h, k.z1], { tahmin: k.tahmin, sicak: k.sicak }))
+    const K = kartKutulari(pcb, cc).map(k => kt(k.ad, k.tur, [k.x0 - w, k.y0 - h, k.z0], [k.x1 - w, k.y1 - h, k.z1], { tahmin: k.tahmin, sicak: k.sicak, ...(k.mil ? { mil: true } : {}) })), acik: Acik3[] = [], kablo: Cisim['kablo'] = [], goz: string[] = []
+    for (const f of pcb.feet) { const q = footBox(f), x = (q.x0 + q.x1) / 2 - w, y = pcb.h - (q.y0 + q.y1) / 2 - h; if (f.ref[0] === 'J') { kablo.push({ ad: f.c, p: [x, y, KALINLIK + 5.5], en: Math.max(f.w, f.h) }); continue } if (f.alt || f.sm) continue; if (GOZ.has(f.type)) goz.push(f.c); const A = ACIK[f.type]; if (A) for (const o of A.yer ?? [[0, 0]]) { const k = don(o[0], o[1], f.rot); acik.push({ ad: f.c, tur: A.tur, p: [x + k[0], y - k[1]], b: f.rot % 180 ? [A.b[1], A.b[0]] : A.b, ust: Math.max(...K.filter(k => k.ad === f.c && k.tur === 'parca').map(k => k.m[2] + k.h[2])), dokun: A.dokun }) } }
     for (const f of pcb.feet) { const d = cc.defs.get(f.c); if (!d) continue
       for (const s of f.giris ?? []) { const q = s.r, a = don(q[0], q[1], f.rot), b = don(q[2], q[3], f.rot), z = f.alt ? -10 : KALINLIK + (d.board ? 3 : 1)
         soketler.push(kt(f.c, 'soket', [f.x + Math.min(a[0], b[0]) - w, pcb.h - f.y - Math.max(a[1], b[1]) - h, z], [f.x + Math.max(a[0], b[0]) - w, pcb.h - f.y - Math.min(a[1], b[1]) - h, z + 7], { etiket: s.ad })) } }
-    return { ad, kutular: K, soketler, delikler: pcb.delikler.map(d => ({ ad, p: [d.x - w, pcb.h - d.y - h, 0], r: d.d / 2 })), taban: 0, tahmin: false }
+    return { ad, kutular: K, soketler, delikler: pcb.delikler.map(d => ({ ad, p: [d.x - w, pcb.h - d.y - h, 0], r: d.d / 2 })), taban: 0, tahmin: false, acik, kablo, goz }
   }
   const c = cc.comps.find(q => q.id === ad); if (!c) return null; const F = fizikOf(cc.defs.get(ad)!, c.props), w = F.en / 2, h = F.boy / 2, z = F.yukseklik
   const soketler = (F.soketler ?? []).map(s => { const g = s.gen / 2, x = s.konum - w, y = h - s.konum, q: [number, number, number, number] = s.kenar === 'ust' ? [x - g, h, x + g, h + s.bosluk] : s.kenar === 'alt' ? [x - g, -h - s.bosluk, x + g, -h] : s.kenar === 'sol' ? [-w - s.bosluk, y - g, -w, y + g] : [w, y - g, w + s.bosluk, y + g]; return kt(ad, 'soket', [q[0], q[1], Math.min(1, z / 4)], [q[2], q[3], Math.min(z, 9)], { etiket: s.ad }) })
-  return { ad, kutular: [kt(ad, 'parca', [-w, -h, 0], [w, h, z], { tahmin: F.kaynak === 'tahmin', sicak: !!F.sicak })], soketler, delikler: (F.delikler ?? []).map(([x, y, d]) => ({ ad, p: [x - w, h - y, 0], r: d / 2 })), taban: 0, tahmin: F.kaynak === 'tahmin' }
+  const A = ACIK[c.type], uc = A?.mil ? Math.max(0, Math.min(A.mil[1], z - 2)) : 0, yer = A?.yer ?? [[0, 0]], th = F.kaynak === 'tahmin'
+  return { ad, acik: A ? yer.map(o => ({ ad, tur: A.tur, p: [o[0], -o[1]], b: A.b, ust: z, dokun: A.dokun })) : [], kablo: [], goz: GOZ.has(c.type) ? [ad] : [], kutular: [kt(ad, 'parca', [-w, -h, 0], [w, h, z - uc], { tahmin: th, sicak: !!F.sicak }), ...(uc ? yer.map(o => { const r = milKare(A.mil![0]); return kt(ad, 'parca', [o[0] - r, -o[1] - r, z - uc], [o[0] + r, -o[1] + r, z], { tahmin: th, mil: true }) }) : [])], soketler, delikler: (F.delikler ?? []).map(([x, y, d]) => ({ ad, p: [x - w, h - y, 0], r: d / 2 })), taban: 0, tahmin: F.kaynak === 'tahmin' }
 }
 /** İki eğik kutu: artı sonuç iç içe geçme derinliği, eksi sonuç aradaki boşluk (mm) */
 export function kutuKutu(a: Kutu, A: Poz, b: Kutu, B: Poz): number {

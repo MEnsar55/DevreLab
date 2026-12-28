@@ -14,7 +14,7 @@ const SOZ = cift(`deger=value guc=power gerilim=voltage kilif=package renk=color
  konum=position sicaklik=temperature nem=humidity isik=light mesafe=distance hareket=motion gaz=gas basinc=pressure agirlik=weight donus=rotation yatis=roll yunuslama=pitch kod=code tus=key basili=pressed gonder=send
  alev=flame ses=sound siyah=black cizgi=line yagmur=rain su=water miknatis=magnet titresim=vibration egim=tilt dokunma=touch kirlilik=pollution alkol=alcohol nabiz=pulse kuvvet=force bukulme=bend bulanik=turbidity alan=field acik=open
  kirmizi=red mavi=blue yesil=green sari=yellow turuncu=orange mor=purple beyaz=white gri=gray kahverengi=brown pembe=pink camgobegi=cyan
- delikli=tht aktif=active pasif=passive katot=cathode anot=anode sinus=sine kare=square ucgen=triangle klemens=terminal modul=module kablolu=wired kapasite=capacity bobin=coil kimlik=id aralik=range aci=angle model=model tork=torque evet=yes hayir=no`)
+ delikli=tht aktif=active pasif=passive katot=cathode anot=anode sinus=sine kare=square ucgen=triangle klemens=terminal modul=module kablolu=wired kapasite=capacity bobin=coil kimlik=id sira=rowspacing aralik=range aci=angle model=model tork=torque evet=yes hayir=no`)
 const ters = new Map([...SOZ].map(([a, b]) => [b, a])); ters.set('grey', 'gri'); ters.set('through-hole', 'delikli')
 const tipTers = new Map([...TIP].flatMap(([a, b]) => b.split('/').map(x => [x, a] as [string, string])))
 export const tipEn = (id: string) => TIP.get(id)?.split('/')[0] ?? id

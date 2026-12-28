@@ -9,6 +9,7 @@ Devreni metinle yaz; çizilsin, kablolansın, çalışsın, test edilsin, PCB'si
 | | |
 |---|---|
 | ![PCB görünümü](docs/gorseller/pcb.png)<br>Otomatik yerleşen ve yolları çizilen PCB | ![3B görünüm](docs/gorseller/3b.png)<br>Aynı devrenin 3B görünümü |
+| ![Breadboard kurulumu](docs/gorseller/breadboard.png)<br>Devrenin breadboard'a kurulumu, adım adım | ![Baskı denetimi](docs/gorseller/denetim.png)<br>Sipariş öncesi baskı denetimi |
 | ![Osiloskop](docs/gorseller/osiloskop.png)<br>NE555 devresi ve osiloskop | ![English interface](docs/gorseller/english.png)<br>İngilizce arayüz / English interface |
 
 ```devre
@@ -63,17 +64,27 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 | Senaryo | Devreyi kendiliğinden sınayan testler |
 | Ölçüm | Osiloskop, seri çizici, canlı değişkenler, kablo gerilimleri |
 | Gerçek kart | USB'den tek tuşla yükleme (Arduino, ESP32/8266, Deneyap, Pico; STM32 için ST-Link), Türkçe derleme hataları, gerçek seri monitör |
-| PCB | Otomatik yerleşim ve yol, hattın akımına göre yol genişliği, daha iyi yerleşim arama, elle çizim (canlı kural denetimiyle), SMD, toprak dolgusu, yazı, montaj deliği; Gerber, delik, malzeme ve dizgi listesi, evde baskı |
-| 3B | Devre ve PCB, simülasyonla birlikte canlı; kart GLB ve STL olarak dışa aktarılır |
+| PCB | Otomatik yerleşim ve yol, hattın akımına göre yol genişliği, daha iyi yerleşim arama, elle çizim (canlı kural denetimiyle), SMD, toprak ve güç alanları, yazı, montaj deliği; siparişten önce baskı denetimi, akım ve ısı haritası; Gerber X2, delik, malzeme ve dizgi listesi, evde baskı |
+| Breadboard | Devrenin breadboard'a kurulmuş hâli: hangi bacak hangi deliğe, hangi kablo nereden nereye; adım adım kurulum, gereken kablolar, simülasyonla canlı. Parçalar gerçek boyundadır; `@` ile kendin dizdiysen dizilimin korunur |
+| 3B | Devre, breadboard ve PCB, simülasyonla birlikte canlı; **Taşı** ile parçaları ve kabloları fareyle yerleştirme; kart GLB ve STL olarak dışa aktarılır |
 | Sistem | Kartı, motorları ve algılayıcıları kendi 3B gövdenin (STL, GLB) içine yerleştirme; gövde–gövde ve parça–gövde çarpışması eklemin bütün aralığında, başladığı açıyla; kapalı soket, ulaşılmayan vida, sıcak parça ve duvardan geçen kablo denetimi; kablo boyu, kesiti, kesim listesi, açı–boşluk tablosu |
 | Güç | Her besleme hattının ortalama ve en yüksek akımı, kaynağın payı, pil süresi, gereken PCB yolu |
 | Malzeme | Alınacak ürün, mağaza, TL fiyat, elindekiler, muadiller ve toplam; CSV olarak iner |
+
+## Baskıya hazır PCB
+
+![Baskı denetimi](docs/gorseller/denetim.png)
+
+- **Güç dağıtımı:** 0,8 A üstü hatlar çevrelerindeki boş bakıra yayılır, sıkışan hat öbür yüze de geçer, yüklü geçişin yanına yenileri konur, dar kalan GND'nin iki yüzü dikilir.
+- **Akım ve ısı:** Kartın gerçek bakırı (yol, geçiş, ped, alan) direnç ağı olarak çözülür. Her hattın akımı, en dar yerin sınıra oranı, yüklere kadar gerilim düşümü ve kartın ısı haritası gösterilir.
+- **Baskı denetimi:** Bağlantı, aralık, akım, sıcaklık, konnektör, besleme kondansatörü, üretici sınırları, lehim köprüsü ve montaj deliği denetlenir. Üretim dosyaları geri okunup devreyle karşılaştırılır. Önerilerin çoğu tek tuşla düzelir.
+- **Paket:** Gerber X2, iş dosyası, delik dosyaları, malzeme listesi ve sipariş bilgileri; yüzey montaj parça varsa dizgi dosyaları da.
 
 ## Gövde çizme
 
 STL dosyan yoksa gövdeyi DevreLab'da çiz: **Sistem → Yeni gövde çiz**.
 
-- **Karta göre kutu:** PCB'ne ya da seçtiğin karta göre kutuyu kapağı, vida ayakları, soket açıklıkları ve havalandırmasıyla hazırlar.
+- **Karta göre kutu:** PCB'ne ya da seçtiğin karta göre kutuyu kapağı, vida ayakları, soket açıklıkları ve havalandırmasıyla hazırlar. Ekran, düğme, LED, mil ve sensörler için kapağı, kabloyla bağlanan parçalar için en yakın duvarı açar; yönünü bilmediği sensörü söyler.
 - **Fareyle:** paletten şekli seç, gövdenin yüzüne tıkla; turuncu noktalardan tutup boyutlandır, oklarla taşı. *Çizim* ile köşelere tıklayarak serbest biçim çizilir. Kendi STL dosyana da delik ve yazı eklenir.
 - **Kısayollar:** G taşı, R döndür, ok tuşları 1 mm (Shift ile 0,1), Ctrl+D çoğalt, Delete sil, Esc vazgeç. Tutamaçta Shift ince ayar, Alt iki yana büyütür.
 - **Ölçüler birbirine bağlanabilir:** `duvar = 2` yazıp her yerde `duvar` kullan; `kullan kutu` satırı kapağa kutunun ölçülerini verir.
@@ -104,7 +115,7 @@ node dist-cli/devrelab.mjs --help
 |---|---|
 | `denetle proje.md` | Devre, kod, güç ve yerleşim hataları |
 | `calistir proje.md` | Senaryoyu koşar; başarısızsa çıkış kodu 1 |
-| `pcb proje.md --cikti kart` | Gerber, delik, malzeme listesi, GLB, STL |
+| `pcb proje.md --cikti kart` | Baskı denetimi, akım ve ısı özeti; Gerber, delik, malzeme listesi, GLB, STL. `--duzelt` önerileri projeye yazar |
 | `malzeme` · `guc` · `sistem` | Alışveriş toplamı · akım payları · çarpışma ve kablolar (`--cikti` ile `kablolar.csv` ve `aciklar.csv`) |
 | `sekil proje.md --cikti baski` | Çizilen gövdelerin ölçüsü, denetimi, STL ve 3MF dosyaları |
 | `goruntu proje.md --gorunum sistem --aci 35,25 --boyut 1920x1080` | Resim (Chrome ya da Edge gerekir) |
@@ -139,7 +150,8 @@ Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://g
 - Sistem denetimi parçaları kutu, kabloları düz parçalar olarak ele alır; esneme ve üretim payı hesaba katılmaz. Çarpışma sayılması için 0,15 mm'den fazla iç içe geçme gerekir. STEP dosyası açılmaz, CAD programından STL ya da GLB al. "Tahmini ölçü" yazan parçayı kumpasla ölçüp `olcu:` ile düzelt.
 - Çizilen gövdede kenar yuvarlama kutu, silindir, altıgen ve içe girintisi olmayan çizimlerde yapılır; birleşen iki şeklin arasındaki kenar yuvarlanamaz, vida dişi açılmaz. STEP olarak dışa aktarılmaz. Vida ve soket ölçüleri standart değerlerdir; yazıcının payına göre bir deneme parçası bas.
 - Güç hesabındaki akımlar tipik değerlerdir; motorların kalkış akımı modele göre değişir.
-- `tests/gerber.test.ts` üretilen Gerber dosyalarını devreyle ayrıca karşılaştırır (kısa devre ve kopukluk). Yine de Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
+- PCB akım hesabı bütün yüklerin aynı anda en yüksek akımı çektiğini sayar. Isı haritası yalnız bakırda doğan ısıyı gösterir; regülatör ve transistör gibi parçaların kendi ısısı dahil değildir. Sınırlar IPC-2221'e göre 10 °C ısınmadır.
+- `tests/gerber.test.ts` üretilen Gerber dosyalarını devreyle ayrıca karşılaştırır (kısa devre ve kopukluk), `tests/gucrastgele.test.ts` rastgele yüksek akımlı kartları zorlar. Hiçbir kart henüz bir üreticide bastırılıp denenmedi. Yine de Gerber dosyalarını sipariş vermeden önce üreticinin önizlemesinde denetle.
 
 ## Kartların internet erişimi
 

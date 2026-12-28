@@ -1,6 +1,6 @@
 /** Uygulamanın DRC ve bağlantı koduna hiç güvenmeyen denetçi: Gerber ve delik dosyalarını okuyup bakırı noktalara boyar, birbirine değen bakırı bulur. */
-import type { Pad } from '../src/core/pcb/tip'
-export interface Bakir { g: number; W: number; H: number; kat: Uint8Array[]; al(kat: number, x: number, y: number): number; parca: number }
+import type { Pad } from './tip'
+export interface Bakir { g: number; W: number; H: number; kat: Uint8Array[]; al(kat: number, x: number, y: number): number; parca: number; et: Int32Array[]; kok(i: number): number }
 export function bakirOku(f: Record<string, string>, w: number, h: number, g = 0.05, ic: [Pad, Pad][] = []): Bakir {
   const W = Math.ceil(w / g) + 2, H = Math.ceil(h / g) + 2, kat = ['F_Cu', 'B_Cu'].map(k => { const s = Object.entries(f).find(([a]) => a.includes(k))?.[1]; return s ? boya(s, W, H, g) : new Uint8Array(W * H) })
   const et = kat.map(() => new Int32Array(W * H)), P: number[] = [0], bul = (i: number) => { while (P[i] !== i) i = P[i] = P[P[i]]; return i }
@@ -11,7 +11,7 @@ export function bakirOku(f: Record<string, string>, w: number, h: number, g = 0.
   const al = (L: number, x: number, y: number) => { const X = Math.round(x / g), Y = Math.round((h - y) / g); for (let r = 0; r < 30; r++) for (const [a, b] of r ? [[r, 0], [-r, 0], [0, r], [0, -r]] : [[0, 0]]) { const e = et[L][(Y + b) * W + X + a]; if (e) return bul(e) } return 0 }
   // kartın kendi içinden birleştirdiği pinler (Uno'da SCL ile A5 gibi)
   for (const [p, q] of ic) { const a = al(1, p.x, p.y), c = al(1, q.x, q.y); if (a && c) P[bul(a)] = bul(c) }
-  return { g, W, H, kat, parca: P.length - 1, al }
+  return { g, W, H, kat, parca: P.length - 1, al, et, kok: bul }
 }
 function boya(s: string, W: number, H: number, g: number): Uint8Array {
   const K = new Uint8Array(W * H), ap: Record<string, { t: string; a: number; b: number }> = {}; let c: { t: string; a: number; b: number } | null = null, x = 0, y = 0, renk = 1, alan: [number, number][] | null = null
@@ -26,7 +26,12 @@ function boya(s: string, W: number, H: number, g: number): Uint8Array {
     else if ((m = l.match(/^X(-?\d+)Y(-?\d+)D0([123])\*$/))) { const X = +m[1] / 1e6, Y = +m[2] / 1e6; if (alan) alan.push([X, Y]); else if (m[3] === '1') hat(x, y, X, Y, c!.a / 2); else if (m[3] === '3') { const { t, a, b } = c!; if (t === 'R') kutu(X - a / 2, Y - b / 2, X + a / 2, Y + b / 2, (p, q) => Math.abs(p - X) <= a / 2 && Math.abs(q - Y) <= b / 2); else { const r = Math.min(a, b) / 2, dx = a / 2 - r, dy = b / 2 - r; hat(X - dx, Y - dy, X + dx, Y + dy, r) } } x = X; y = Y } }
   return K
 }
-import type { Pcb } from '../src/core/pcb/pcb'
+import type { Pcb } from './pcb'
+/** Dosyadaki bakırda, ayrı hatlar arasında ölçülen en dar aralık (mm); ölçüm hassasiyeti nokta boyu kadardır */
+export function gerberAralik(f: Record<string, string>, w: number, h: number, g = 0.05): number {
+  const K = bakirOku(f, w, h, g), R = Math.ceil(0.6 / g); let en = R * R
+  for (const L of [0, 1]) { const E = K.et[L]; for (let y = 1; y < K.H - 1; y++) for (let x = 1; x < K.W - 1; x++) { const i = y * K.W + x, e = E[i]; if (!e || (E[i + 1] && E[i + K.W] && E[i - 1] && E[i - K.W])) continue; for (let r = 1; r * r < en; r++) for (const [a, b] of [[r, 0], [0, r]]) for (let q = -r; q <= r; q++) { const X = x + (a || q), Y = y + (b || q); if (X < 0 || Y < 0 || X >= K.W || Y >= K.H) continue; const z = E[Y * K.W + X]; if (z && K.kok(z) !== K.kok(e)) en = Math.min(en, r * r + q * q) } } } return Math.sqrt(en) * g
+}
 /** Gerber'deki bakırı bağlantı listesiyle karşılaştırır */
 export function gerberDenetle(b: Pcb, f: Record<string, string>): { kisa: string[]; kopuk: string[] } {
   const K = bakirOku(f, b.w, b.h, 0.05, b.pads.flatMap(p => p.g ? b.pads.filter(q => q !== p && q.c === p.c && q.g === p.g).map(q => [p, q] as [Pad, Pad]) : [])), kisa: string[] = [], kopuk: string[] = [], sahip = new Map<number, [number, string]>(), ilk = new Map<number, [number, string]>()

@@ -4,6 +4,7 @@ import { isPython } from './mcu/dil'
 import { blocks, norm, registry, type Registry } from './registry'
 import { dil, t } from './ceviri'
 import { BLOK, blokEn, sozEn, sozTr, tipEn } from './ingilizce'
+import type { KabloYolu } from './router'
 import type { Circuit, Comp, Diag, End, PartDef, PinDef, Wire } from './types'
 
 export const WIRE_COLORS: Record<string, string> = { kirmizi: '#e5383b', siyah: '#2b2d31', mavi: '#2f7de1', yesil: '#2a9d4a', sari: '#e9b91a', turuncu: '#f3722c', mor: '#8b5cf6', beyaz: '#d9dce1', gri: '#868e96', kahverengi: '#8d5524', pembe: '#ec4899', camgobegi: '#12a5b8' }
@@ -172,6 +173,17 @@ export const ozelAd = (id: string) => id.startsWith(OZEL) ? id.slice(OZEL.length
 export function parseCustoms(d: Doc, diags: Diag[] = []): PartDef[] { return d.kartlar.map(k => { const i = k.indexOf('\n'); const p = parseBoard(k.slice(i + 1), k.slice(0, i) as any, diags); if (p) { p.custom = true; if (!p.board) { p.alias = [p.id, ...p.alias.filter(a => a !== p.id)]; p.id = OZEL + p.id } } return p }).filter((x): x is PartDef => !!x) }
 export function parsePlacement(s: string, comps: Comp[]) { const m = new Map(comps.map(c => [c.id, c])); for (const l of s.split('\n')) { const q = l.trim().match(/^(\S+)\s+(-?\d+)[,\s]\s*(-?\d+)(?:\s+(\d+))?$/); const c = q && m.get(q[1]); if (c) { c.x = Math.round(+q![2] / 10) * 10; c.y = Math.round(+q![3] / 10) * 10; if (q![4]) c.rot = ((+q![4] % 360) as any); c.placed = true } } }
 export const writePlacement = (cs: Comp[]) => cs.filter(c => c.placed && !c.plug).map(c => `${c.id} ${c.x},${c.y}${c.rot ? ' ' + c.rot : ''}`).join('\n')
+
+/** Elle çekilen kablo yolları, yerleşim bloğunda: kablo uno.D13 r1.1 270,50 270,120 */
+export function parseKablolar(s: string, cc: Circuit): Map<Wire, KabloYolu> {
+  const m = new Map<Wire, KabloYolu>(); for (const l of s.split('\n')) { const q = l.trim().match(/^(?:kablo|cable)\s+([^\s.]+)\.(\S+)\s+([^\s.]+)\.(\S+)((?:\s+-?\d+,-?\d+)+)$/i); if (!q) continue
+    const pts = q[5].trim().split(/\s+/).map(x => x.split(',').map(v => Math.round(+v / 10) * 10) as [number, number]), uy = (e: End, c: string, p: string) => { if (e.c !== c) return false; const d = cc.defs.get(c)!, x = findPin(d, p); return !!x && (e.fixed ? x.n === e.p : pinGroup(d, findPin(d, e.p)!).includes(x)) }
+    for (const w of cc.wires) { if (m.has(w)) continue; if (uy(w.a, q[1], q[2]) && uy(w.b, q[3], q[4])) { m.set(w, { a: q[2], b: q[4], pts }); break } if (uy(w.b, q[1], q[2]) && uy(w.a, q[3], q[4])) { m.set(w, { a: q[4], b: q[2], pts: pts.reverse() }); break } } }
+  return m
+}
+export const writeKablolar = (m: Map<Wire, KabloYolu>) => [...m].map(([w, k]) => `${dil.en ? 'cable' : 'kablo'} ${w.a.c}.${k.a} ${w.b.c}.${k.b} ${k.pts.map(p => p.join(',')).join(' ')}`).join('\n')
+/** Kablonun bir ucunu başka pine takar; satırdaki öteki bağlantılar korunur */
+export function ucDegistir(src: string, c: Circuit, w: Wire, yan: 'a' | 'b', yeni: End): string { const L = src.split('\n'); L.splice(w.line - 1, 1, ...c.wires.filter(q => q.line === w.line).map(q => wireText(q === w ? { ...q, [yan]: yeni } : q))); return L.join('\n') }
 
 // ---- Metin tabanlı düzenleme: arayüzdeki her işlem DSL metnine dönüşür (geri alma = metin geçmişi)
 const yazSoz = (s: any) => dil.en && typeof s === 'string' ? sozEn(s) : s
