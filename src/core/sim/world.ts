@@ -6,6 +6,7 @@ import { DEVICES } from './devices'
 import type { Compiled } from '../mcu/codegen'
 import { derle } from '../mcu/derle'
 import { Sketch } from '../mcu/runtime'
+import { Telefon } from './telsiz'
 
 export interface AgYanit { status: number; body: string; err?: string }
 export interface AgIstek { method: string; url: string; headers: Record<string, string>; body: string }
@@ -21,8 +22,11 @@ export interface Dev {
   frame?(us: number): void                 // arayüz karesi sonu
   kala?(h: number): number                 // bu gidişle bir eşiğin geçilmesine kalan süre (us); adım ona göre kısalır
   i2c?: { addr: number; sda: number; scl: number; ok: () => boolean; rx: (b: number[]) => void; tx?: (n: number) => number[] }
+  /** I2C çoklayıcının seçili kolları */ i2cKol?: () => [number, number][]
   burst?(kind: string, node: number, data: any): boolean
 }
+/** Seri hattı dinleyen uç. seviye: alıcı pinin o an okuduğu mantık düzeyi, belirsizse -1 */
+export interface SeriUc { ad: string; dev?: boolean; rx: number; tx: number; seviye: () => number; hiz: () => number; al: (s: string, baud: number, kim: string) => void }
 export interface Ctx { c: Comp; def: PartDef; w: World; n: (p: string) => number; inp: (k: string) => any; view: any; v: (a: number, b: number) => number }
 /** Kart: GPIO durumu + besleme */
 export class BoardPins {
@@ -36,6 +40,8 @@ export class World {
   t = 0; nl: Netlist; s: Solver; devs: Dev[] = []; boards: BoardPins[] = []; views = new Map<string, any>(); inputs: Record<string, Record<string, any>>
   diags: Diag[] = []; private dk = new Set<string>(); nodeOf: Int32Array; names: string[] = []
   dyn = false; nl_ = false; private dt = 50; private dtMax = 500; dirty = true; private q: { t: number; f: () => void }[] = []
+  tel = new Telefon(this); /** Seri konuşan modüllerin alıcıları */ seriUclar: SeriUc[] = []; private hatlar = new Map<string, { t: number; l: SeriUc[] }>()
+  /** Arayüz verirse kameranın gördüğü gerçek görüntü */ kamera?: (kart: string, w: number, h: number, t: number) => Uint8ClampedArray | null
   ag: Ag = { mod: 'sanal', gunluk: [], taklit: [] }; web = new Map<string, WebIstek[]>(); webSon: { status: number; tur: string; body: string } | null = null
   serial = new Map<string, string>(); compiled = new Map<string, Compiled>(); solves = 0; paused = false; stopAt: { c: string; line: number } | null = null; onSample: ((t: number) => void) | null = null; private ref = -1; burnt = new Set<string>()
   constructor(public cc: Circuit, codes: Record<string, string>, inputs: Record<string, Record<string, any>> = {}) {
@@ -48,7 +54,7 @@ export class World {
       const n = (p: string) => { const q = findPin(def, p); return q ? this.nodeOf[nl.at(c.id, q.n)] : -1 }
       const inp = (k: string) => this.inputs[c.id]?.[k] ?? def.inputs?.find(i => i.k === k)?.def
       if (def.board) this.mkBoard(c, def, n, codes, view)
-      const f = DEVICES[def.id] ?? (def.behav ? DEVICES._ozel : undefined); const d = f?.({ c, def, w: this, n, inp, view, v: (a, b) => this.s.v(a) - this.s.v(b) }); if (d) this.devs.push(d)
+      const f = DEVICES[def.model ?? def.id] ?? (def.behav ? DEVICES._ozel : undefined); const d = f?.({ c, def, w: this, n, inp, view, v: (a, b) => this.s.v(a) - this.s.v(b) }); if (d) this.devs.push(d)
     }
     this.dyn = this.devs.some(d => d.dyn); this.nl_ = this.devs.some(d => d.nl)
     this.ref = this.boards[0]?.gnd ?? -1; if (this.ref < 0) { const g = nl.nets.find(n => n.gnd && this.nodeOf[n.id] >= 0); this.ref = g ? this.nodeOf[g.id] : k ? 0 : -1 }
@@ -85,7 +91,7 @@ export class World {
           if (a > b.b.maxMa / 1000) self.diag(a > b.b.maxMa / 500 ? 'hata' : 'uyari', 'PIN_AKIMI', [c.id, nm], `${c.id}.${nm} pininden ${(a * 1000).toFixed(0)} mA geçiyor (sınır ${b.b.maxMa} mA).`, 'Bu akım mikrodenetleyicinin pinini kalıcı olarak bozabilir.', 'LED ise seri direnç ekle (220 Ω). Motor veya röle ise transistör ya da sürücü kullan.')
           const over = m !== 1 && v > b.b.vio + 0.6 ? (ov.get(p) ?? 0) + us : 0; ov.set(p, over); if (over > 20) self.diag('hata', 'ASIRI_GERILIM', [c.id, nm], `${c.id}.${nm} pinine ${v.toFixed(1)} V geliyor; bu kart en fazla ${b.b.vio} V kaldırır.`, 'Pin ve büyük olasılıkla kart bozulur.', 'Gerilim bölücü (ör. 1k + 2k) veya seviye dönüştürücü kullan.') }
       },
-      frame() { view.i5 = i5; view.on = b.powered; const L = b.b.led; view.led = b.powered && L !== undefined ? (b.mode.get(L) === 1 ? (b.pwm.has(L) ? b.pwm.get(L)!.hi / b.pwm.get(L)!.per : b.level.get(L) ? 1 : 0) : 0) : 0; if (b.powered && b.b.ledTers && b.mode.get(L!) === 1) view.led = 1 - view.led; view.line = b.sketch?.R.line },
+      frame() { view.i5 = i5; view.on = b.powered; const L = b.b.led, fl = b.b.flas; if (fl !== undefined) view.flas = b.powered && b.mode.get(fl) === 1 ? b.pwm.has(fl) ? b.pwm.get(fl)!.hi / b.pwm.get(fl)!.per : b.level.get(fl) ? 1 : 0 : 0; view.led = b.powered && L !== undefined ? (b.mode.get(L) === 1 ? (b.pwm.has(L) ? b.pwm.get(L)!.hi / b.pwm.get(L)!.per : b.level.get(L) ? 1 : 0) : 0) : 0; if (b.powered && b.b.ledTers && b.mode.get(L!) === 1) view.led = 1 - view.led; view.line = b.sketch?.R.line },
     })
   }
   pname(b: BoardPins, g: number) { return b.def.pins.find(p => p.gpio === g)?.n ?? 'GPIO' + g }
@@ -144,7 +150,7 @@ export class World {
   }
   /** Tek kartın eşzamanlı (yield'siz) ölçümü için: olayları işleterek verilen ana ilerler */
   adimla(to: number) { while (this.t < to) { const e = this.q[0]?.t ?? Infinity; this.advance(Math.min(to, Math.max(this.t, e))); while (this.q.length && this.q[0].t <= this.t + 1e-6) this.q.shift()!.f(); if (this.dirty) this.solveNow(); if (e === Infinity) break } }
-  setInput(c: string, k: string, v: any) { (this.inputs[c] ??= {})[k] = v; this.dirty = true }
+  setInput(c: string, k: string, v: any) { (this.inputs[c] ??= {})[k] = v; this.hatlar.clear(); this.dirty = true }
   // ---- kart arabirimi
   setPin(b: BoardPins, g: number, mode: number | null, level: number | null) {
     const om = b.mode.get(g) ?? 0, ol = b.level.get(g) ?? 0; if (mode !== null) b.mode.set(g, mode); if (level !== null) b.level.set(g, level)
@@ -169,10 +175,19 @@ export class World {
     const v = this.readV(b, g) / b.b.vio, r = v > 0.6 ? 1 : v < 0.3 ? 0 : b.last.get(g) ?? 0; b.last.set(g, r); return r
   }
   private float(b: BoardPins, g: number) { const n = this.pname(b, g); this.diag('uyari', 'BOSTA_GIRIS', [b.c.id, n], `${b.c.id}.${n} girişi boşta: okunan değer rastgele.`, 'Buton basılı değilken pin hiçbir yere bağlı değilse havadaki gürültüyü okur.', b.b.inOnly(g) ? 'Bu pinde dahili direnç yok; 10k direnç ile GND veya 3V3 hattına bağla.' : b.sketch?.cp.py ? `Dahili direnci aç (Pin.PULL_UP, pull_up_down=GPIO.PUD_UP ya da gpiozero Button) veya 10k direnç kullan.` : `pinMode(..., INPUT_PULLUP) kullan ya da 10k direnç ile GND'ye bağla.`); return Math.random() < 0.5 ? 1 : 0 }
+  /** Karttan görülen I2C hatları: asıl hat ve çoklayıcıların açık kolları */
+  i2cHat(a: number, c: number): [number, number][] { const o: [number, number][] = [[a, c]]; for (let i = 0; i < o.length && o.length < 32; i++) for (const d of this.devs) if (d.i2cKol && d.i2c!.sda === o[i][0] && d.i2c!.scl === o[i][1]) for (const k of d.i2cKol()) if (k[0] >= 0 && k[1] >= 0 && !o.some(q => q[0] === k[0])) o.push(k); return o }
   i2cFind(b: BoardPins, sda: number, scl: number, addr: number) {
-    const a = b.node.get(sda) ?? -1, c = b.node.get(scl) ?? -1; let near: Dev | undefined
-    for (const d of this.devs) if (d.i2c) { if (a >= 0 && d.i2c.sda === a && d.i2c.scl === c) { if (d.i2c.addr === addr) return d.i2c.ok() ? d.i2c : null; near = d } else if (a >= 0 && c >= 0 && d.i2c.sda === c && d.i2c.scl === a) this.diag('hata', 'I2C_TERS', [b.c.id], 'I2C hatları ters: SDA ile SCL yer değiştirmiş.', undefined, 'SDA → SDA, SCL → SCL olacak şekilde bağla.') }
+    const a = b.node.get(sda) ?? -1, c = b.node.get(scl) ?? -1, H = this.i2cHat(a, c); let near: Dev | undefined
+    for (const d of this.devs) if (d.i2c) { if (a >= 0 && H.some(q => d.i2c!.sda === q[0] && d.i2c!.scl === q[1])) { if (d.i2c.addr === addr) return d.i2c.ok() ? d.i2c : null; near = d } else if (a >= 0 && c >= 0 && d.i2c.sda === c && d.i2c.scl === a) this.diag('hata', 'I2C_TERS', [b.c.id], 'I2C hatları ters: SDA ile SCL yer değiştirmiş.', undefined, 'SDA → SDA, SCL → SCL olacak şekilde bağla.') }
     this.diag('hata', 'I2C_YOK', [b.c.id, '0x' + addr.toString(16)], `I2C adresi 0x${addr.toString(16).toUpperCase()} yanıt vermiyor.`, near ? `Hatta 0x${near.i2c!.addr.toString(16).toUpperCase()} adresli bir cihaz var.` : `Kart ${this.pname(b, sda)} (SDA) ve ${this.pname(b, scl)} (SCL) pinlerini kullanıyor.`, near ? 'Koddaki adresi değiştir.' : 'SDA, SCL, VCC ve GND bağlantılarını kontrol et.'); return null
   }
+  /** Verici ucu dinleyenleri bulur: hat bir LOW bir HIGH yapılır, hangi alıcıların izlediğine bakılır. Böylece araya giren gerilim bölücü,
+   *  seviye çevirici ya da transistör kendiliğinden hesaba katılır. Sonuç kısa süre saklanır */
+  seriHat(k: string, sur: (v: 0 | 1) => void): SeriUc[] {
+    const c = this.hatlar.get(k), H = [...this.seriUclar, ...this.boards.flatMap(b => b.sketch?.R.uarts.filter(u => u.baud).map(u => u.uc) ?? [])]; if (c && this.t - c.t < (c.l.length ? 200000 : 20000) && c.l.every(u => H.includes(u))) return c.l
+    sur(0); this.solveNow(); const a = H.map(u => u.seviye()); sur(1); this.solveNow(); const l = H.filter((u, i) => a[i] === 0 && u.seviye() === 1); this.hatlar.set(k, { t: this.t, l }); return l
+  }
+  seriUnut() { this.hatlar.clear() }
   burst(kind: string, node: number, data: any): boolean { let ok = false; if (node >= 0) for (const d of this.devs) if (d.burst?.(kind, node, data)) ok = true; return ok }
 }

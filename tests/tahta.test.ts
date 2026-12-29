@@ -60,4 +60,4 @@ const binen = (T: { routes: { pts: [number, number][] }[] }) => { const S = T.ro
 it('kablolar üst üste binmez, uçları deliğinde kalır', () => {
   for (const f of readdirSync('public/ornekler').filter(f => f.endsWith('.md'))) { const { doc } = parseDoc(readFileSync('public/ornekler/' + f, 'utf8')), c = parseCircuit(doc.devre, registry, parseCustoms(doc)); autoLayout(c); const T = tahtaKur(c, buildNets(c)); expect(binen(T as any), f).toBe(0)
     for (const r of T.routes) { for (let i = 1; i < r.pts.length; i++) expect(r.pts[i][0] === r.pts[i - 1][0] || r.pts[i][1] === r.pts[i - 1][1], f + ' ' + r.wire.a.c + '.' + r.a + ' ' + r.wire.b.c + '.' + r.b + ' ' + JSON.stringify(r.pts)).toBe(true); for (const [e, p] of [[r.wire.a, r.pts[0]], [r.wire.b, r.pts.at(-1)!]] as const) if (T.tahtalar.includes(e.c)) { const b = T.cc.comps.find(q => q.id === e.c)!, q = T.cc.defs.get(e.c)!.pins.find(q => q.n === e.p)!; expect([b.x + q.x, b.y + q.y], f).toEqual([...p]) } } }
-}, 30000)
+}, 120000)

@@ -88,5 +88,35 @@
   "dosya": "18-mesafe-olcer.md",
   "ad": "Kutulu Mesafe Ölçer (3B baskı)",
   "aciklama": "Sensör ve ekran kapakta, kart ve pil kutuda. Sistem sekmesinde Dağıt, Montaj ve Baskı tablası düğmelerini dene."
+ },
+ {
+  "dosya": "19-bluetooth-fan.md",
+  "ad": "Bluetooth'lu Fan",
+  "aciklama": "Fanı telefondan yönet, devrini oku. Çalıştır'a bas, Telefon sekmesinden bağlan."
+ },
+ {
+  "dosya": "20-sms-alarm.md",
+  "ad": "SMS'li Alarm",
+  "aciklama": "SIM modülü hareket olunca SMS atar; SMS ile kurulur ve kapatılır."
+ },
+ {
+  "dosya": "21-kartli-kapi.md",
+  "ad": "Kartlı Kapı (RFID)",
+  "aciklama": "Tanınan kart okutulunca kilit açılır. Okuyucuyu seçip \"okut\" anahtarını aç."
+ },
+ {
+  "dosya": "22-renkli-ekran.md",
+  "ad": "Renkli Hava İstasyonu",
+  "aciklama": "Sıcaklık ve nem renkli TFT ekranda. Sensörün sürgülerini oynat."
+ },
+ {
+  "dosya": "23-kamera-sayfa.md",
+  "ad": "Kameralı Sayfa (ESP32-CAM)",
+  "aciklama": "Kameranın gördüğü web sayfasında. Kendi fotoğrafını ya da kameranı da gösterebilirsin."
+ },
+ {
+  "dosya": "24-dokunmatik-lamba.md",
+  "ad": "Dokunmatik Lamba",
+  "aciklama": "Renkli ekrandaki düğmeye dokununca lamba yanar."
  }
 ]

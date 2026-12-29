@@ -1,0 +1,18 @@
+// Masaüstü programında kamera ve gerçek tarayıcıya giden fotoğraf: node scripts/kamera-masaustu.mjs [exe]. Sahte kamera kullanılır
+import { chromium } from 'playwright-core'
+import { spawn } from 'node:child_process'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+const exe = path.resolve(process.argv[2] ?? '.shots/deneme/devrelab-deneme.exe'), T = mkdtempSync(path.join(tmpdir(), 'devrelab-kam-')), durum = path.join(process.env.APPDATA, process.env.KIMLIK ?? 'app.devrelab.deneme'), vardi = existsSync(durum), ok = (c, m) => { console.log((c ? '✓ ' : '✕ ') + m); if (!c) process.exitCode = 1 }, bekle = ms => new Promise(r => setTimeout(r, ms))
+const s = spawn(exe, [path.resolve('public/ornekler/23-kamera-sayfa.md')], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9381 --use-fake-device-for-media-stream --use-fake-ui-for-media-stream', WEBVIEW2_USER_DATA_FOLDER: path.join(T, 'veri') }, stdio: 'ignore' }); let b, c
+try {
+  for (let i = 0; i < 60 && !b; i++) b = await chromium.connectOverCDP('http://127.0.0.1:9381', { timeout: 3000 }).catch(() => bekle(150))
+  let p; for (let i = 0; i < 50 && !p; i++) { p = b.contexts()[0].pages()[0]; if (!p) await bekle(100) } p.setDefaultTimeout(9000); const H = []; p.on('pageerror', e => H.push(e.message)); p.on('console', m => m.type() === 'error' && H.push(m.text()))
+  await p.locator('[data-c=cam]').waitFor({ timeout: 15000 }); ok(true, 'kart paketi kendiliğinden kuruldu'); await bekle(600); await p.locator('.btn.go').click(); await bekle(1500)
+  await p.locator('[data-c=cam]').first().click({ position: { x: 45, y: 100 } }); await p.locator('.kamsec').getByRole('button', { name: 'Kameram' }).click(); let on; for (let i = 0; i < 30; i++) { await bekle(300); on = await p.locator('.kamsec canvas').evaluate(k => [...k.getContext('2d').getImageData(80, 20, 1, 1).data]); if (on[1] > 90 && on[0] < 60) break } ok(on[1] > 90 && on[0] < 60, 'bilgisayarın kamerası açıldı (sahte görüntü yeşil): ' + on)
+  await p.evaluate(() => { const I = window.__TAURI_INTERNALS__, e = I.invoke; I.invoke = (k, a, o) => e(k, k === 'tarayicida_ac' ? { ac: false } : a, o) }); await p.locator('.bottom .tabs button', { hasText: 'Ağ' }).click(); await p.getByRole('button', { name: 'Tarayıcıda aç' }).click(); const U = (await p.getByText('Tarayıcıda açıldı').first().innerText()).match(/http\S+/)[0]
+  c = await chromium.launch({ channel: 'chrome' }); const q = await c.newPage(); q.setDefaultTimeout(9000); await q.goto(U); const r = await q.locator('#k').evaluate(async e => { for (let i = 0; i < 80 && !(e.complete && e.naturalWidth); i++) await new Promise(r => setTimeout(r, 100)); const k = document.createElement('canvas'); k.width = k.height = 1; const x = k.getContext('2d'); x.drawImage(e, 0, 0, 1, 1); return [e.naturalWidth, e.naturalHeight, ...x.getImageData(0, 0, 1, 1).data] }); ok(r[0] === 320 && r[1] === 240 && r[3] > 90, 'fotoğraf gerçek tarayıcıya bozulmadan geldi: ' + r)
+  const y = await q.request.get(new URL('/foto', U).href), g = await y.body(); ok(y.headers()['content-type'] === 'image/jpeg' && g[0] === 255 && g[1] === 216 && g.at(-1) === 217, `ham JPEG ${g.length} bayt`)
+  await p.keyboard.press('F5'); await bekle(500); ok(!H.length, 'hata yok ' + H.join(' | '))
+} catch (e) { ok(false, e.message.slice(0, 500)) } finally { await c?.close(); s.kill(); await Promise.race([b?.close().catch(() => { }), bekle(2000)]); await bekle(1200); try { rmSync(T, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }) } catch { console.log('kaldı: ' + T) } if (!vardi) rmSync(durum, { recursive: true, force: true }); process.exit() }

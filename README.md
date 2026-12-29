@@ -61,6 +61,10 @@ Kaynaktaki metinler Türkçedir. Yeni bir metin ekleyince İngilizcesini `src/co
 | Kod | Derleyici kurmadan Arduino C++; 16/32 bit davranışı, kesme, PWM, I2C, seri haberleşme |
 | Python | Raspberry Pi'de gpiozero/RPi.GPIO, ESP32 ve Pico'da MicroPython |
 | Wi-Fi | HTTP istekleri (isteğe bağlı gerçek internet), kartın web sayfası uygulama içinde, ArduinoJson |
+| Kartlar | Arduino (Uno, Nano, Mega, Pro Micro, Nano Every, Nano ESP32), ESP32, S2, S3, C3, C6, ESP8266, D1 mini, ESP32-CAM, XIAO, Pico ve Pico 2, RP2040-Zero, STM32, Deneyap, Raspberry Pi |
+| Modüller | RFID, LoRa, nRF24L01, GPS, BLE, RS485; renkli TFT ekranlar, NeoPixel; renk, CO2, toz, lidar, termokupl, pusula, akım sensörleri; röle kartları, motor ve adım sürücüler, MP3, pin çoğaltıcılar, güç kartları. TFT'nin dokunmatiği fareyle çalışır, telsizlerin menzili mesafe ve duvara göre değişir. Sık kullanılan Arduino kütüphaneleriyle, gerçek veri yolu üzerinden çalışır; yanlış kablo söylenir |
+| Kamera | ESP32-CAM'in gördüğünü sen seçersin: deneme görüntüsü, kendi fotoğrafın ya da bilgisayarının kamerası. Kod gerçek JPEG alır, kartın web sayfasında gösterir |
+| Bluetooth ve SIM | HC-05/HC-06, ESP32'nin kendi Bluetooth'u (BluetoothSerial, BLE) ve SIM800L. **Telefon** sekmesinden bağlan, yaz, SMS at, ara; masaüstünde QR kodla aynı ekran gerçek telefonunda açılır. Kodunda aranan komutlar kendiliğinden düğme olur. SIM modülünün 2 A'lık darbeleri devreye gerçekten yüklenir, yetersiz besleme söylenir |
 | Denetim | Kısa devre, dirençsiz LED, aşırı akım/gerilim, ortak GND, dizi taşması…; bir kısmı tek tıkla düzelir |
 | Senaryo | Devreyi kendiliğinden sınayan testler |
 | Ölçüm | Osiloskop, seri çizici, canlı değişkenler, kablo gerilimleri |
@@ -142,15 +146,16 @@ Hepsinde `--json` ve `--en` vardır; İngilizce komut adları da çalışır (`c
 
 ## Paketler ve sunucu
 
-Kartlar `public/paketler/*.md` dosyalarıdır ve kullanıcı istedikçe iner. Yeni paket eklemek için dosyayı koyup `npm run paketler` çalıştır. Sunucu sıradan bir statik sitedir; `.github/workflows/yayin.yml` elle başlatılınca GitHub Pages'e ücretsiz yayınlar. Başka bir adres için derlemede `VITE_PAKET_URL` ver.
+Kartlar, sensörler ve modüller `public/paketler/*.md` dosyalarıdır; aranınca ya da devrede adı geçince iner. Paket, parçanın pinlerini, davranışını, görünüşünü ve Arduino kütüphanesinin benzetimini birlikte taşır; yazım kuralları [yapay zekâ rehberinde](docs/YAPAY_ZEKA_REHBERI.md#listede-olmayan-parça). Yeni paket eklemek için dosyayı koyup `npm run paketler` çalıştır. Sunucu sıradan bir statik sitedir; `.github/workflows/yayin.yml` elle başlatılınca GitHub Pages'e ücretsiz yayınlar. Başka bir adres için derlemede `VITE_PAKET_URL` ver.
 
-Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://github.com/deneyapkart/fritzing-parts) deposundan, GPIO eşlemesi [arduino-esp32](https://github.com/espressif/arduino-esp32) çekirdeğinden alınmıştır.
+Deneyap kartlarının pin sırası resmî [deneyapkart/fritzing-parts](https://github.com/deneyapkart/fritzing-parts) deposundan, GPIO eşlemesi [arduino-esp32](https://github.com/espressif/arduino-esp32) çekirdeğinden alınmıştır. Öteki kartların GPIO eşlemesi [arduino-esp32](https://github.com/espressif/arduino-esp32), [arduino-pico](https://github.com/earlephilhower/arduino-pico) ve [ArduinoCore-avr](https://github.com/arduino/ArduinoCore-avr) çekirdeklerinden, pin sıraları üreticilerin pin şemalarından ve [wokwi-boards](https://github.com/wokwi/wokwi-boards) ölçülerinden doğrulanmıştır.
 
 ## Bilinen sınırlar
 
+- Paketlerdeki modüller kütüphanenin sık kullanılan işlevlerini benzetir. ESP32-CAM'de `esp_http_server` ile kesintisiz video yayını yoktur; fotoğraf `WebServer` ile sunulur. Telsizlerin menzili, açık alan ve duvar için tipik değerlerle hesaplanır; gerçek yerde ölçmeden kesin sayma.
 - Kod, işlemci komutu düzeyinde değil dil düzeyinde çalıştırılır; mikrosaniyelik zamanlama yaklaşıktır.
 - `template`, `std::vector`, FreeRTOS ve listede olmayan kütüphaneler desteklenmez. Python tarafında numpy, asyncio, threading, socket ve dosya işlemleri yoktur.
-- Wi-Fi yalnızca HTTP içindir; MQTT, WebSocket ve Bluetooth yoktur. Raspberry Pi'nin Linux'u değil, GPIO kullanan Python programları benzetilir.
+- Wi-Fi yalnızca HTTP içindir; MQTT ve WebSocket yoktur. Bluetooth ve SIM tarafında karşı uç DevreLab'ın telefonudur: gerçek bir baz istasyonuna ya da gerçek Bluetooth yayınına çıkılmaz, iki modül birbirine bağlanamaz, aramada ses taşınmaz. Raspberry Pi'nin Linux'u değil, GPIO kullanan Python programları benzetilir.
 - Sensör kütüphaneleri (BME280, MPU6050, RTClib, HX711, IRremote, INA219, PCA9685…) gerçek arayüzleriyle yeniden yazılmıştır; en sık kullanılan işlevleri içerir. ACS712 akımı devreden değil sürgüden alır.
 - `tests/dogruluk.test.ts` RC, RLC, 555, bölücü ve op-amp sonuçlarını formülle karşılaştırır (sapma %1'in altında). Diyot ve transistör değerleri tipiktir; parçadan parçaya değişir.
 - Mega'nın çift sıralı yan başlığında iç sıranın kabloları dış pinlerin üstünden geçer.
@@ -179,7 +184,7 @@ Kart bir web sayfası sunuyorsa **Ağ → Tarayıcıda aç** ile Chrome, Edge gi
 
 1. HEX yükleme ve komut düzeyinde AVR benzetimi (avr8js)
 2. KiCad'e aktarma
-3. Parça paketleri: daha çok sensör, sürücü ve Deneyap modülleri
+3. Parça paketleri: Deneyap modülleri, parmak izi okuyucu, Ethernet
 4. Ağ üzerinden paylaşma ve ortak düzenleme
 
 ## Lisans

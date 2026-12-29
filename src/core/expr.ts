@@ -1,8 +1,8 @@
 // Özel parçalardaki "cikis: OUT = VCC*nem/100" ifadeleri için güvenli (eval'siz) değerlendirici.
 type Fn = (env: Record<string, number>) => number
-const FN: Record<string, (...a: number[]) => number> = { min: Math.min, max: Math.max, abs: Math.abs, sin: Math.sin, cos: Math.cos, sqrt: Math.sqrt, exp: Math.exp, log: Math.log, pow: Math.pow, round: Math.round, eger: (c, a, b) => (c ? a : b), if: (c, a, b) => (c ? a : b), clamp: (x, a, b) => Math.min(b, Math.max(a, x)), sinirla: (x, a, b) => Math.min(b, Math.max(a, x)) }
+const FN: Record<string, (...a: number[]) => number> = { min: Math.min, max: Math.max, abs: Math.abs, sin: Math.sin, cos: Math.cos, sqrt: Math.sqrt, exp: Math.exp, log: Math.log, pow: Math.pow, round: Math.round, floor: Math.floor, taban: Math.floor, bit: (x, n) => Math.floor(x / 2 ** n) % 2, ve: (...a) => +a.every(Boolean), veya: (...a) => +a.some(Boolean), degil: x => +!x, eger: (c, a, b) => (c ? a : b), if: (c, a, b) => (c ? a : b), clamp: (x, a, b) => Math.min(b, Math.max(a, x)), sinirla: (x, a, b) => Math.min(b, Math.max(a, x)) }
 export function compileExpr(src: string): Fn {
-  const tk = src.match(/\d+\.?\d*|\.\d+|[A-Za-z_çğıöşüÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ]*|<=|>=|==|!=|[-+*/%()<>,]|\S/g) || []; let i = 0
+  const tk = src.match(/0x[\da-fA-F]+|\d+\.?\d*|\.\d+|[A-Za-z_çğıöşüÇĞİÖŞÜ][\wçğıöşüÇĞİÖŞÜ]*|<=|>=|==|!=|[-+*/%()<>,]|\S/g) || []; let i = 0
   const eat = (s: string) => tk[i] === s ? (i++, true) : false
   const prim = (): Fn => {
     const t = tk[i++]; if (t === undefined) throw Error('ifade eksik')

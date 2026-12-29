@@ -1027,8 +1027,6 @@ Kodu USB ile gerçek karta yükle ⇒ Upload the code to a real board over USB
 Devre ⇒ Circuit
 Şema ⇒ Schematic
 3B ⇒ 3D
-Uzman ⇒ Expert
-Uzman modunda teknik ayrıntılar ve bilgi notları da gösterilir ⇒ Expert mode also shows technical details and notes
 Açık/koyu tema ⇒ Light/dark theme
 Parça ⇒ Part
 Çizim ⇒ Drawing
@@ -2486,3 +2484,197 @@ STEP yazıldı ama CAD programında farklı açılabilir: {}. Ölçüsünü dene
 {}: STEP dosyası geri okununca hacim %{} farklı. ⇒ {}: the STEP file reads back with a volume that differs by {}%.
 Ölçüsünü CAD programında denetle ya da 3MF kullan. ⇒ Check its size in a CAD program or use 3MF.
 STEP hazırlanıyor ve geri okunup denetleniyor… ⇒ Preparing the STEP file and reading it back to check…
+Bu kart yalnız BLE destekler: BLEDevice.h kullan ya da hc-05 modülü ekle. ⇒ This board supports BLE only: use BLEDevice.h or add an hc-05 module.
+ESP32 ya da Deneyap Kart kullan ya da devreye hc-05 modülü ekle. ⇒ Use an ESP32 or a Deneyap Kart, or add an hc-05 module to the circuit.
+Bu kartta klasik Bluetooth yok. ⇒ This board has no classic Bluetooth.
+Bu kartta BLE yok. ⇒ This board has no BLE.
+could not open port {}: kartın pinlerindeki seri port /dev/serial0 adındadır ⇒ could not open port {}: the serial port on the board pins is named /dev/serial0
+BLE bildirimi {} bayt; telefon ek ayar yapmazsa yalnız ilk 20 bayt gider. ⇒ The BLE notification is {} bytes; unless the phone changes a setting, only the first 20 bytes arrive.
+Metni 20 baytlık parçalara böl ya da kısalt. ⇒ Split the text into 20-byte pieces or shorten it.
+SoftwareSerial {} hızında güvenilir çalışmaz. ⇒ SoftwareSerial is not reliable at {} baud.
+9600 ya da 38400 kullan. ⇒ Use 9600 or 38400.
+{}.TXD, kartın gönderme (TX) pinine bağlı: {}. ⇒ {}.TXD is connected to the board's sending (TX) pin: {}.
+İki taraf da konuşur, kimse dinlemez. ⇒ Both sides talk and nobody listens.
+Çapraz bağla: modülün TXD ucu kartın RX pinine, RXD ucu kartın TX pinine gider. ⇒ Cross the wires: the module's TXD goes to the board's RX pin, and RXD to the board's TX pin.
+Bluetooth ana cihaz modu benzetilmiyor. ⇒ Bluetooth master mode is not simulated.
+Simülasyonda karta telefon bağlanır; kart başka cihaza bağlanamaz. ⇒ In the simulation a phone connects to the board; the board cannot connect to another device.
+SerialBT.begin() çağrılmadan Bluetooth kullanılıyor. ⇒ Bluetooth is used before SerialBT.begin() is called.
+setup() içine SerialBT.begin("Cihaz adı"); ekle. ⇒ Add SerialBT.begin("Device name"); to setup().
+Soğutma Fanı ⇒ Cooling Fan
+Bilgisayar tipi fırçasız fan. İki telle çalışır. PWM ucu hızı ayarlar (25 kHz), boş bırakılırsa tam hız döner. TACH turda iki darbe verir, pull-up ister. ⇒ Brushless PC-style fan. Runs with two wires. The PWM pin sets the speed (25 kHz); left open it runs at full speed. TACH gives two pulses per turn and needs a pull-up.
+Haberleşme ⇒ Communication
+Bluetooth Modülü (HC-05 / HC-06) ⇒ Bluetooth Module (HC-05 / HC-06)
+Telefonla seri port üzerinden konuşur. Telefon sekmesinden bağlanılır. RXD ucu 3,3 V ister: 5 V kartta gerilim bölücü koy. ⇒ Talks to a phone over the serial port. Connect from the Phone tab. RXD wants 3.3 V: add a voltage divider on 5 V boards.
+Bluetooth adı ⇒ Bluetooth name
+Eşleşme şifresi ⇒ Pairing code
+Seri hız ⇒ Baud rate
+SIM Modülü (SIM800L) ⇒ SIM Module (SIM800L)
+SMS, arama ve GPRS. 3,4-4,4 V ister ve anlık 2 A çeker: 5V ya da 3V3 pinine bağlanmaz, lityum pil ya da 4 V LM2596 kullan. ⇒ SMS, calls and GPRS. Needs 3.4-4.4 V and draws 2 A in bursts: not for the 5V or 3V3 pin, use a lithium battery or a 4 V LM2596.
+SIM kart numarası ⇒ SIM card number
+Şebeke sinyali ⇒ Network signal
+arama açık ⇒ call active
+arama yok ⇒ no call
+çalıyor ⇒ ringing
+Telefonda yok. Son: "{}" ⇒ Not on the phone. Last: "{}"
+Fazla gerilim fanın içindeki sürücüyü yakar. ⇒ Too much voltage burns the driver inside the fan.
+Fırçasız fan ters yönde dönmez, içindeki sürücü bozulur. ⇒ A brushless fan does not turn backwards; its driver is damaged.
++ ile - bağlantılarını değiştir. ⇒ Swap the + and - connections.
+Devrede açık bir Bluetooth cihazı yok. ⇒ There is no active Bluetooth device in the circuit.
+{} görünmüyor: beslemesi yok ya da AT modunda. ⇒ {} is not visible: it has no power or is in AT mode.
+Önce Bluetooth cihazına bağlan. ⇒ Connect to the Bluetooth device first.
+Devrede SIM modülü yok. ⇒ There is no SIM module in the circuit.
+Zaten bir arama var. ⇒ There is already a call.
+Aradığınız kişiye ulaşılamıyor: modül şebekeye bağlı değil. ⇒ The number cannot be reached: the module is not on the network.
+Çalan bir arama yok. ⇒ No call is ringing.
+Arama yok. ⇒ There is no call.
+Tuşlar yalnızca arama sırasında çalışır. ⇒ The keys work only during a call.
+{} veri gönderiyor ama kod {} pinini dinlemiyor. ⇒ {} sends data but the code does not listen on pin {}.
+SoftwareSerial(RX, TX) ya da Serial2.begin(hız, SERIAL_8N1, RX, TX) satırındaki pinleri devreye uydur. ⇒ Match the pins in SoftwareSerial(RX, TX) or Serial2.begin(baud, SERIAL_8N1, RX, TX) to the circuit.
+{}.RXD ucuna {} V geliyor; bu uç en fazla {} V ister. ⇒ {}.RXD receives {} V; this pin takes at most {} V.
+Çoğu modül bir süre çalışır ama girişi zamanla bozulur. ⇒ Most modules work for a while, but the input wears out.
+Araya gerilim bölücü koy: kartın TX pini → 1k → RXD, RXD → 2k → GND. ⇒ Add a voltage divider: board TX pin → 1k → RXD, RXD → 2k → GND.
+{}: ana cihaz (ROLE=1) modu benzetilmiyor. ⇒ {}: master mode (ROLE=1) is not simulated.
+Simülasyonda modüle telefon bağlanır; iki modül birbirine bağlanamaz. ⇒ In the simulation a phone connects to the module; two modules cannot connect to each other.
+Seri hızlar farklı: kart {}, {} {}. ⇒ The baud rates differ: board {}, {} {}.
+EN ucu HIGH iken açılan HC-05, AT moduna 38400 hızında girer. ⇒ An HC-05 powered up with EN HIGH enters AT mode at 38400 baud.
+Kodda begin({}) yaz. ⇒ Write begin({}) in the code.
+{} veri aldı ama ona bağlı telefon yok; veri kayboldu. ⇒ {} received data but no phone is connected to it; the data was lost.
+Alttaki Telefon sekmesinden cihaza bağlan. ⇒ Connect to the device from the Phone tab below.
+Modülün üstündeki regülatör 3.3 V üretmek için daha yüksek giriş ister. ⇒ The regulator on the module needs a higher input to make 3.3 V.
+5V hattına bağla. ⇒ Connect it to the 5V line.
+{} yayın yaparken besleme {} V'a düştü ve modül yeniden başladı. ⇒ While {} was transmitting, the supply fell to {} V and the module restarted.
+SIM800L şebekeye bağlanırken ve veri gönderirken çok kısa süreli 2 A çeker. Kartın 3V3 ya da 5V pini bunu veremez. ⇒ The SIM800L draws very short 2 A bursts while joining the network and sending data. The board's 3V3 or 5V pin cannot supply that.
+Tek lityum pil (3,7 V) ya da 4 V'a ayarlı LM2596 (2 A) kullan. VCC ile GND arasına, modülün dibine 1000 µF kondansatör koy. ⇒ Use a single lithium cell (3.7 V) or an LM2596 set to 4 V (2 A). Put a 1000 µF capacitor between VCC and GND, right at the module.
+{} beslemesi kesilince kapandı. ⇒ {} turned off when its supply was cut.
+{} isteği başarısız: {} ⇒ The request to {} failed: {}
+SMS {} karakter; tek mesaja en fazla 160 karakter sığar. ⇒ The SMS has {} characters; one message holds at most 160.
+Metni kısalt ya da ikiye böl. ⇒ Shorten the text or split it in two.
+SMS metnindeki ş, ğ, ı gibi harfler metin modunda bozuk gider. ⇒ Turkish letters in the SMS are sent garbled in text mode.
+GSM alfabesinde bu harfler yoktur. ⇒ The GSM alphabet does not have these letters.
+Metni Türkçe harf kullanmadan yaz. ⇒ Write the text without Turkish letters.
+ATD komutunun sonunda noktalı virgül yok: {} ⇒ There is no semicolon at the end of the ATD command: {}
+Noktalı virgül olmazsa modül sesli arama değil veri araması başlatır. ⇒ Without the semicolon the module starts a data call, not a voice call.
+ATD{}; yaz. ⇒ Write ATD{};
+SMS komutu gönderildi ama modül metin modunda değil. ⇒ An SMS command was sent but the module is not in text mode.
+Açılışta modül PDU modundadır; metin olarak yazılan mesajı anlamaz. ⇒ The module starts in PDU mode; it does not understand a message written as text.
+setup() içinde AT+CMGF=1 gönder. ⇒ Send AT+CMGF=1 in setup().
+GPRS bağlantısı APN yazılmadan açılıyor. ⇒ The GPRS connection is opened without an APN.
+Operatör, APN olmadan internete izin vermez. ⇒ The operator does not allow internet access without an APN.
+Önce AT+SAPBR=3,1,"APN","internet" gönder. ⇒ Send AT+SAPBR=3,1,"APN","internet" first.
+HTTP isteği GPRS bağlantısı açılmadan gönderildi. ⇒ The HTTP request was sent before the GPRS connection was opened.
+Önce AT+SAPBR=1,1 gönderip OK yanıtını bekle. ⇒ Send AT+SAPBR=1,1 first and wait for the OK answer.
+{} bu komutu tanımadı: {} ⇒ {} did not recognize this command: {}
+Komutun yazılışını denetle. Desteklenenler kılavuzda yazılı. ⇒ Check the spelling of the command. The guide lists the supported ones.
+{}: komutun sonunda \r yok, modül komutu işlemez. ⇒ {}: the command does not end with \r, so the module ignores it.
+println kullan ya da komutu "\r\n" ile bitir. ⇒ Use println or end the command with "\r\n".
+SIM kartın mesaj kutusu dolu; yeni SMS alınamıyor. ⇒ The SIM card's message box is full; new SMS cannot be received.
+Okuduğun mesajları AT+CMGD=1,4 ile sil. ⇒ Delete the messages you have read with AT+CMGD=1,4.
+SMS geldi ama modül metin modunda değil. ⇒ An SMS arrived but the module is not in text mode.
+Telefonda tuşa basıldı ama modül tuşları dinlemiyor. ⇒ A key was pressed on the phone but the module is not listening for keys.
+setup() içinde AT+DDET=1 gönder. ⇒ Send AT+DDET=1 in setup().
+{} beslemesi {} V, en fazla 4.4 V olmalı. ⇒ {} is supplied with {} V, the maximum is 4.4 V.
+SIM800L 5 V ile çalışmaz; aşırı gerilimde kapanır ve bozulur. ⇒ The SIM800L does not run on 5 V; too much voltage shuts it down and damages it.
+Tek lityum pil (3,7 V) ya da 4 V'a ayarlı LM2596 kullan. ⇒ Use a single lithium cell (3.7 V) or an LM2596 set to 4 V.
+Önce simülasyonu çalıştır. ⇒ Run the simulation first.
+Mesaj boş. ⇒ The message is empty.
+Simülasyon çalışmıyor ⇒ The simulation is not running
+DevreLab'da Çalıştır'a bas. ⇒ Press Run in DevreLab.
+Mesaj yaz ⇒ Write a message
+SMS yaz ⇒ Write an SMS
+Ara ⇒ Call
+Reddet ⇒ Decline
+Aranıyor… ⇒ Calling…
+Arama açık ⇒ Call active
+Gelen arama ⇒ Incoming call
+Şebeke yok ⇒ No network
+şebekede bekliyor ⇒ waiting in the network
+Görünmüyor ⇒ Not visible
+Bağlantı koptu ⇒ Connection lost
+Telefon ⇒ Phone
+Notlar ⇒ Notes
+Telefon, simülasyon çalışırken kartına Bluetooth ile bağlanır, SMS atar ve onu arar. ⇒ While the simulation runs, the phone connects to your board over Bluetooth, texts it and calls it.
+· bağlı ⇒ · connected
+· görünmüyor ⇒ · not visible
+Telefonunda aç ⇒ Open on your phone
+Bu ekranı aynı Wi-Fi'daki gerçek telefonunda açar ⇒ Opens this screen on your real phone on the same Wi-Fi
+Satır sonu ekle ⇒ Add line ending
+Şebekeye bağlı ⇒ On the network
+Kart seni arıyor ⇒ The board is calling you
+Kart henüz Bluetooth yayınını başlatmadı. ⇒ The board has not started Bluetooth yet.
+Kodunda aranan metinler ⇒ Texts your code looks for
+{} adresine ulaşılamadı: kartların internet erişimi kapalı. ⇒ Could not reach {}: internet access is off for the boards.
+Alttaki Ağ sekmesinden 'Bilgisayarın interneti' seçeneğini aç. ⇒ Turn on "Computer's internet" in the Network tab below.
+Senaryoda yanıtı kendin ver: internet "adres parçası" "yanıt" ⇒ Give the response in the test: internet "part of the address" "response"
+Örnek → besleme: 3..5.5 ⇒ Example → supply: 3..5.5
+Örnek → i2c: 0x39 ⇒ Example → i2c: 0x39
+{}: "{}" adlı pin yok. ⇒ {}: there is no pin called "{}".
+Örnek → cizim: cip 40,20 20,14 BME280; daire 30,20 12 #c9ced6; isik 70,12 #ff3b30 = DO<1 ⇒ Example → drawing: cip 40,20 20,14 BME280; daire 30,20 12 #c9ced6; isik 70,12 #ff3b30 = DO<1
+Sıra: setCursor(sütun 0-19, satır 0-3). ⇒ Order: setCursor(column 0-19, row 0-3).
+{} pininde {} yok. ⇒ There is no {2} on pin {1}.
+TFT ekranın DC ucu ⇒ TFT display DC pin
+RC522 modülünün SDA ucu ⇒ RC522 module SDA pin
+nRF24L01 modülünün CSN ucu ⇒ nRF24L01 module CSN pin
+LoRa modülünün NSS ucu ⇒ LoRa module NSS pin
+SPI sensörünün CS ucu ⇒ SPI sensor CS pin
+Koddaki pin numarasını ve kabloyu denetle. ⇒ Check the pin number in the code and the wire.
+Alıcı ile verici farklı veri yapısı kullanıyor. ⇒ The receiver and the transmitter use different data structures.
+struct tanımını iki kartta da aynı yaz. ⇒ Write the same struct on both boards.
+Radyo dinlerken veri gönderiliyor; paket gitmez. ⇒ Data is being sent while the radio is listening; the packet will not go out.
+write() öncesinde stopListening() çağır. ⇒ Call stopListening() before write().
+Paket {} bayt; nRF24L01 en çok 32 bayt gönderir. ⇒ The packet is {} bytes; the nRF24L01 sends 32 bytes at most.
+Veriyi küçült ya da parçalara böl. ⇒ Make the data smaller or split it into parts.
+LoRa frekansı {} MHz; SX1278 410-525 MHz arasında çalışır. ⇒ The LoRa frequency is {} MHz; the SX1278 works between 410 and 525 MHz.
+LoRa.beginPacket() çağrılmadan yazılıyor. ⇒ Writing without calling LoRa.beginPacket() first.
+beginPacket(), print(), endPacket() sırasıyla yaz. ⇒ Use beginPacket(), print(), endPacket() in that order.
+{}.{} ucu {}.{} pinine bağlı değil. ⇒ {}.{} is not connected to {}.{}.
+Kütüphane bu hattı kullanır; bağlı değilse modül yanıt vermez. ⇒ The library uses this line; if it is not connected the module does not answer.
+{}.{} ile {}.{} arasını bağla ya da kodda pin numarasını düzelt. ⇒ Connect {}.{} to {}.{} or correct the pin number in the code.
+{} ekranı {}x{}; kodda {}x{} yazıyor. ⇒ The {} display is {}x{}; the code says {}x{}.
+init satırındaki en ve boyu ekrana uydur. ⇒ Match the width and height in the init line to the display.
+{}.P{} fazla akım çekiyor. ⇒ {}.P{} is drawing too much current.
+PCF8574 çıkışı LOW iken en çok 25 mA alabilir. ⇒ A PCF8574 output can sink 25 mA at most when LOW.
+Seri direnç ya da transistör kullan. ⇒ Use a series resistor or a transistor.
+{}: {} numaralı şarkı kartta yok ({} dosya var). ⇒ {}: there is no song number {} on the card (it has {} files).
+Parçanın dosya sayısını artır ya da kodda numarayı düzelt. ⇒ Raise the number of files in the part's settings or correct the number in the code.
+{} kurulmadan gaz verildi, motor dönmez. ⇒ Throttle was given before {} was armed, so the motor will not spin.
+ESC güvenlik için önce en az 1 saniye en düşük gazı görmek ister. ⇒ For safety, the ESC must first see minimum throttle for at least 1 second.
+setup() içinde writeMicroseconds(1000) yazıp 2 saniye bekle. ⇒ In setup(), call writeMicroseconds(1000) and wait 2 seconds.
+Fazla gerilim ESC sürücüsünü yakar. ⇒ Too much voltage burns out the ESC.
+Pilin hücre sayısını denetle. ⇒ Check the battery's cell count.
+Bu kart buradan yüklenemez. Kodu indirip Arduino IDE ile yükle. ⇒ This board cannot be uploaded from here. Download the code and upload it with the Arduino IDE.
+Paketlerde ⇒ In packages
+Kur ve ekle ⇒ Install and add
+Sensör ve modül paketleri kullandıkça kendiliğinden kurulur. ⇒ Sensor and module packages install themselves as you use them.
+Kamera tamponu geri verilmedi, yeni kare alınamıyor. ⇒ The camera buffer was not returned, so no new frame can be taken.
+esp_camera_init() başarılı olmadan kare isteniyor. ⇒ A frame is requested before esp_camera_init() succeeded.
+Her karenin sonunda esp_camera_fb_return(fb) çağır. ⇒ Call esp_camera_fb_return(fb) after every frame.
+esp_camera_init(&config) sonucunun ESP_OK olduğunu denetle. ⇒ Check that esp_camera_init(&config) returns ESP_OK.
+dokunmatiğin T_CS ucu ⇒ the T_CS pin of the touch panel
+Bu kartta kamera yok. ⇒ This board has no camera.
+esp32-cam kartını kullan. ⇒ Use the esp32-cam board.
+Kamera bulunamadı: {} {} yazılmış, bu kartta {}. ⇒ Camera not found: the code sets {} to {}, on this board it is {}.
+Kamera pinlerini kartın pin tablosundan yaz; esp32-cam için AI Thinker pinleri kullanılır. ⇒ Take the camera pins from the board's pin table; the esp32-cam uses the AI Thinker pins.
+{} ile {} arası {} m; bu ayarla en çok yaklaşık {} m çeker. ⇒ {} and {} are {} m apart; with these settings they reach about {} m at most.
+Duvar, düşük güç ve yüksek hız menzili kısaltır. ⇒ Walls, low power and a high data rate shorten the range.
+Yaklaştır ya da setPALevel(RF24_PA_MAX) ve setDataRate(RF24_250KBPS) kullan. ⇒ Move them closer, or use setPALevel(RF24_PA_MAX) and setDataRate(RF24_250KBPS).
+Yaklaştır ya da iki tarafta da setSpreadingFactor(12) kullan; gönderim yavaşlar. ⇒ Move them closer, or use setSpreadingFactor(12) on both sides; sending gets slower.
+{} gönderirken aynı kanalda başka bir modül de gönderdi; paket kayboldu. ⇒ While {} was sending, another module sent on the same channel; the packet was lost.
+Gönderimlerin arasına rastgele bekleme koy ya da yanıt gelmeden yeni paket gönderme. ⇒ Add a random wait between transmissions, or wait for a reply before sending again.
+{}. kanal Wi-Fi bandında; parazit yüzünden paket kayboluyor. ⇒ Channel {} is inside the Wi-Fi band; packets are lost to interference.
+İki tarafta da radio.setChannel(100) yaz: 83 üstü kanallar Wi-Fi dışındadır. ⇒ Use radio.setChannel(100) on both sides: channels above 83 are outside Wi-Fi.
+Kod {} adresine konuşuyor; {} adresi {}. ⇒ The code talks to address {}; {} is at address {}.
+Adresi MS1 ve MS2 uçları belirler: MS1 HIGH 1, MS2 HIGH 2 ekler. ⇒ MS1 and MS2 set the address: MS1 HIGH adds 1, MS2 HIGH adds 2.
+TMC2209Stepper satırındaki adresi ya da MS1 ve MS2 bağlantısını düzelt. ⇒ Fix the address in the TMC2209Stepper line or the MS1 and MS2 wiring.
+{}.VMOT en az 5 V ister. ⇒ {}.VMOT needs at least 5 V.
+Kamera izni verilmedi ⇒ Camera permission was not given
+Bilgisayarda kullanılabilir kamera bulunamadı ⇒ No usable camera found on this computer
+Bu dosya görüntü olarak açılamadı ⇒ This file could not be opened as an image
+Kameranın gördüğü ⇒ What the camera sees
+Deneme ⇒ Test scene
+Fotoğraf ⇒ Photo
+Kameram ⇒ My webcam
+Görüntü bilgisayarından çıkmaz ⇒ The picture never leaves your computer
+Çalıştır'a basınca kameran açılır. ⇒ Your webcam turns on when you press Run.
+Anlaşılamadı → kamera: {} ⇒ Not understood → camera: {}
+16 pin yaz: pwdn,reset,xclk,sda,scl,d7,d6,d5,d4,d3,d2,d1,d0,vsync,href,pclk ⇒ Write 16 pins: pwdn,reset,xclk,sda,scl,d7,d6,d5,d4,d3,d2,d1,d0,vsync,href,pclk
+Kamera bağlantısı kesildi. Başka bir program kullanıyor olabilir. ⇒ The camera was disconnected. Another program may be using it.

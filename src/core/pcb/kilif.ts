@@ -20,7 +20,7 @@ const TUS = (d: PartDef): K => ({ pads: [['1', -2.25, -3.25], ['1b', -2.25, 3.25
 const TUSS = (): K => ({ pads: [['1', -2.25, -3.975], ['1b', -2.25, 3.975], ['2', 2.25, -3.975], ['2b', 2.25, 3.975]].map(([n, x, y]) => s1(n as string, x as number, y as number, 1.3, 1.55)), w: 6.8, h: 10 })
 const segment = (d: PartDef): K => ({ pads: d.pins.map((p, i) => d1(p.n, (i % 5 - 2) * 2.54, i < 5 ? -7.62 : 7.62, 1.6, 0.9, i === 0)), w: 13, h: 19.4 })
 /** Kart üstüne lehimlenmeyen, kabloyla bağlanan parçalar için bağlantı ucu */
-export const KABLOLU = new Set(['konnektor-2', 'konnektor-3', 'konnektor-4', 'konnektor-6', 'konnektor-8', 'usb-guc', 'adaptor-12v', 'pil-18650x2', 'nema17', 'pil-9v', 'pil-aa4', 'lipo', 'guc-kaynagi', 'dc-motor', 'servo', 'keypad', 'sinyal-uretec', 'voltmetre', 'ampermetre', 'neopixel', 'role', 'step-motor', 'toprak-nem', 'adaptor-24v', 'vana', 'pompa', 'yuk', 'can-motor', 'basinc-sensoru'])
+export const KABLOLU = new Set(['konnektor-2', 'konnektor-3', 'konnektor-4', 'konnektor-6', 'konnektor-8', 'usb-guc', 'adaptor-12v', 'pil-18650x2', 'nema17', 'pil-9v', 'pil-aa4', 'lipo', 'guc-kaynagi', 'dc-motor', 'fan', 'servo', 'keypad', 'sinyal-uretec', 'voltmetre', 'ampermetre', 'neopixel', 'role', 'step-motor', 'toprak-nem', 'adaptor-24v', 'vana', 'pompa', 'yuk', 'can-motor', 'basinc-sensoru'])
 const kabloyla = (d: PartDef, k: string) => KABLOLU.has(d.id) || !!d.kablolu || k === 'kablolu' || k === 'klemens'
 function ozel(d: PartDef, k: string, pr: Record<string, any>): K | null {
   if (kabloyla(d, k) && !KABLOLU.has(d.id)) return k === 'klemens' ? sira(d, 5.08, 2.6, 1.3, d.pins.length * 5.08 + 0.5, 8.5) : sira(d, 2.54, 1.7, 1, d.pins.length * 2.54, 2.54)

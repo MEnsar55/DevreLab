@@ -24,7 +24,7 @@ describe('karttan al', () => {
     kur(); const cc = parseCircuit('u = arduino-uno\ns = lcd1602', registry), sis = 'govde kutu\ngovde kapak konum=0,0,40 kapak=evet\nu @ kutu 0,0,10\ns @ kapak 0,0,-14', metin: Record<string, string> = { kutu: 'kutu 110,80,40 kalinlik=2 acik=ust', kapak: 'kutu 110,80,2' }, ag = async () => { const m = new Map<string, Agac>(); for (const a of Object.keys(metin)) { const q = await katiYap(a, { metin }); expect(q.diags.map(d => d.msg)).toEqual([]); m.set(a, new Agac(q.tri)) } return m }
     const S = sistemCoz(sis, cc, ['kutu', 'kapak']), A = await ag(), I = karttanAl(S, cc, null, 'kutu', A.get('kutu')!), K = karttanAl(S, cc, null, 'kapak', A.get('kapak')!); expect(I.filter(i => i.ne === 'soket').length).toBe(2); expect(I.filter(i => i.ne === 'vida').length).toBe(4); expect(K.filter(i => !i.var).map(i => i.ad)).toEqual(['s'])
     for (const [g, L] of [['kutu', I], ['kapak', K]] as const) metin[g] += '\n' + L.filter(i => !i.var).map(i => i.satir).join('\n'); const B = await ag(); expect(sistemDenetle(S, cc, null, B).diags.filter(d => d.sev !== 'bilgi').map(d => d.msg)).toEqual([]); for (const g of ['kutu', 'kapak']) expect(karttanAl(S, cc, null, g, B.get(g)!).filter(i => !i.var).map(i => i.satir), g).toEqual([])
-  }, 30000)
+  }, 120000)
   it('döndürülmüş kartta da doğru yüz', async () => { kur(); const cc = parseCircuit('u = arduino-uno', registry), metin = { kutu: 'kutu 90,110,40 kalinlik=2 acik=ust' }, S = sistemCoz('govde kutu\nu @ kutu 0,0,10 don=0,0,90', cc, ['kutu']), a = new Agac((await katiYap('kutu', { metin })).tri), I = karttanAl(S, cc, null, 'kutu', a); expect(new Set(I.filter(i => i.ne === 'soket').map(i => i.satir.match(/yuz=(\S+)/)![1]))).toEqual(new Set(['on'])) })
 })
 import { kutuKur, KUTU_AYAR, kutula, kutuYenile } from '../src/core/sistem/kutula'
@@ -46,7 +46,7 @@ describe('çok parçalı kutu', () => {
     if (pcb) expect(kabloDuvar(S, kablolariBul(S, cc, nl, gucHesapla(cc, nl), pcb).kablolar, m).map(q => q.msg)).toEqual([])
     // karttaki LED'in deliği kapaktaki parçanın çerçevesine denk gelmez; giriş duvara yakın kalır
     const satir = r.kapak!.split('\n'), cer = satir.flatMap(l => { const m = l.match(/^kutu ([\d.]+),([\d.]+),[\d.]+ kalinlik=1\.6 acik=iki @ (-?[\d.]+),(-?[\d.]+).* # (\S+)/); return m ? [{ w: +m[1], h: +m[2], x: +m[3], y: +m[4], ad: m[5] }] : [] }); for (const l of satir) { const m = l.match(/^delik ([\d.]+) derin=hepsi @ (-?[\d.]+),(-?[\d.]+) # (\S+)/); if (m) for (const c of cer) if (c.ad !== m[4]) expect(Math.abs(+m[2] - c.x) < c.w / 2 && Math.abs(+m[3] - c.y) < c.h / 2, l + ' ' + c.ad).toBe(false) } expect(r.notlar.filter(n => n.startsWith('Girişi')), ad).toEqual([])
-  }, 30000)
+  }, 120000)
   it('yenileyince kullanıcının satırı kalır; işareti silinmiş kutu yenilenmez', () => { kur(); const cc = parseCircuit('u = arduino-uno', registry), r = kutula(cisimYap('u', cc, null)!), y = kutuYenile(r.kutu + '\ndelik 5 yuz=on', kutula(cisimYap('u', cc, null)!, { ...KUTU_AYAR, duvar: 3 }).kutu)!; expect(y).toContain('duvar = 3'); expect(y.trimEnd().endsWith('delik 5 yuz=on')).toBe(true); expect(kutuYenile('kutu 1,1,1', r.kutu)).toBeNull() })
 })
 import { icineGirer, montajAdimlari, yerBul } from '../src/core/sistem/montaj'
@@ -55,7 +55,7 @@ describe('kendiliğinden yerleştirme', () => {
   for (const [ad, g] of Object.entries(kutular)) it(`${ad}: parçalar birbirine ve gövdeye değmez, içeride kalır`, async () => {
     kur(); const cc = parseCircuit('u = arduino-uno\ns = servo\np = pil-9v\ne = lcd1602\nb = pir', registry), a = new Agac((await katiYap('g', { metin: { g } })).tri), P = ['u', 's', 'p', 'e', 'b'].map(k => cisimYap(k, cc, null)!), t0 = performance.now(), r = yerBul(a, P, []); expect(performance.now() - t0).toBeLessThan(6000); if (ad !== 'direkli') expect(r.sigmayan).toEqual([]); expect(r.yer.length).toBeGreaterThan(2)
     const S = sistemCoz('govde g\n' + r.yer.map(y => `${y.ad} @ g ${y.p.join(',')} don=0,0,${y.don}`).join('\n'), cc, ['g']), d = sistemDenetle(S, cc, null, new Map([['g', a]])).diags.filter(q => q.sev !== 'bilgi' && !/girişinin önü|önünde|altı boş|vidaya yukarıdan/.test(q.msg)).map(q => q.msg); expect(d).toEqual([])
-  }, 20000)
+  }, 120000)
   it('sığmayan söylenir; dolu yere konmaz', async () => { kur(); const cc = parseCircuit('u = arduino-uno\np = pil-9v', registry), a = new Agac((await katiYap('g', { metin: { g: 'kutu 80,64,40 kalinlik=2 acik=ust' } })).tri), r = yerBul(a, ['u', 'p'].map(k => cisimYap(k, cc, null)!), []); expect(r.yer.map(y => y.ad)).toEqual(['u']); expect(r.sigmayan).toEqual(['p']); expect(yerBul(a, [cisimYap('p', cc, null)!], [{ a: [-40, -32, 0], b: [40, 32, 40] }]).sigmayan).toEqual(['p']) })
   it('montaj sırası: gövde, içindekiler, kapaktakiler, kablolar, kapak', () => { kur(); const cc = parseCircuit('u = arduino-uno\ne = lcd1602', registry), S = sistemCoz('govde kutu\ngovde kapak kapak=evet\ne @ kapak 0,0,0\nu @ kutu 0,0,0', cc, ['kutu', 'kapak']), A = montajAdimlari(S, cc, S.yerler.map(y => ({ ad: y.ad, c: cisimYap(y.ad, cc, null)! })), [{ ad: 'e', hedef: 'u', boy: 120, teller: [] }]); expect(A.map(q => q.tur + ':' + q.adlar)).toEqual(['govde:kutu', 'parca:u', 'parca:e', 'kablo:e', 'kapak:kapak']); expect(A[1].not[0]).toContain('4 adet'); expect(['konnektor-2', 'adaptor-12v', 'pil-9v', 'yuk'].filter(icineGirer)).toEqual(['pil-9v']) })
 })

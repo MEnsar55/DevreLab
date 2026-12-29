@@ -22,7 +22,7 @@ pub struct Adres { ad: String, url: String }
 #[derive(Serialize, Clone)]
 struct Istek { id: u64, method: String, path: String, body: String }
 #[derive(Deserialize)]
-pub struct Yanit { status: u16, tur: String, body: String, #[serde(default)] bas: HashMap<String, String> }
+pub struct Yanit { status: u16, tur: String, body: String, #[serde(default)] bas: HashMap<String, String>, /** Gövde metin değil: her harf bir bayt */ #[serde(default)] ikili: bool }
 
 type Cevap = Response<Full<Bytes>>;
 fn duz(kod: u16, m: &str) -> Cevap { Response::builder().status(kod).header(header::CONTENT_TYPE, "text/plain; charset=utf-8").body(Full::new(Bytes::from(m.to_string()))).unwrap() }
@@ -80,7 +80,8 @@ async fn iletle(app: AppHandle, rq: Request<Incoming>) -> Result<Cevap, Infallib
         if matches!(k.as_str(), "content-type" | "content-length" | "transfer-encoding" | "connection") { continue; }
         if let (Ok(k), Ok(v)) = (header::HeaderName::from_bytes(k.as_bytes()), header::HeaderValue::from_str(&v)) { c = c.header(k, v); }
     }
-    Ok(c.body(Full::new(Bytes::from(y.body))).unwrap_or_else(|_| duz(502, crate::dilde("Kart geçersiz bir yanıt gönderdi", "The board sent an invalid response"))))
+    let govde = if y.ikili { Bytes::from(y.body.chars().map(|k| k as u8).collect::<Vec<u8>>()) } else { Bytes::from(y.body) };
+    Ok(c.body(Full::new(govde)).unwrap_or_else(|_| duz(502, crate::dilde("Kart geçersiz bir yanıt gönderdi", "The board sent an invalid response"))))
 }
 
 fn dinle(app: AppHandle, l: TcpListener, port: u16) {

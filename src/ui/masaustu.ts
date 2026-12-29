@@ -2,7 +2,7 @@
 import { Channel, invoke, isTauri } from '@tauri-apps/api/core'
 import { listen } from '@tauri-apps/api/event'
 import type { AgIstek, AgYanit } from '../core/sim/world'
-export type WebGelen = { method: string; path: string; body: string }; export type WebGiden = { status: number; tur: string; body: string; bas: Record<string, string> }
+export type WebGelen = { method: string; path: string; body: string }; export type WebGiden = { status: number; tur: string; body: string; bas: Record<string, string>; /** Gövde metin değil: her harf bir bayt */ ikili?: boolean }
 export type Adres = { ad: string; url: string }
 export type CipDurum = { id: string; mb: number; disk: number; kurulu: boolean }; export type KartDurum = { klasor: string; bos: number; araclar: boolean; cipler: CipDurum[] }
 export type Port = { ad: string; usb: boolean; vid: number; pid: number; urun: string }

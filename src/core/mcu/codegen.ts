@@ -2,6 +2,7 @@ import type { BoardInfo, Diag } from '../types'
 import { suggest } from '../dsl'
 import { CodeError } from './lexer'
 import { I, parseProgram, type Cls, type Ex, type Func, type Param, type St, type T, type Var } from './parser'
+import { EK } from './kutuphane'
 import { BUILTINS, CONSTS, GLOBALS, JSONT, LIBS, PRINTERS, SUPPORTED_HEADERS } from './libspec'
 
 export interface PinUse { fn: string; pin: number; arg?: number; line: number }
@@ -23,9 +24,9 @@ export function compileSketch(src: string, bd: BoardInfo): Compiled {
   const fail = (m: string, n: number, c?: string): never => { throw new CodeError(m, n, c) }
   const bad = (): Compiled => ({ js: '', diags, uses, globals, ok: false, libs: usedLibs })
   let pr: ReturnType<typeof parseProgram>
-  const td = new Date(), defs: Record<string, string> = { ARDUINO: '10819', __DATE__: `"${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[td.getMonth()]} ${String(td.getDate()).padStart(2)} ${td.getFullYear()}"`, __TIME__: `"${td.toTimeString().slice(0, 8)}"`, [{ avr: '__AVR__', esp32: 'ESP32', esp32s2: 'ESP32', esp32s3: 'ESP32', esp32c3: 'ESP32', esp8266: 'ESP8266', rpi: 'LINUX', ra4m1: 'ARDUINO_UNOR4_WIFI', rp2040: 'ARDUINO_ARCH_RP2040', stm32: 'ARDUINO_ARCH_STM32' }[bd.fam]]: '1' }
+  const td = new Date(), defs: Record<string, string> = { ARDUINO: '10819', __DATE__: `"${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[td.getMonth()]} ${String(td.getDate()).padStart(2)} ${td.getFullYear()}"`, __TIME__: `"${td.toTimeString().slice(0, 8)}"`, [{ avr: '__AVR__', esp32: 'ESP32', esp32s2: 'ESP32', esp32s3: 'ESP32', esp32c3: 'ESP32', esp32c6: 'ESP32', esp8266: 'ESP8266', rpi: 'LINUX', ra4m1: 'ARDUINO_UNOR4_WIFI', rp2040: 'ARDUINO_ARCH_RP2040', stm32: 'ARDUINO_ARCH_STM32' }[bd.fam]]: '1' }
   try { pr = parseProgram(src, new Set(Object.keys(LIBS)), bd.intBits, defs) } catch (e: any) { if (e instanceof CodeError) { add('hata', 'KOD', e.line, e.message, e.coz); return bad() } throw e }
-  for (const q of pr.includes) { const h = q.name.replace(/^.*\//, ''); if (!SUPPORTED_HEADERS.has(h)) add('uyari', 'KUTUPHANE', q.line, `${q.name} kütüphanesi simülasyonda yok.`, 'Kütüphaneye ait komutlar hata verirse bu satır yüzündendir. Desteklenenler: ' + [...SUPPORTED_HEADERS].filter(x => /^[A-Z]/.test(x)).join(', ')) }
+  for (const q of pr.includes) { const h = q.name.replace(/^.*\//, ''); if (!SUPPORTED_HEADERS.has(h) && !EK.has(h)) add('uyari', 'KUTUPHANE', q.line, `${q.name} kütüphanesi simülasyonda yok.`, 'Kütüphaneye ait komutlar hata verirse bu satır yüzündendir. Desteklenenler: ' + [...SUPPORTED_HEADERS].filter(x => /^[A-Z]/.test(x)).join(', ')) }
 
   // Değişkenlere atama yapılıyor mu? (sabit pin numaralarını derleme anında bilmek için)
   const assigned = new Set<string>(); const scan = (o: any) => { if (!o || typeof o !== 'object') return; if (Array.isArray(o)) { o.forEach(scan); return } if ((o.e === 'asg' && o.l.e === 'id')) assigned.add(o.l.v); if ((o.e === 'pre' || o.e === 'post') && o.x.e === 'id') assigned.add(o.x.v); if (o.e === 'un' && o.op === '&' && o.x.e === 'id') assigned.add(o.x.v); for (const k in o) if (k !== 't') scan(o[k]) }
@@ -193,11 +194,11 @@ export function compileSketch(src: string, bd: BoardInfo): Compiled {
   const fname = (f: Func) => `F_${f.name}_${f.ps.length}` + (pr.funcs.filter(g => g.name === f.name && g.ps.length === f.ps.length).length > 1 ? '_' + pr.funcs.indexOf(f) : '')
   /** Aynı sayıda parametreli sınıf işlevlerini ayıran ek */
   const mek = (m: Func, c?: Cls | null) => { const k = c?.methods.filter(x => x.name === m.name && x.ps.length === m.ps.length) ?? []; return m.ps.length + (k.length > 1 && k.indexOf(m) > 0 ? '_' + k.indexOf(m) : '') }
-  const pick = (fs: Func[], as: Ex[]): Func => { const c = fs.filter(f => as.length <= f.ps.length && as.length >= f.ps.filter(p => !p.def).length); if (c.length <= 1) return c[0] ?? fs[0]; const n0 = nodes, ts = as.map(a => a.e === 'list' ? null : ex(a).t); nodes = n0; let b = c[0], bs = -1; for (const f of c) { let s = 0; ts.forEach((t, i) => { const p = f.ps[i].t; if (t && JSON.stringify(t) === JSON.stringify(p)) s += 3; else if (t && t.k === p.k) s += 2; else if (t && isNum(t) && isNum(p)) s += 1 }); if (s > bs) { bs = s; b = f } } return b }
+  const pick = (fs: Func[], as: Ex[]): Func => { const c = fs.filter(f => as.length <= f.ps.length && as.length >= f.ps.filter(p => !p.def).length); if (c.length <= 1) return c[0] ?? fs[0]; const n0 = nodes, ts = as.map(a => a.e === 'list' ? null : ex(a).t); nodes = n0; let b = c[0], bs = -1; for (const f of c) { let s = 0; ts.forEach((t, i) => { const p = f.ps[i].t; if (t && JSON.stringify(t) === JSON.stringify(p)) s += 3; else if (t && (t.k === p.k || t.k === 'flt' && p.k === 'dbl' || t.k === 'bool' && p.k === 'int' && p.b >= 16)) s += 2; else if (t && isNum(t) && isNum(p)) s += 1 }); if (s > bs) { bs = s; b = f } } return b }
   function bargs(spec: string, as: Ex[], n: number, nm: string): string[] {
     const min = spec.replace(/[A-Z]/g, '').length; const all = spec.length
     if (as.length < min || as.length > all) fail(`${nm}() ${min === all ? min : min + '-' + all} parametre ister, ${as.length} verilmiş.`, n)
-    return as.map((a, i) => { const k = spec[i].toLowerCase(), x = ex(a); switch (k) { case 'n': return x.t.k === 'ptr' || x.t.k === 'arr' ? fail(`${nm}() ${i + 1}. parametresi sayı olmalı.`, n) : num(x, n); case 's': return cv(x, STR, n); case 'p': return x.t.k === 'arr' ? cv(x, { k: 'ptr', to: x.t.of }, n) : x.t.k === 'ptr' || x.t.k === 'fn' ? x.js : isObj(x.t) ? x.js : fail(`${nm}() ${i + 1}. parametresi dizi veya işaretçi olmalı.`, n); case 'f': return x.t.k === 'fn' ? x.js : fail(`${nm}() ${i + 1}. parametresi işlev adı olmalı.`, n, 'Parantezsiz yaz: attachInterrupt(..., islevAdi, ...)'); default: return isCharP(x.t) ? `R.cs(${cv(x, { k: 'ptr', to: CH }, n)})` : x.t.k === 'arr' ? cv(x, { k: 'ptr', to: x.t.of }, n) : x.js } })
+    return as.map((a, i) => { const k = spec[i].toLowerCase(), x = ex(a); switch (k) { case 'n': return x.t.k === 'ptr' || x.t.k === 'arr' ? fail(`${nm}() ${i + 1}. parametresi sayı olmalı.`, n) : num(x, n); case 's': return cv(x, STR, n); case 'p': return x.t.k === 'arr' ? cv(x, { k: 'ptr', to: x.t.of }, n) : x.t.k === 'ptr' || x.t.k === 'fn' ? x.js : isObj(x.t) ? x.js : fail(`${nm}() ${i + 1}. parametresi dizi veya işaretçi olmalı.`, n); case 'q': return x.t.k === 'arr' ? cv(x, { k: 'ptr', to: x.t.of }, n) : x.js; case 'f': return x.t.k === 'fn' ? x.js : fail(`${nm}() ${i + 1}. parametresi işlev adı olmalı.`, n, 'Parantezsiz yaz: attachInterrupt(..., islevAdi, ...)'); default: return isCharP(x.t) ? `R.cs(${cv(x, { k: 'ptr', to: CH }, n)})` : x.t.k === 'arr' ? cv(x, { k: 'ptr', to: x.t.of }, n) : x.js } })
   }
   const PINFN = new Set(['pinMode', 'digitalWrite', 'digitalRead', 'analogRead', 'analogWrite', 'tone', 'noTone', 'pulseIn', 'ledcAttach', 'ledcAttachPin', 'dacWrite', 'touchRead', 'analogReadMilliVolts'])
   function call(e: Ex): V {
@@ -311,6 +312,7 @@ export function compileSketch(src: string, bd: BoardInfo): Compiled {
   const out: string[] = [], initJs: string[] = []
   const guard = (g: () => void) => { try { g() } catch (e: any) { if (e instanceof CodeError) add('hata', 'KOD', e.line, e.message, e.coz); else throw e } }
   if (!bd.kablosuz) for (const q of pr.includes) if (/^(WiFi|ESP8266WiFi|HTTPClient|WebServer|ESP8266WebServer|ESP8266HTTPClient)/.test(q.name)) { add('hata', 'WIFI_YOK', q.line, 'Bu kartta Wi-Fi yok.', 'ESP32, ESP8266, Deneyap Kart, Pico W ya da Uno R4 WiFi kullan.'); break }
+  for (const q of pr.includes) { const spp = q.name === 'BluetoothSerial.h', ble = /^(BLE\w+|NimBLEDevice)\.h$/.test(q.name); if (!spp && !ble || bd.fam === 'esp32' || ble && /^esp32(s3|c3)$/.test(bd.fam)) continue; add('hata', 'BT_YOK', q.line, spp ? 'Bu kartta klasik Bluetooth yok.' : 'Bu kartta BLE yok.', spp && /^esp32(s3|c3)$/.test(bd.fam) ? 'Bu kart yalnız BLE destekler: BLEDevice.h kullan ya da hc-05 modülü ekle.' : 'ESP32 ya da Deneyap Kart kullan ya da devreye hc-05 modülü ekle.'); break }
   // önce genel değişkenlerin türleri ve sabitleri
   for (const o of pr.order) guard(() => {
     if ('c' in o) { const c = pr.classes.get(o.c)!; for (const f of c.fields) if (f.t.k === 'arr') { if (f.t.n) fix(f.t, f.n) } return }

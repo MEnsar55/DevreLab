@@ -19,6 +19,8 @@ import type { Adim } from '../core/senaryo'
 import type { Ag } from '../core/sim/world'
 import { tarayiciKullaniyor } from './web'
 import { agIste } from './ag'
+import { btKodu } from '../core/telefonKomut'
+import { dinlen, dondur, hareketli, type Don } from './donus'
 import { dil, t as cev } from '../core/ceviri'
 import { dilUygula, type Dil } from './dil/dil'
 
@@ -26,9 +28,9 @@ export interface Built { cc: Circuit; nl: Netlist; routes: Route[]; /** Elle çe
 export type Tab = 'devre' | 'sema' | 'tahta' | 'pcb' | '3b' | 'sistem'
 export type Metin = 'bag' | 'ozel' | 'sistem' | 'malzeme' | 'sekil'
 interface S extends Built {
-  doc: Doc; past: Doc[]; future: Doc[]; tab: Tab; right: 'devre' | 'kod' | 'senaryo'; metin: Metin; sistemDiags: Diag[]; /** Çizilen gövde: Sistem sekmesinde düzenleyicisi açık olan */ sekilAd: string; /** Hesaplanan şeklin iletileri */ sekilDiags: Diag[]; bottom: 'sorun' | 'guc' | 'malzeme' | 'seri' | 'osilo' | 'izle' | 'test' | 'ag' | 'kart'; agMod: Ag['mod']; left: 'parca' | 'paket'; sel: Set<string>; selWire: Wire | null; hoverNet: number
-  kodKart: string; world: World | null; running: boolean; paused: boolean; speed: number; rate: number; tick: number; inputs: Record<string, Record<string, any>>; simDiags: Diag[]
-  packs: { id: string; surum: string }[]; index: PaketBilgi[]; indexErr: string; busy: string; toast: { msg: string; err?: boolean } | null; uzman: boolean; tema: 'koyu' | 'acik'; ghost: string | null; test: { adimlar: Adim[]; diags: Diag[]; ok: boolean } | null; goLine: { t: 'devre' | 'kod' | 'senaryo' | 'sistem' | 'malzeme' | 'sekil'; n: number; k: number } | null; volt: boolean; fit: number; probes: { net: number; name: string; col: string }[]; acilis: boolean; ver: number; dil: Dil
+  doc: Doc; past: Doc[]; future: Doc[]; tab: Tab; right: 'devre' | 'kod' | 'senaryo'; metin: Metin; sistemDiags: Diag[]; /** Çizilen gövde: Sistem sekmesinde düzenleyicisi açık olan */ sekilAd: string; /** Hesaplanan şeklin iletileri */ sekilDiags: Diag[]; bottom: 'sorun' | 'tel' | 'guc' | 'malzeme' | 'seri' | 'osilo' | 'izle' | 'test' | 'ag' | 'kart'; agMod: Ag['mod']; left: 'parca' | 'paket'; sel: Set<string>; selWire: Wire | null; hoverNet: number
+  kodKart: string; world: World | null; running: boolean; paused: boolean; speed: number; rate: number; tick: number; /** Benzetim durduktan sonra yavaşlayan parçaların kare sayacı */ don: number; inputs: Record<string, Record<string, any>>; simDiags: Diag[]
+  packs: { id: string; surum: string }[]; index: PaketBilgi[]; indexErr: string; busy: string; toast: { msg: string; err?: boolean } | null; tema: 'koyu' | 'acik'; ghost: string | null; test: { adimlar: Adim[]; diags: Diag[]; ok: boolean } | null; goLine: { t: 'devre' | 'kod' | 'senaryo' | 'sistem' | 'malzeme' | 'sekil'; n: number; k: number } | null; volt: boolean; fit: number; probes: { net: number; name: string; col: string }[]; acilis: boolean; ver: number; dil: Dil
 }
 const yerYaz = (cs: Circuit['comps'], elle: Map<Wire, KabloYolu>) => [writePlacement(cs), writeKablolar(elle)].filter(Boolean).join('\n')
 const cCache = new Map<string, Compiled>(); let gKey = '', gVal: Pick<Built, 'cc' | 'nl' | 'routes' | 'elle' | 'customs'> & { d: Diag[]; yer: string } | null = null
@@ -46,7 +48,7 @@ function build(doc: Doc, ver: number): Built & { yer: string } {
 }
 const saved = localStorage.getItem('devrelab:doc'); const packs0 = yukluPaketler()
 const doc0 = saved ? parseDoc(saved).doc : emptyDoc(); const b0 = build(doc0, 0); doc0.yerlesim = b0.yer
-export const useS = create<S>(() => ({ ...b0, doc: doc0, past: [], future: [], tab: 'devre', right: 'devre', metin: 'bag', sistemDiags: [], sekilAd: '', sekilDiags: [], bottom: 'sorun', left: 'parca', sel: new Set(), selWire: null, hoverNet: -1, kodKart: '', world: null, running: false, paused: false, speed: 1, rate: 1, tick: 0, inputs: {}, simDiags: [], packs: packs0, index: [], indexErr: '', busy: '', toast: null, uzman: localStorage.getItem('devrelab:uzman') === '1', tema: (localStorage.getItem('devrelab:tema') as any) ?? 'koyu', ghost: null, test: null, goLine: null, volt: false, agMod: 'sanal', fit: 0, probes: [], acilis: !saved, ver: 0, dil: dil.en ? 'en' : 'tr' }))
+export const useS = create<S>(() => ({ ...b0, doc: doc0, past: [], future: [], tab: 'devre', right: 'devre', metin: 'bag', sistemDiags: [], sekilAd: '', sekilDiags: [], bottom: 'sorun', left: 'parca', sel: new Set(), selWire: null, hoverNet: -1, kodKart: '', world: null, running: false, paused: false, speed: 1, rate: 1, tick: 0, don: 0, inputs: {}, simDiags: [], packs: packs0, index: [], indexErr: '', busy: '', toast: null, tema: (localStorage.getItem('devrelab:tema') as any) ?? 'koyu', ghost: null, test: null, goLine: null, volt: false, agMod: 'sanal', fit: 0, probes: [], acilis: !saved, ver: 0, dil: dil.en ? 'en' : 'tr' }))
 const get = useS.getState, set = useS.setState
 let tt = 0; export const toast = (msg: string, err = false) => { set({ toast: { msg: cev(msg), err } }); clearTimeout(tt); tt = window.setTimeout(() => set({ toast: null }), err ? 7000 : 3200) }
 let st = 0; const save = () => { clearTimeout(st); st = window.setTimeout(() => localStorage.setItem('devrelab:doc', writeDoc(get().doc)), 300) }
@@ -65,7 +67,7 @@ export const redo = () => { const s = get(), d = s.future[0]; if (d) restore(d, 
 export function refresh(bastan = false) { const s = get(), ver = s.ver + 1, b = build(bastan ? { ...s.doc, yerlesim: '' } : s.doc, ver); set({ ...b, ver, doc: { ...s.doc, yerlesim: b.yer } }) }
 let belgeSay = 0, otoYer = -1 // yerleşimi uygulamanın seçtiği belge: eksik paket kurulunca baştan yerleşir
 export function openDoc(md: string, ad = '') {
-  stop(); const { doc, diags } = parseDoc(md), s = get(), b = build(doc, s.ver); doc.yerlesim = b.yer; const oto = !md.match(/^```(yerlesim|layout)/m); doc.no = ++belgeSay; otoYer = oto ? doc.no : -1; set({ agMod: 'sanal', ...b, doc, past: [...s.past, s.doc], future: [], sel: new Set(), selWire: null, inputs: {}, simDiags: [], sistemDiags: [], sekilAd: '', sekilDiags: [], test: null, probes: [], fit: s.fit + 1, acilis: false, kodKart: '', tab: ['3b', 'pcb', 'sistem', 'tahta'].includes(s.tab) ? s.tab : 'devre' }); save()
+  stop(); const { doc, diags } = parseDoc(md), s = get(), b = build(doc, s.ver); doc.yerlesim = b.yer; const oto = !md.match(/^```(yerlesim|layout)/m); doc.no = ++belgeSay; otoYer = oto ? doc.no : -1; savrulmaBitir(true); set({ agMod: 'sanal', ...b, doc, past: [...s.past, s.doc], future: [], sel: new Set(), selWire: null, inputs: {}, simDiags: [], sistemDiags: [], sekilAd: '', sekilDiags: [], test: null, probes: [], fit: s.fit + 1, acilis: false, kodKart: '', tab: ['3b', 'pcb', 'sistem', 'tahta'].includes(s.tab) ? s.tab : 'devre' }); save()
   if (diags.length) toast(diags[0].msg, true); else if (ad) toast(`${ad} açıldı`); void eksikPaket()
 }
 /** Açık belgenin içeriğini değiştirir: kaydedileceği dosya, parçaların yeri ve PCB çizimi korunur, tek adımda geri alınır */
@@ -107,20 +109,32 @@ export const tidy = () => { edit(() => ({ yerlesim: '' })); set({ fit: get().fit
 export const setInput = (id: string, k: string, v: any) => { const s = get(), i = { ...s.inputs, [id]: { ...s.inputs[id], [k]: v } }; set({ inputs: i }); s.world?.setInput(id, k, v) }
 export const goto = (d: Diag) => { const t = d.src === 'kod' || (d.src === 'sim' && d.line) ? 'kod' : d.src === 'senaryo' ? 'senaryo' : 'devre', mt = d.src === 'sistem' || d.src === 'malzeme' || d.src === 'sekil' ? d.src : null; if (d.src === 'sekil' && d.govde) set({ sekilAd: d.govde, tab: 'sistem' }); const ids = (d.comps ?? []).map(c => c.split('.')[0]).filter(c => get().cc.comps.some(x => x.id === c)); set({ ...(d.line ? { right: t, ...(t === 'devre' ? { metin: mt ?? 'bag' } : {}), goLine: { t: mt ?? t, n: d.line, k: Math.random() } } : {}), ...(ids.length && d.src !== 'kod' ? { sel: new Set(ids), selWire: null } : {}) }) }
 // ---- simülasyon
+const DN = new Map<string, Don>(); let kalan = new Map<string, any>(), kalanId = 0
+const hareketliler = (w: World) => w.cc.comps.map(c => { const d = w.cc.defs.get(c.id)!; return [c.id, d.model ?? d.id] as const }).filter(x => hareketli(x[1]))
+const don_ = (id: string) => { let d = DN.get(id); if (!d) DN.set(id, d = { a: 0, w: 0 }); return d }
+/** Fan gibi parçalar simülasyon kapanınca bıçak gibi durmaz, savrularak yavaşlar */
+function savrul(w: World) {
+  const L = hareketliler(w); kalan = new Map(L.map(([id]) => [id, { ang: w.views.get(id)?.ang, don: w.views.get(id)?.don, on: 0 }])); let t = performance.now()
+  const kare = (now: number) => { const dt = Math.min(0.05, (now - t) / 1000); t = now; let s = false; for (const [id, tur] of L) if (dinlen(don_(id), kalan.get(id), tur, dt)) s = true; kalanId = s ? requestAnimationFrame(kare) : 0; set({ don: get().don + 1 }) }
+  if (L.length) kalanId = requestAnimationFrame(kare)
+}
+const savrulmaBitir = (sil = false) => { cancelAnimationFrame(kalanId); kalanId = 0; if (sil) { DN.clear(); kalan.clear() } }
+export const donuyor = () => kalanId > 0
 let raf = 0, arka: Worker | null = null, isciUrl: string | undefined
 export function start() {
-  const s = get(); stop(); const bad = s.diags.find(d => d.sev === 'hata' && (d.src === 'kod' || d.src === 'kart' || ['AYNI_AD', 'PARCA_YOK', 'PAKET_GEREKLI', 'SOZDIZIMI', 'PIN_YOK', 'AD_YOK'].includes(d.kod)))
+  const s = get(); stop(); savrulmaBitir(); const bad = s.diags.find(d => d.sev === 'hata' && (d.src === 'kod' || d.src === 'kart' || ['AYNI_AD', 'PARCA_YOK', 'PAKET_GEREKLI', 'SOZDIZIMI', 'PIN_YOK', 'AD_YOK'].includes(d.kod)))
   if (bad) { set({ bottom: 'sorun' }); goto(bad); return toast('Önce kırmızı hataları düzelt: ' + bad.msg, true) } if (!s.cc.comps.length) return toast('Önce devreye parça ekle')
   let w: World; try { w = new World(s.cc, s.doc.kod, JSON.parse(JSON.stringify(s.inputs))) } catch (e: any) { return toast('Simülasyon başlatılamadı: ' + e.message, true) }
+  if (w.boards.some(b => b.b.kamera)) void import('./kamera').then(k => { w.kamera = k.kamKare })
   w.ag.mod = s.agMod; w.ag.iste = agIste
-  set({ world: w, running: true, paused: false, simDiags: [], bottom: [...s.compiled.keys()].length && s.bottom === 'sorun' && /Serial|print/.test(s.doc.kod[''] ?? '') ? 'seri' : s.bottom }); let last = performance.now(), nd = 0, acc = 0, sim = 0, lt = last
-  const adim = (now: number) => { const s = get(); if (s.paused) { last = now; return } const dt = Math.min(50, now - last); last = now; const r = w.run(dt * 1000 * s.speed, 13); sim += r; acc += dt; if (now - lt > 500) { set({ rate: acc ? sim / 1000 / acc : 1 }); sim = acc = 0; lt = now } if (w.diags.length !== nd) { nd = w.diags.length; set({ simDiags: [...w.diags] }) } set({ tick: s.tick + 1 }) }
+  set({ world: w, running: true, paused: false, simDiags: [], bottom: s.bottom === 'sorun' && (w.tel.sim.size || w.tel.bt.size || Object.values(s.doc.kod).some(btKodu)) ? 'tel' : [...s.compiled.keys()].length && s.bottom === 'sorun' && /Serial|print/.test(s.doc.kod[''] ?? '') ? 'seri' : s.bottom }); for (const d of DN.values()) d.o = undefined; const hrk = hareketliler(w); let last = performance.now(), nd = 0, acc = 0, sim = 0, lt = last
+  const adim = (now: number) => { const s = get(); if (s.paused) { last = now; return } const dt = Math.min(50, now - last); last = now; const r = w.run(dt * 1000 * s.speed, 13); for (const [id, tur] of hrk) dondur(don_(id), w.views.get(id), tur, dt / 1000, dt ? Math.min(1, r / 1000 / dt) : 1); sim += r; acc += dt; if (now - lt > 500) { set({ rate: acc ? sim / 1000 / acc : 1 }); sim = acc = 0; lt = now } if (w.diags.length !== nd) { nd = w.diags.length; set({ simDiags: [...w.diags] }) } set({ tick: s.tick + 1 }) }
   let cizim = last; const loop = (now: number) => { raf = requestAnimationFrame(loop); cizim = performance.now(); adim(now) }
   raf = requestAnimationFrame(loop)
   // Pencere arkadayken çizim döngüsü durur. Kartın sayfası tarayıcıda açıksa adımları bir işçi zamanlayıcısı sürdürür.
   arka = new Worker(isciUrl ??= URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),40)'], { type: 'text/javascript' }))); arka.onmessage = () => { const now = performance.now(); if (now - cizim > 100 && tarayiciKullaniyor()) adim(now) }
 }
-export function stop() { cancelAnimationFrame(raf); arka?.terminate(); arka = null; if (get().world) { get().world!.onSample = null; set({ world: null, running: false, paused: false, tick: 0 }) } }
+export function stop() { cancelAnimationFrame(raf); arka?.terminate(); arka = null; if (get().world) { const w = get().world!; w.onSample = null; savrul(w); set({ world: null, running: false, paused: false, tick: 0 }) } }
 /** Dil değişince arayüz baştan çizilir; belge, geri alma geçmişi ve simülasyon durur */
 export async function dilSec(d: Dil) {
   try { await dilUygula(d) } catch { return toast('İngilizce sözlük yüklenemedi', true) }
@@ -128,5 +142,5 @@ export async function dilSec(d: Dil) {
 }
 export const setAg = (m: Ag['mod']) => { const w = get().world; if (w) w.ag.mod = m; set({ agMod: m }) }
 export const pause = () => set({ paused: !get().paused })
-export const viewOf = (id: string) => get().world?.views.get(id) ?? {}
+export const viewOf = (id: string) => get().world?.views.get(id) ?? kalan.get(id) ?? {}
 export { get as getS, set as setS, appendLines }

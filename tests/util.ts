@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { registry } from '../src/core/registry'
-export function kur() { for (const f of readdirSync('public/paketler')) if (f.endsWith('.md')) registry.install(f.slice(0, -3), readFileSync('public/paketler/' + f, 'utf8')); registry.index = JSON.parse(readFileSync('public/paketler/index.json', 'utf8')).paketler }
+export function kur() { for (const f of readdirSync('public/paketler')) if (f.endsWith('.md')) registry.install(f.slice(0, -3), readFileSync('public/paketler/' + f, 'utf8')); registry.dizin(JSON.parse(readFileSync('public/paketler/index.json', 'utf8')).paketler) }
 import { parseCircuit } from '../src/core/dsl'
 import { applyPlugs } from '../src/core/geom'
 import { World } from '../src/core/sim/world'

@@ -166,6 +166,7 @@ export function parseProgram(src: string, libs: Set<string>, intBits: 16 | 32, d
       while (at('explicit') || at('virtual')) p++
       if (at('friend')) { while (!at(';')) p++; continue }
       if (at('typedef')) { top(); continue }
+      if (at('struct') && at('{', 2)) { p++; const t: T = { k: 'obj', name: structDecl() }; if (!at(';')) do c.fields.push(declr(t, false, false)); while (eat(',')); need(';'); continue }
       if (at('enum')) { p++; if (at('class') || at('struct')) p++; if (enumDecl()) { if (!at(';')) do c.fields.push(declr(INT, false, false)); while (eat(',')); need(';') } continue }
       if (at(nm) && at('(', 1)) { const ln = cur().n; p++; const ps = params(), f: Func = { name: '', ret: { k: 'void' }, ps, body: null, n: ln, cls: nm }; ctorRest(f); c.methods.push(f); continue }
       if (!isType()) fail(`Sınıf içinde tür bekleniyordu, ${desc(cur())} bulundu.`)
@@ -180,6 +181,7 @@ export function parseProgram(src: string, libs: Set<string>, intBits: 16 | 32, d
     if (at('using')) { while (!eat(';')) p++; return }
     if (at('typedef')) { p++; if (at('struct') || at('enum')) { const st = cur().v; p++; let t: T; if (st === 'struct') { if (at('{') || at('{', 1)) t = { k: 'obj', name: structDecl() }; else t = baseType() } else { enumDecl(); t = INT } const nm = ident(); types.set(nm, t); need(';'); return } const t = ptrs(baseType()); if (at('(')) { p += 2; const nm = ident(); need(')'); types.set(nm, { k: 'fn', ret: t, ps: params().map(x => x.t) }); need(';'); return } const nm = ident(); types.set(nm, dims(t)); need(';'); return }
     if (at('enum')) { const q = p; p++; if (at('class') || at('struct')) p++; if (enumDecl()) { if (!eat(';')) { do { const v = declr(INT, false, false); pr.vars.push(v); pr.order.push({ v }) } while (eat(',')); need(';') } return } p = q }
+    if ((at('struct') || at('class')) && at(';', 2)) { p++; const nm = ident(); types.set(nm, { k: 'obj', name: nm }); need(';'); return }
     if ((at('struct') || at('class')) && (at('{', 1) || at('{', 2) || at(':', 2))) { p++; const nm = structDecl(); if (!eat(';')) { if (cur().t !== 'id' && !at('*')) need(';'); do { const v = declr({ k: 'obj', name: nm }, false, false); pr.vars.push(v); pr.order.push({ v }) } while (eat(',')); need(';') } return }
     if (at('template')) fail('template tanımları desteklenmiyor.')
     if (cur().t === 'id' && pr.classes.has(cur().v) && at('::', 1) && at(cur().v, 2)) { const cls = ident(); p += 2; const f: Func = { name: '', ret: { k: 'void' }, ps: params(), body: null, n: cur().n, cls }; ctorRest(f); setM(cls, f); return }

@@ -88,5 +88,35 @@
   "dosya": "18-mesafe-olcer.md",
   "ad": "Distance Meter in a Case (3D print)",
   "aciklama": "Sensor and screen in the lid, board and battery in the case. Try Spread, Assembly and Print plate in the System tab."
+ },
+ {
+  "dosya": "19-bluetooth-fan.md",
+  "ad": "Bluetooth Fan",
+  "aciklama": "Control the fan from the phone and read its speed. Press Run and connect from the Phone tab."
+ },
+ {
+  "dosya": "20-sms-alarm.md",
+  "ad": "SMS Alarm",
+  "aciklama": "The SIM module texts you when something moves; arm it and turn it off by SMS."
+ },
+ {
+  "dosya": "21-kartli-kapi.md",
+  "ad": "Card Door (RFID)",
+  "aciklama": "A known card opens the lock. Select the reader and turn on the \"present\" switch."
+ },
+ {
+  "dosya": "22-renkli-ekran.md",
+  "ad": "Colour Weather Station",
+  "aciklama": "Temperature and humidity on a colour TFT. Move the sensor's sliders."
+ },
+ {
+  "dosya": "23-kamera-sayfa.md",
+  "ad": "Camera Page (ESP32-CAM)",
+  "aciklama": "What the camera sees on a web page. Use your own photo or webcam too."
+ },
+ {
+  "dosya": "24-dokunmatik-lamba.md",
+  "ad": "Touch Lamp",
+  "aciklama": "Touch the button on the colour display to light the lamp."
  }
 ]

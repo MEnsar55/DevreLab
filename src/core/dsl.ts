@@ -1,4 +1,4 @@
-import { parseBoard } from './boards'
+import { modelKur, parseBoard } from './boards'
 import { parseVal } from './parts'
 import { isPython } from './mcu/dil'
 import { blocks, norm, registry, type Registry } from './registry'
@@ -170,7 +170,7 @@ export function writeDoc(d: Doc): string {
 export const OZEL = 'ozel:'
 /** Kullanıcının yazdığı ad */
 export const ozelAd = (id: string) => id.startsWith(OZEL) ? id.slice(OZEL.length) : id
-export function parseCustoms(d: Doc, diags: Diag[] = []): PartDef[] { return d.kartlar.map(k => { const i = k.indexOf('\n'); const p = parseBoard(k.slice(i + 1), k.slice(0, i) as any, diags); if (p) { p.custom = true; if (!p.board) { p.alias = [p.id, ...p.alias.filter(a => a !== p.id)]; p.id = OZEL + p.id } } return p }).filter((x): x is PartDef => !!x) }
+export function parseCustoms(d: Doc, diags: Diag[] = []): PartDef[] { return d.kartlar.map(k => { const i = k.indexOf('\n'); const p = parseBoard(k.slice(i + 1), k.slice(0, i) as any, diags); if (p) { modelKur(p, id => registry.get(id)); p.custom = true; if (!p.board) { p.alias = [p.id, ...p.alias.filter(a => a !== p.id)]; p.id = OZEL + p.id } } return p }).filter((x): x is PartDef => !!x) }
 export function parsePlacement(s: string, comps: Comp[]) { const m = new Map(comps.map(c => [c.id, c])); for (const l of s.split('\n')) { const q = l.trim().match(/^(\S+)\s+(-?\d+)[,\s]\s*(-?\d+)(?:\s+(\d+))?$/); const c = q && m.get(q[1]); if (c) { c.x = Math.round(+q![2] / 10) * 10; c.y = Math.round(+q![3] / 10) * 10; if (q![4]) c.rot = ((+q![4] % 360) as any); c.placed = true } } }
 export const writePlacement = (cs: Comp[]) => cs.filter(c => c.placed && !c.plug).map(c => `${c.id} ${c.x},${c.y}${c.rot ? ' ' + c.rot : ''}`).join('\n')
 

@@ -111,6 +111,9 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `arduino-uno` | Arduino Uno R3 | 5 V | 13 | 18 / 19 | SCL SDA AREF GND D13 D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 D1 D0 IOREF RESET 3V3 5V VIN A0 A1 A2 A3 A4 A5 |
 | `arduino-mega` | Arduino Mega 2560 | 5 V | 13 | 20 / 21 | SCL SDA AREF GND D13 D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 D1 D0 D14 D15 D16 D17 D18 D19 D20 D21 IOREF RESET 3V3 5V VIN A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 A10 A11 A12 A13 A14 A15 D22 D23 D24 D25 D26 D27 D28 D29 D30 D31 D32 D33 D34 D35 D36 D37 D38 D39 D40 D41 D42 D43 D44 D45 D46 D47 D48 D49 D50 D51 D52 D53 |
 | `arduino-uno-r4` | Arduino Uno R4 WiFi | 5 V | 13 | 18 / 19 | SCL SDA AREF GND D13 D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 D1 D0 IOREF RESET 3V3 5V VIN A0 A1 A2 A3 A4 A5 |
+| `arduino-pro-micro` | Arduino Pro Micro | 5 V | 17 | 2 / 3 | TX RX GND D2 D3 D4 D5 D6 D7 D8 D9 RAW RST VCC A3 A2 A1 A0 D15 D14 D16 D10 |
+| `arduino-nano-every` | Arduino Nano Every | 5 V | 13 | 18 / 19 | D13 3V3 AREF A0 A1 A2 A3 A4 A5 A6 A7 5V RST GND VIN D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 RST.2 RX TX |
+| `arduino-nano-esp32` | Arduino Nano ESP32 | 3.3 V | 48 | 11 / 12 | D13 3V3 B0 A0 A1 A2 A3 A4 A5 A6 A7 VBUS B1 GND VIN D12 D11 D10 D9 D8 D7 D6 D5 D4 D3 D2 RST RX TX |
 | `deneyap-kart` | Deneyap Kart | 3.3 V | 4 | 4 / 15 | EN A0 A1 A2 A3 A4 A5 DAC1 DAC2 D15 D14 D13 D12 VBAT 5V GND D0 D1 TX RX D4 SCK MISO MOSI D8 D9 SDA SCL 3V3 3V3.2 |
 | `deneyap-kart-1a` | Deneyap Kart 1A | 3.3 V | yok | 4 / 15 | A0 A1 A2 A3 A4 A5 DAC1 DAC2 D15 D14 D13 D12 VBAT 5V GND D0 D1 TX RX D4 SCK MISO MOSI D8 D9 SDA SCL 3V3 3V3.2 |
 | `deneyap-kart-1a-v2` | Deneyap Kart 1A v2 | 3.3 V | yok | 47 / 21 | EN A0 A1 A2 A3 A4 A5 A6 A7 D14 D13 D12 3V3 BAT 5V GND D0 D1 TX RX D4 SCK MISO MOSI D8 D9 SDA SCL 3V3.2 3V3.3 |
@@ -121,8 +124,21 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `esp8266-nodemcu` | NodeMCU ESP8266 | 3.3 V | 2 | 4 / 5 | A0 RSV RSV.2 SD3 SD2 SD1 CMD SD0 CLK GND 3V3 EN RST VIN D0 D1 D2 D3 D4 3V3.2 D5 D6 D7 D8 RX TX 3V3.3 |
 | `esp32-s3-devkit` | ESP32-S3 DevKitC-1 | 3.3 V | yok | 8 / 9 | 3V3 3V3.2 RST GPIO4 GPIO5 GPIO6 GPIO7 GPIO15 GPIO16 GPIO17 GPIO18 GPIO8 GPIO3 GPIO46 GPIO9 GPIO10 GPIO11 GPIO12 GPIO13 GPIO14 5V GND TX RX GPIO1 GPIO2 GPIO42 GPIO41 GPIO40 GPIO39 GPIO38 GPIO37 GPIO36 GPIO35 GPIO0 GPIO45 GPIO48 GPIO47 GPIO21 GPIO20 GPIO19 |
 | `esp32-c3-supermini` | ESP32-C3 SuperMini | 3.3 V | 8 | 8 / 9 | GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 RX TX 5V GND 3V3 GPIO4 GPIO3 GPIO2 GPIO1 GPIO0 |
+| `wemos-d1-mini` | Wemos D1 mini | 3.3 V | 2 | 4 / 5 | RST A0 D0 D5 D6 D7 D8 3V3 TX RX D1 D2 D3 D4 GND 5V |
+| `esp32-devkitc-38` | ESP32 DevKitC V4 (38 pin) | 3.3 V | yok | 21 / 22 | 3V3 EN VP VN D34 D35 D32 D33 D25 D26 D27 D14 D12 GND D13 SD2 SD3 CMD 5V D23 D22 TX0 RX0 D21 D19 D18 D5 D17 D16 D4 D0 D2 D15 SD1 SD0 CLK |
+| `esp32-cam` | ESP32-CAM | 3.3 V | 33 | - / - | 5V GND D12 D13 D15 D14 D2 D4 3V3 D16 D0 3V3.2 U0R U0T |
+| `esp32-s2-devkitm` | ESP32-S2 DevKitM-1 | 3.3 V | yok | 8 / 9 | 3V3 GPIO0 GPIO1 GPIO2 GPIO3 GPIO4 GPIO5 GPIO6 GPIO7 GPIO8 GPIO9 GPIO10 GPIO11 GPIO12 GPIO13 GPIO14 GPIO15 GPIO16 GPIO17 5V GND RST GPIO46 GPIO45 RX TX GPIO42 GPIO41 GPIO40 GPIO39 GPIO38 GPIO37 GPIO36 GPIO35 GPIO34 GPIO33 GPIO26 GPIO21 GPIO20 GPIO19 GPIO18 |
+| `esp32-c3-devkitm` | ESP32-C3 DevKitM-1 | 3.3 V | yok | 8 / 9 | GND 3V3 3V3.2 GPIO2 GPIO3 RST GPIO0 GPIO1 GPIO10 5V 5V.2 TX RX GPIO9 GPIO8 GPIO7 GPIO6 GPIO5 GPIO4 GPIO18 GPIO19 |
+| `esp32-c6-devkit` | ESP32-C6 DevKitC-1 | 3.3 V | yok | 23 / 22 | 3V3 RST GPIO4 GPIO5 GPIO6 GPIO7 GPIO0 GPIO1 GPIO8 GPIO10 GPIO11 GPIO2 GPIO3 5V GND NC TX RX GPIO15 GPIO23 GPIO22 GPIO21 GPIO20 GPIO19 GPIO18 GPIO9 GPIO13 GPIO12 NC.2 |
+| `xiao-esp32c3` | XIAO ESP32C3 | 3.3 V | yok | 6 / 7 | D0 D1 D2 D3 D4 D5 D6 5V GND 3V3 D10 D9 D8 D7 |
+| `xiao-esp32s3` | XIAO ESP32S3 | 3.3 V | 21 | 5 / 6 | D0 D1 D2 D3 D4 D5 D6 5V GND 3V3 D10 D9 D8 D7 |
+| `xiao-esp32c6` | XIAO ESP32C6 | 3.3 V | 15 | 22 / 23 | D0 D1 D2 D3 D4 D5 D6 5V GND 3V3 D10 D9 D8 D7 |
 | `raspberry-pico` | Raspberry Pi Pico | 3.3 V | 25 | 4 / 5 | GP0 GP1 GND GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP9 GP10 GP11 GP12 GP13 GP14 GP15 VBUS VSYS 3V3EN 3V3 VREF GP28 GP27 GP26 RUN GP22 GP21 GP20 GP19 GP18 GP17 GP16 |
 | `raspberry-pico-w` | Raspberry Pi Pico W | 3.3 V | 64 | 4 / 5 | GP0 GP1 GND GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP9 GP10 GP11 GP12 GP13 GP14 GP15 VBUS VSYS 3V3EN 3V3 VREF GP28 GP27 GP26 RUN GP22 GP21 GP20 GP19 GP18 GP17 GP16 |
+| `raspberry-pico2` | Raspberry Pi Pico 2 | 3.3 V | 25 | 4 / 5 | GP0 GP1 GND GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP9 GP10 GP11 GP12 GP13 GP14 GP15 VBUS VSYS 3V3EN 3V3 VREF GP28 GP27 GP26 RUN GP22 GP21 GP20 GP19 GP18 GP17 GP16 |
+| `raspberry-pico2-w` | Raspberry Pi Pico 2 W | 3.3 V | 64 | 4 / 5 | GP0 GP1 GND GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP9 GP10 GP11 GP12 GP13 GP14 GP15 VBUS VSYS 3V3EN 3V3 VREF GP28 GP27 GP26 RUN GP22 GP21 GP20 GP19 GP18 GP17 GP16 |
+| `xiao-rp2040` | XIAO RP2040 | 3.3 V | 17 | 6 / 7 | D0 D1 D2 D3 D4 D5 D6 5V GND 3V3 D10 D9 D8 D7 |
+| `rp2040-zero` | RP2040-Zero | 3.3 V | yok | 4 / 5 | 5V GND 3V3 GP29 GP28 GP27 GP26 GP15 GP14 GP0 GP1 GP2 GP3 GP4 GP5 GP6 GP7 GP8 GP13 GP12 GP11 GP10 GP9 |
 | `raspberry-pi-4` | Raspberry Pi 4 | 3.3 V | yok | 2 / 3 | 3V3 5V GPIO2 5V.2 GPIO3 GND GPIO4 GPIO14 GPIO15 GPIO17 GPIO18 GPIO27 GPIO22 GPIO23 3V3.2 GPIO24 GPIO10 GPIO9 GPIO25 GPIO11 GPIO8 GPIO7 GPIO0 GPIO1 GPIO5 GPIO6 GPIO12 GPIO13 GPIO19 GPIO16 GPIO26 GPIO20 GPIO21 |
 | `raspberry-pi-5` | Raspberry Pi 5 | 3.3 V | yok | 2 / 3 | 3V3 5V GPIO2 5V.2 GPIO3 GND GPIO4 GPIO14 GPIO15 GPIO17 GPIO18 GPIO27 GPIO22 GPIO23 3V3.2 GPIO24 GPIO10 GPIO9 GPIO25 GPIO11 GPIO8 GPIO7 GPIO0 GPIO1 GPIO5 GPIO6 GPIO12 GPIO13 GPIO19 GPIO16 GPIO26 GPIO20 GPIO21 |
 | `raspberry-pi-zero2w` | Raspberry Pi Zero 2 W | 3.3 V | yok | 2 / 3 | 3V3 5V GPIO2 5V.2 GPIO3 GND GPIO4 GPIO14 GPIO15 GPIO17 GPIO18 GPIO27 GPIO22 GPIO23 3V3.2 GPIO24 GPIO10 GPIO9 GPIO25 GPIO11 GPIO8 GPIO7 GPIO0 GPIO1 GPIO5 GPIO6 GPIO12 GPIO13 GPIO19 GPIO16 GPIO26 GPIO20 GPIO21 |
@@ -177,6 +193,12 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `ir-led` | Kızılötesi LED. Gözle görünmeyen ışık. LED gibi seri direnç ister. | A K | - | - |
 | `tm1637` | TM1637 4 Haneli Gösterge. 4 haneli, iki telli gösterge (TM1637Display). | CLK DIO VCC GND | kilif=modul/kablolu/klemens | - |
 | `max7219-matris` | 8x8 LED Matris (MAX7219). 64 LED, zincirlenebilir (LedControl). | VCC GND DIN CS CLK VCC2 GND2 DOUT CS2 CLK2 | kilif=modul/kablolu/klemens | - |
+| `tft-st7735` | Renkli TFT 1.8" (ST7735, 128x160). SPI ile çalışan 128x160 renkli ekran. Pin sırası üreticiye göre değişir, etiketlere bak. | GND VCC SCK MOSI RST DC CS BL | kilif=modul/kablolu/klemens | - |
+| `tft-st7789` | Renkli TFT 1.3" (ST7789, 240x240). SPI ile çalışan keskin 240x240 renkli ekran. CS ucu yoktur, kodda CS yerine -1 yaz. 3,3 V ile çalışır. | GND VCC SCK MOSI RST DC BL | kilif=modul/kablolu/klemens | - |
+| `tft-ili9341` | Renkli TFT 2.4" (ILI9341, 240x320). SPI ile çalışan 240x320 büyük renkli ekran. 3,3 V kartla ya da seviye çeviriciyle kullan. Dokunmatiği çalışır: simülasyonda ekrana basılı tut. | VCC GND CS RST DC MOSI SCK BL MISO T_CLK T_CS T_DIN T_DO T_IRQ | kilif=modul/kablolu/klemens | dokunX (0…239), dokunY (0…319), dokun |
+| `lcd2004-i2c` | LCD 20x4 (I2C). 20 karakterlik dört satır. 16x2 ekranla aynı biçimde LiquidCrystal_I2C ile kullanılır. | GND VCC SDA SCL | kilif=pin/klemens; adres (x27, varsayılan 0) | - |
+| `neopixel-halka` | NeoPixel Halka (16 LED). Her LED'i ayrı renk alan halka. Adafruit_NeoPixel ile kullanılır. | VCC GND DIN DOUT | adet (sayi, varsayılan 16); kilif=pin/klemens | - |
+| `neopixel-matris` | NeoPixel Matris (8x8). Her biri ayrı renk alan 64 LED. Hepsi tam beyazken 4 A'e yakın akım çeker. | VCC GND DIN DOUT | adet (sayi, varsayılan 64); kilif=pin/klemens | - |
 
 ### Sensörler
 
@@ -208,6 +230,32 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `max6675` | MAX6675 + K Tipi Isıl Çift. Fırın ve havya gibi yüksek sıcaklıklar (0-1024 °C). | GND VCC SCK CS SO | kilif=modul/kablolu/klemens | sicaklik (0…1000 °C) |
 | `basinc-sensoru` | Basınç Sensörü (0,5-4,5 V). Vidalı sıvı/hava basınç sensörü. 5 V ile beslenir; sıfır basınçta 0,5 V, tam basınçta 4,5 V verir. | VCC GND OUT | aralik (bar, varsayılan 12); kilif=pin/klemens | basinc (0…100 %) |
 | `as5600` | AS5600 Manyetik Açı Sensörü. Mıknatısın açısını 12 bit ölçer. I2C adresi hep 0x36; OUT ucu açıyı gerilim olarak da verir. | VCC GND SCL SDA DIR OUT GPO | kilif=modul/kablolu/klemens | aci (0…360 °) |
+| `tcs34725` | Renk Sensörü (TCS34725). Önündeki rengin kırmızı, yeşil ve mavi payını ölçer. | VCC GND SDA SCL INT LED | adres (metin, varsayılan 0x29); kilif=modul/kablolu/klemens | kirmizi (0…255), yesil (0…255), mavi (0…255) |
+| `tcs3200` | Renk Sensörü (TCS3200). S2 ve S3 ile renk seçilir, OUT o renk arttıkça yükselen frekans verir. pulseIn ile okunur. | VCC GND S0 S1 S2 S3 OUT OE | kilif=modul/kablolu/klemens | kirmizi (0…255), yesil (0…255), mavi (0…255) |
+| `mlx90614` | Temassız Sıcaklık (MLX90614). Bir cismin yüzey sıcaklığını kızılötesi ışıkla uzaktan ölçer. | VCC GND SCL SDA | adres (metin, varsayılan 0x5A); kilif=modul/kablolu/klemens | cisim (-40…380 °C), ortam (-40…125 °C) |
+| `veml7700` | Işık Şiddeti (VEML7700). Karanlıktan güneş ışığına kadar aydınlığı lux olarak ölçer. | VCC 3Vo GND SCL SDA | adres (metin, varsayılan 0x10); kilif=modul/kablolu/klemens | isik (0…120000 lux) |
+| `adxl345` | İvmeölçer (ADXL345). Üç eksende ivme ve eğim ölçer. | GND VCC CS INT1 INT2 SDO SDA SCL | adres (metin, varsayılan 0x53); kilif=modul/kablolu/klemens | yatis (-90…90 °), yunuslama (-90…90 °) |
+| `adxl335` | Analog İvmeölçer (ADXL335). Üç eksendeki eğimi üç analog gerilimle verir. 3,3 V ile çalışır. | VCC XOUT YOUT ZOUT GND | kilif=modul/kablolu/klemens | yatis (-90…90 °), yunuslama (-90…90 °) |
+| `qmc5883l` | Pusula (QMC5883L). Dünyanın manyetik alanından yönü bulur. | VCC GND SCL SDA DRDY | adres (metin, varsayılan 0xD); kilif=modul/kablolu/klemens | yon (0…359 °) |
+| `sht40` | Hassas Sıcaklık ve Nem (SHT40). 0,2 °C ve %2 nem doğruluğunda ölçer. | VCC 3Vo GND SCL SDA | adres (metin, varsayılan 0x44); kilif=modul/kablolu/klemens | sicaklik (-40…125 °C), nem (0…100 %) |
+| `htu21d` | Sıcaklık ve Nem (HTU21D). Küçük I2C sıcaklık ve nem sensörü. SI7021 de aynı biçimde çalışır. | VCC GND SCL SDA | adres (metin, varsayılan 0x40); kilif=modul/kablolu/klemens | sicaklik (-40…125 °C), nem (0…100 %) |
+| `scd41` | Karbondioksit Sensörü (SCD41). Gerçek CO2, sıcaklık ve nem ölçer. 5 saniyede bir yeni değer verir. | VCC 3Vo GND SCL SDA | adres (metin, varsayılan 0x62); kilif=modul/kablolu/klemens | co2 (400…5000 ppm), sicaklik (-10…60 °C), nem (0…95 %) |
+| `sgp30` | Hava Kalitesi (SGP30). Uçucu organik gazları (TVOC) ölçer, bunlardan CO2 kestirir. | VCC GND SCL SDA | adres (metin, varsayılan 0x58); kilif=modul/kablolu/klemens | co2 (400…5000 ppm), tvoc (0…3000 ppb) |
+| `mhz19` | CO2 Sensörü (MH-Z19). Kızılötesi karbondioksit sensörü. 9600 hızında seri konuşur. 5 V ister. | GND VCC RX TX PWM | kilif=pin/klemens | co2 (400…5000 ppm), sicaklik (0…50 °C) |
+| `pms5003` | Toz Sensörü (PMS5003). Lazerle PM1.0, PM2.5 ve PM10 tozunu sayar. Saniyede bir 9600 hızında paket gönderir. 5 V ister. | VCC GND SET RX TX RESET | kilif=pin/klemens | pm1 (0…500 µg/m³), pm25 (0…500 µg/m³), pm10 (0…500 µg/m³) |
+| `tfmini` | Lidar Mesafe (TFmini Plus). Işıkla 10 cm ile 12 m arasını ölçer. 115200 hızında saniyede 100 ölçüm gönderir. 5 V ister. | VCC GND RX TX | kilif=pin/klemens | mesafe (10…1200 cm) |
+| `a02yyuw` | Su Geçirmez Ultrasonik (A02YYUW). 3 cm ile 4,5 m arasını ölçer, dış ortamda ve depoda çalışır. 9600 hızında 4 bayt gönderir: FF, üst, alt, toplam. | VCC GND RX TX | kilif=pin/klemens | mesafe (3…450 cm) |
+| `max31855` | Termokupl Okuyucu (MAX31855). K tipi termokupl ile -200 ile 1350 °C arasını SPI üzerinden okur. | VCC 3Vo GND DO CS CLK | kilif=modul/kablolu/klemens | sicaklik (-200…1350 °C), ortam (-20…100 °C) |
+| `max31865` | PT100 Okuyucu (MAX31865). PT100 platin probu SPI üzerinden yüksek doğrulukla okur. | VCC GND 3Vo CLK SDO SDI CS RDY | kilif=modul/kablolu/klemens | sicaklik (-200…850 °C) |
+| `su-akis` | Su Akış Sensörü (YF-S201). Dakikada her litre için saniyede 7,5 darbe verir. Darbeleri kesmeyle say. | VCC OUT GND | kilif=pin/klemens | debi (0…30 L/dk) |
+| `devir-sensoru` | Devir Sensörü (LM393 kızılötesi). Aralığından geçen diskin her yarığında darbe verir. 20 yarıklı diskle kullanılır. | VCC GND DO AO | kilif=modul/kablolu/klemens | devir (0…6000 rpm) |
+| `ruzgar-olcer` | Rüzgâr Hızı Sensörü (anemometre). 0 ile 32,4 m/s arasında 0,4 V ile 2 V verir. 7-24 V besleme ister. | VCC GND OUT | kilif=pin/klemens | ruzgar (0…32.4 m/s) |
+| `ad8232` | Kalp Ritmi (AD8232 EKG). Kalbin elektrik dalgasını analog verir. Yalnız öğrenmek içindir, tıbbi amaçla kullanılmaz. | GND VCC OUT LOM LOP SDN | gurultu (sayi, varsayılan 1); kilif=modul/kablolu/klemens | nabiz (40…200 bpm), takili |
+| `insan-varlik` | İnsan Varlığı Radarı (LD2410). Kıpırdamadan oturan insanı bile algılar. Biri varken OUT HIGH olur. Seri porttan (256000) uzaklığı ve hareketi de bildirir. | TX RX OUT GND VCC | kilif=pin/klemens | mesafe (20…600 cm), insan, hareket |
+| `am312` | Mini Hareket Sensörü (AM312). 3,3 V ile de çalışan minik PIR. Hareket varken OUT 3 V verir. | VCC OUT GND | kilif=modul/kablolu/klemens | hareket |
+| `ttp224` | 4'lü Dokunmatik Tuş (TTP224). Dört dokunmatik tuş, her birinin ayrı çıkışı var. Dokunurken çıkış HIGH olur. | VCC GND OUT1 OUT2 OUT3 OUT4 | kilif=modul/kablolu/klemens | tus1, tus2, tus3, tus4 |
+| `mq5` | MQ-5 LPG ve Doğalgaz. LPG ve doğalgaz arttıkça AO yükselir. Gerçekte 24 saat ön ısıtma ister. | VCC GND DO AO | kilif=modul/kablolu/klemens | gaz (0…100 %) |
+| `mq8` | MQ-8 Hidrojen. Hidrojen gazı arttıkça AO yükselir. Gerçekte 24 saat ön ısıtma ister. | VCC GND DO AO | kilif=modul/kablolu/klemens | gaz (0…100 %) |
 | `alev-sensoru` | Alev Sensörü (KY-026). Alevin kızılötesi ışığını görür. Alev varken DO LOW olur. | VCC GND DO AO | kilif=modul/kablolu/klemens | alev (0…100 %) |
 | `ses-sensoru` | Ses Sensörü (KY-038). Ses şiddeti. Gürültüde DO LOW olur, AO dalgalanır. | VCC GND DO AO | kilif=modul/kablolu/klemens | ses (0…100 %) |
 | `engel-sensoru` | Kızılötesi Engel Sensörü. 30 cm içinde engel varsa OUT LOW olur. | VCC GND OUT | kilif=modul/kablolu/klemens | mesafe (1…80 cm) |
@@ -261,8 +309,20 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `l9110s` | L9110S Motor Sürücü. Ucuz iki motorlu sürücü (0,8 A). | A-1A A-1B B-1A B-1B VCC GND OA1 OA2 OB1 OB2 | kilif=modul/kablolu/klemens | - |
 | `vana` | Selenoid Vana. Elektrik verilince açılan vana (normalde kapalı). Transistör ya da röle ile sürülür, bobini koruma diyodu ister. | 1 2 | gerilim (V, varsayılan 24); akim (A, varsayılan 0.27); kilif=pin/klemens | - |
 | `pompa` | Diyaframlı Pompa. Basınç yükseldikçe daha çok akım çeker. Akım değeri en yüksek basınç içindir. | 1 2 | gerilim (V, varsayılan 24); akim (A, varsayılan 1); rpm (rpm, varsayılan 3000); kilif=pin/klemens | basinc (0…100 %) |
+| `fan` | Soğutma Fanı. Bilgisayar tipi fırçasız fan. İki telle çalışır. PWM ucu hızı ayarlar (25 kHz), boş bırakılırsa tam hız döner. TACH turda iki darbe verir, pull-up ister. | - + TACH PWM | gerilim (V, varsayılan 12); akim (A, varsayılan 0.15); rpm (rpm, varsayılan 2500); kilif=pin/klemens | - |
 | `yuk` | Genel Yük. Listede olmayan iki uçlu her yük: gerilimini ve akımını yaz. bobin=evet ise koruma diyodu istenir. | 1 2 | gerilim (V, varsayılan 12); akim (A, varsayılan 0.5); bobin (bool, varsayılan false); kilif=pin/klemens | - |
 | `can-motor` | CAN'li Robot Motoru (RMD-X). Sürücüsü içinde olan motor. RMD-X iletileriyle (0x140 + kimlik) hız ve konum alır. | V+ GND CANH CANL | kimlik (sayi, varsayılan 1); gerilim (V, varsayılan 24); akim (A, varsayılan 3); kilif=pin/klemens | - |
+| `role-2` | 2'li Röle Kartı. Her IN ucu LOW olunca kendi rölesini çeker. Çekince COM ile NO, bırakınca COM ile NC birleşir. | NO1 COM1 NC1 NO2 COM2 NC2 GND IN1 IN2 VCC | kilif=pin/klemens | - |
+| `role-4` | 4'lü Röle Kartı. Her IN ucu LOW olunca kendi rölesini çeker. Dördü birden 290 mA kadar çeker, ayrı 5 V kaynak kullan. | NO1 COM1 NC1 NO2 COM2 NC2 NO3 COM3 NC3 NO4 COM4 NC4 GND IN1 IN2 IN3 IN4 VCC | kilif=pin/klemens | - |
+| `ssr-modul` | Katı Hal Rölesi (G3MB-202P). 2 A'e kadar şebeke (AC) yükleri için sessiz röle. CH1 LOW olunca açılır. DC yükü kapatamaz. | L1 L2 VCC GND CH1 | kilif=pin/klemens | - |
+| `mosfet-d4184` | MOSFET Anahtar (D4184). 36 V ve 15 A'e kadar DC yükü PWM ile anahtarlar. 3,3 V kart da sürebilir. | OUTP OUTN VP VN PWM GND | kilif=pin/klemens | - |
+| `bts7960` | Güçlü Motor Sürücü (BTS7960, 43 A). Tek büyük DC motoru iki yönde sürer. R_EN ve L_EN uçlarını 5 V'a bağla, PWM'i RPWM ya da LPWM ucuna ver. | B+ B- M+ M- RPWM LPWM R_EN L_EN R_IS L_IS VCC GND | kilif=pin/klemens | - |
+| `drv8825` | Adım Motor Sürücü (DRV8825). 1/32 mikro adım ve 2,5 A'e kadar. Motoru bağlamadan önce akımı trimpotla ayarla. | EN MS1 MS2 MS3 RST SLP STEP DIR VMOT GND 2B 2A 1A 1B VDD | kilif=modul/kablolu/klemens | - |
+| `tmc2209` | Sessiz Adım Sürücü (TMC2209). Neredeyse sessiz çalışır. MS1 ve MS2 LOW iken 1/8, ikisi HIGH iken 1/16 adım. Akım ve adım boyu UART üzerinden kodla da ayarlanır. Çoğu modülde RX ile TX tek hattır: kartın TX'i ile RX arasına 1k koy. | EN MS1 MS2 RX TX CLK STEP DIR VMOT GND 2B 2A 1A 1B VDD | kilif=modul/kablolu/klemens | - |
+| `esc-bldc` | Fırçasız Motor ve ESC. Drone motoru ve sürücüsü. Önce 2 saniye 1000 µs ver, sonra Servo ile 1000-2000 µs arası gaz ver. | SIG GND 5V V+ V- | kilif=pin/klemens; kv (rpm/V, varsayılan 1000); akim (A, varsayılan 10); hucre (sayi, varsayılan 3) | - |
+| `dfplayer` | MP3 Çalar (DFPlayer Mini). Hafıza kartındaki şarkıları çalar. Karttaki şarkı sayısını parçanın ayarından ver. 5 V kartta RX'e seri 1k koy. | VCC RX TX DAC_R DAC_I SPK1 GND SPK2 BUSY USB- USB+ ADKEY2 ADKEY1 IO2 IO1 | dosya (sayi, varsayılan 10); kilif=modul/kablolu/klemens | - |
+| `kapi-kilidi` | Elektrikli Kapı Kilidi (12 V). Bobinli kilit. Röle ya da MOSFET ile sür, uçlarına ters diyot koy. | 1 2 | gerilim (V, varsayılan 12); akim (A, varsayılan 0.6); bobin (bool, varsayılan false); kilif=pin/klemens | - |
+| `peltier` | Peltier Soğutucu (TEC1-12706). Bir yüzü soğur, öteki ısınır. 12 V'ta 6 A'e kadar çeker, soğutucusuz çalıştırılmaz. | 1 2 | gerilim (V, varsayılan 12); akim (A, varsayılan 6); bobin (bool, varsayılan false); kilif=pin/klemens | - |
 
 ### Entegreler
 
@@ -284,6 +344,13 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `74hc138` | 74HC138 3-8 Kod Çözücü. 3 bitle 8 çıkıştan birini LOW yapar. | A0 A1 A2 E1 E2 E3 Y7 GND Y6 Y5 Y4 Y3 Y2 Y1 Y0 VCC | kilif=delikli/soic | - |
 | `cd4017` | CD4017 Onlu Sayıcı. Her darbede sıradaki çıkış HIGH olur; yürüyen ışık için ideal. | Q5 Q1 Q0 Q2 Q6 Q7 Q3 GND Q8 Q4 Q9 CO CE CLK RST VCC | kilif=delikli/soic | - |
 | `cd4051` | CD4051 Analog Çoklayıcı. 3 pinle 8 analog girişten birini seçer. | Y4 Y6 Z Y7 Y5 INH VEE GND S2 S1 S0 Y3 Y0 Y1 Y2 VCC | kilif=delikli/soic | - |
+| `74hc02` | 4'lü NOR Kapısı (74HC02). İki giriş de LOW ise çıkış HIGH, yoksa LOW. | Y1 A1 B1 Y2 A2 B2 GND A3 B3 Y3 A4 B4 Y4 VCC | kilif=delikli/soic | - |
+| `cd4011` | 4'lü NAND Kapısı (CD4011). 3-15 V ile çalışan NAND kapıları. | A1 B1 Y1 Y2 A2 B2 GND A3 B3 Y3 Y4 A4 B4 VCC | kilif=delikli/soic | - |
+| `cd4001` | 4'lü NOR Kapısı (CD4001). 3-15 V ile çalışan NOR kapıları. | A1 B1 Y1 Y2 A2 B2 GND A3 B3 Y3 Y4 A4 B4 VCC | kilif=delikli/soic | - |
+| `74hc14` | 6'lı Schmitt Evirici (74HC14). Girişi ters çevirir ve paraziti yutar: buton sıçraması ve yavaş sinyaller için iyidir. | A1 Y1 A2 Y2 A3 Y3 GND Y4 A4 Y5 A5 Y6 A6 VCC | kilif=delikli/soic | - |
+| `cd4066` | 4'lü Analog Anahtar (CD4066). E HIGH iken A ile B birleşir. Sinyali iki yönde geçirir, açıkken direnci 100 ohm kadardır. | A1 B1 B2 A2 E2 E3 GND A3 B3 B4 A4 E4 E1 VCC | kilif=delikli/soic | - |
+| `74hc157` | 4'lü Veri Seçici (74HC157). SEL LOW iken A, HIGH iken B girişlerini çıkışa verir. | SEL A1 B1 Y1 A2 B2 Y2 GND Y3 B3 A3 Y4 B4 A4 G VCC | kilif=delikli/soic | - |
+| `uln2803` | 8'li Transistör Dizisi (ULN2803). Giriş HIGH olunca çıkışı GND'ye çeker: 500 mA'e kadar röle, motor ve lamba sürer. Diyotları içindedir. | IN1 IN2 IN3 IN4 IN5 IN6 IN7 IN8 GND COM OUT8 OUT7 OUT6 OUT5 OUT4 OUT3 OUT2 OUT1 | kilif=delikli/soic | - |
 
 ### Güç
 
@@ -307,6 +374,9 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `tp4056` | TP4056 Lityum Pil Şarj Modülü. 5 V USB ile tek lityum pili 1 A akımla şarj eder. | IN+ IN- OUT+ BAT+ BAT- OUT- | kilif=modul/kablolu/klemens | - |
 | `seviye-cevirici` | Seviye Çevirici. 5 V ve 3,3 V kartları çift yönlü bağlar. I2C ile de çalışır. | LV1 LV2 LV GND LV3 LV4 HV1 HV2 HV HV3 HV4 | kilif=modul/kablolu/klemens; sira (mm, varsayılan 10.16) | - |
 | `adaptor-24v` | 24V Adaptör. 24 V anahtarlamalı adaptör. Akım sınırını üstündeki etikete göre yaz. | + - | gerilim (V, varsayılan 24); icdirenc (Ω, varsayılan 0.15); akim (A, varsayılan 3); kilif=pin/klemens | - |
+| `breadboard-guc` | Breadboard Güç Kartı (MB102). 7-12 V adaptörden 5 V ve 3,3 V üretir. Toplam 700 mA'e kadar. | VIN GND 5V 3V3 | kilif=pin/klemens | - |
+| `mini560` | 5 V Düşürücü (Mini560, 5 A). 7-20 V'tan az ısınarak sabit 5 V üretir. Servo ve Raspberry Pi için uygundur. | VIN GND OUT | kilif=modul/kablolu/klemens | - |
+| `xl6009` | Yükseltici (XL6009, ayarlı). 3,5-30 V'u ayarladığın gerilime yükseltir, en çok 35 V. Çıkış girişten yüksek olmalıdır. | VIN GND OUT | kilif=pin/klemens; gerilim (V, varsayılan 12) | - |
 
 ### Ölçüm
 
@@ -320,6 +390,24 @@ Bağlantıda karttaki etiketi yaz (`uno.13`, `esp.D23`). ESP/STM32/Pico'da `GPIO
 | `ads1115` | ADS1115 16 Bit ADC. Dört kanal, 16 bit gerilim ölçer (Adafruit_ADS1X15). | VCC GND SCL SDA ADDR ALRT A0 A1 A2 A3 | adres (metin, varsayılan 0x48); kilif=modul/kablolu/klemens | - |
 | `ina219` | INA219 Akım/Gerilim Ölçer. Yükle seri bağlanır; gerilim, akım ve gücü I2C ile verir. | VCC GND SCL SDA VIN+ VIN- | adres (metin, varsayılan 0x40); kilif=modul/kablolu/klemens | - |
 | `can-alici` | CAN Alıcı-Verici (SN65HVD230). ESP32'nin CAN denetleyicisini iki telli CAN hattına bağlar. Hattın iki ucunda 120 Ω olmalı. | VCC GND CTX CRX CANH CANL | kilif=modul/kablolu/klemens | - |
+| `ina226` | Akım ve Güç Ölçer (INA226). VINP'den VINN'e geçen gerçek akımı ve VBUS gerilimini ölçer. 36 V'a kadar. | VCC GND SCL SDA ALE VBUS VINN VINP | adres (metin, varsayılan 0x40); kilif=modul/kablolu/klemens | - |
+
+### Haberleşme
+
+| Yazım | Parça | Pinler | Ayarlar | Simülasyon girdileri |
+|---|---|---|---|---|
+| `hc-05` | Bluetooth Modülü (HC-05 / HC-06). Telefonla seri port üzerinden konuşur. Telefon sekmesinden bağlanılır. RXD ucu 3,3 V ister: 5 V kartta gerilim bölücü koy. | EN VCC GND TXD RXD STATE | model=HC-05/HC-06; ad (metin, varsayılan HC-05); sifre (metin, varsayılan 1234); hiz (sayi, varsayılan 9600); kilif=modul/kablolu/klemens | - |
+| `sim800l` | SIM Modülü (SIM800L). SMS, arama ve GPRS. 3,4-4,4 V ister ve anlık 2 A çeker: 5V ya da 3V3 pinine bağlanmaz, lityum pil ya da 4 V LM2596 kullan. | NET VCC RST RXD TXD GND RING DTR MICP MICN SPKP SPKN | numara (metin, varsayılan +905550000001); kilif=modul/kablolu/klemens; sira (mm, varsayılan 20.32) | sinyal (0…31) |
+| `hm-10` | BLE Modülü (HM-10). iPhone'a da bağlanan Bluetooth 4.0. Telefon sekmesinden bağlanılır. RXD ucu 3,3 V ister: 5 V kartta gerilim bölücü koy. | STATE VCC GND TXD RXD EN | ad (metin, varsayılan HM-10); hiz (sayi, varsayılan 9600); kilif=modul/kablolu/klemens | - |
+| `rc522` | RFID Kart Okuyucu (RC522). 13,56 MHz kart ve anahtarlık okur. Yalnız 3,3 V ile çalışır. Kart yaklaştırmak için "okut" anahtarını aç. | SDA SCK MOSI MISO IRQ GND RST VCC | kilif=modul/kablolu/klemens | kart (1…5), okut |
+| `nrf24l01` | 2,4 GHz Telsiz (nRF24L01+). İki kart arasında ucuz telsiz. Aynı devredeki iki modül birbirini duyar; aradaki mesafeyi, duvarları ve paraziti sürgülerden ayarla. Yalnız 3,3 V ile çalışır. | GND VCC CE CSN SCK MOSI MISO IRQ | kilif=pin/klemens | konum (0…500 m), engel (0…5), parazit (0…90 %) |
+| `lora-sx1278` | LoRa Telsiz (SX1278, 433 MHz). Açık alanda kilometrelerce giden telsiz. Aynı devredeki iki modül birbirini duyar; aradaki mesafeyi ve duvarları sürgülerden ayarla. Yalnız 3,3 V ile çalışır. | VCC GND NSS SCK MOSI MISO RST DIO0 | kilif=pin/klemens | konum (0…20000 m), engel (0…10) |
+| `gps-neo6m` | GPS Modülü (NEO-6M). Konumunu saniyede bir 9600 hızında seri porttan gönderir. Konumu ve uydu sayısını sürgülerden ayarla. | VCC RX TX GND | kilif=pin/klemens | enlem (-90…90 °), boylam (-180…180 °), rakim (0…4000 m), surat (0…200 km/h), uydu (0…12) |
+| `rs485-max485` | RS485 Dönüştürücü (MAX485). Seri veriyi iki telle yüzlerce metre taşır. DE ile RE HIGH iken gönderir, LOW iken dinler. | VCC B A GND RO RE DE DI | kilif=modul/kablolu/klemens | - |
+| `pcf8574` | 8'li Pin Çoğaltıcı (PCF8574). I2C ile 8 pin ekler. Çıkışları yalnız LOW yönünde güçlüdür: LED'i VCC ile pin arasına bağla. | VCC GND SDA SCL P0 P1 P2 P3 P4 P5 P6 P7 INT | adres (x20, varsayılan 0); kilif=modul/kablolu/klemens | - |
+| `mcp23017` | 16'lı Pin Çoğaltıcı (MCP23017). I2C ile 16 gerçek giriş çıkış pini ekler. Pin başına 25 mA'e kadar. | VCC GND SCL SDA RST PA0 PA1 PA2 PA3 PA4 PA5 PA6 PA7 PB0 PB1 PB2 PB3 PB4 PB5 PB6 PB7 | adres (x20, varsayılan 0); kilif=modul/kablolu/klemens | - |
+| `tca9548a` | I2C Çoklayıcı (TCA9548A). Aynı adresli sekiz sensörü birlikte kullandırır. Kolu seçmek için 0x70 adresine 1 << kanal yaz. | VCC GND SDA SCL RST SD0 SC0 SD1 SC1 SD2 SC2 SD3 SC3 SD4 SC4 SD5 SC5 SD6 SC6 SD7 SC7 | adres (x70, varsayılan 0); kilif=modul/kablolu/klemens | - |
+| `at24c32` | EEPROM Hafıza (AT24C32). Elektrik kesilince silinmeyen 4 KB hafıza. Her yazmadan sonra 5 ms bekle. | VCC GND SCL SDA | adres (x50, varsayılan 0); kapasite (Kbit, varsayılan 32); kilif=modul/kablolu/klemens | - |
 
 ## Desteklenen Arduino kütüphaneleri
 
@@ -327,6 +415,9 @@ Dil: sınıf, struct, enum, dizi, işaretçi, referans, String, #define, kesme (
 
 - **Serial**: begin, end, available, read, peek, flush, readString, readStringUntil, parseInt, parseFloat, setTimeout, availableForWrite, readBytes, readBytesUntil, setDebugOutput
 - **SoftwareSerial**: begin, available, read, peek, listen, flush, readString, readStringUntil, parseInt, setTimeout
+- **BluetoothSerial**: begin, available, read, peek, flush, readString, readStringUntil, parseInt, parseFloat, setTimeout, readBytes, hasClient, connected, disconnect, end, setPin, enableSSP, register_callback, isReady
+- **RF24**: begin, isChipConnected, setPALevel, setDataRate, setChannel, setRetries, setAutoAck, setPayloadSize, getPayloadSize, getDynamicPayloadSize, enableDynamicPayloads, enableAckPayload, setAddressWidth, openWritingPipe, openReadingPipe, startListening, stopListening, write, available, read, powerUp, powerDown, flush_rx, flush_tx, printDetails
+- **LoRaClass**: begin, end, setPins, setSPI, beginPacket, endPacket, parsePacket, available, read, peek, readString, packetRssi, packetSnr, setTxPower, setSpreadingFactor, setSignalBandwidth, setCodingRate4, setSyncWord, enableCrc, disableCrc, sleep, idle, receive
 - **Servo**: attach, write, writeMicroseconds, read, readMicroseconds, detach, attached, setPeriodHertz
 - **LiquidCrystal**: begin, clear, home, setCursor, createChar, blink, noBlink, cursor, noCursor, display, noDisplay, scrollDisplayLeft, scrollDisplayRight, autoscroll, noAutoscroll
 - **LiquidCrystal_I2C**: init, begin, backlight, noBacklight, setBacklight, clear, home, setCursor, createChar, blink, noBlink, cursor, noCursor, display, noDisplay, scrollDisplayLeft, scrollDisplayRight
@@ -339,7 +430,7 @@ Dil: sınıf, struct, enum, dizi, işaretçi, referans, String, #define, kesme (
 - **EEPROM**: begin, read, write, update, commit, length, end
 - **Stepper**: setSpeed, step
 - **Keypad**: getKey, waitForKey, setDebounceTime
-- **SPI**: begin, end, transfer, setBitOrder, setDataMode, setClockDivider
+- **SPIClass**: _pin, beginTransaction, endTransaction, begin, end, transfer, setBitOrder, setDataMode, setClockDivider
 - **WiFi**: begin, status, localIP, gatewayIP, mode, disconnect, reconnect, isConnected, RSSI, SSID, macAddress, setHostname, hostname, setAutoReconnect, persistent, setSleep, softAP, softAPIP, softAPgetStationNum, scanNetworks, waitForConnectResult
 - **WiFiClient**: available, read, peek, readString, readStringUntil, connected, stop, flush, setTimeout, setInsecure, setCACert
 - **WiFiServer**: begin, available, accept, end, setNoDelay
@@ -348,6 +439,9 @@ Dil: sınıf, struct, enum, dizi, işaretçi, referans, String, #define, kesme (
 - **JsonDocument**: clear, size, isNull, containsKey, garbageCollect, add, createNestedObject, createNestedArray, remove
 - **JsonVariant**: size, isNull, containsKey, add, createNestedObject, createNestedArray, remove
 - **DeserializationError**: c_str, f_str
+- **Stream**: begin, end, available, read, peek, flush, readString, readStringUntil, parseInt, parseFloat, setTimeout, availableForWrite, readBytes, readBytesUntil, setDebugOutput
+- **HardwareSerial**: begin, end, available, read, peek, flush, readString, readStringUntil, parseInt, parseFloat, setTimeout, availableForWrite, readBytes, readBytesUntil, setDebugOutput
+- **Print**: begin, end, available, read, peek, flush, readString, readStringUntil, parseInt, parseFloat, setTimeout, availableForWrite, readBytes, readBytesUntil, setDebugOutput
 - **WiFiClientSecure**: available, read, peek, readString, readStringUntil, connected, stop, flush, setTimeout, setInsecure, setCACert
 - **ESP8266WebServer**: begin, on, onNotFound, handleClient, send, send_P, sendHeader, arg, argName, args, hasArg, uri, method, stop, close, setContentLength, sendContent
 - **StaticJsonDocument**: clear, size, isNull, containsKey, garbageCollect, add, createNestedObject, createNestedArray, remove
@@ -370,15 +464,51 @@ Dil: sınıf, struct, enum, dizi, işaretçi, referans, String, #define, kesme (
 - **Adafruit_AHTX0** (aht20): begin, getEvent(&nem, &sicaklik). **Adafruit_SHT31**: begin(0x44), readTemperature, readHumidity. **max6675.h**: MAX6675(SCK, CS, SO), readCelsius
 - **AS5600** (as5600, + Wire.h): begin, isConnected, detectMagnet, rawAngle, readAngle (0-4095), getCumulativePosition; derece = readAngle() * AS5600_RAW_TO_DEGREES
 - **CAN** (CAN.h, ESP32 + can-alici): CAN.setPins(rx, tx), begin(500E3), beginPacket(kimlik), write, endPacket, parsePacket, packetId, available, read
+- **BluetoothSerial** (ESP32'nin kendi Bluetooth'u): begin("ad"), available, read, readStringUntil, print, println, hasClient. **BLEDevice / BLEServer / BLE2902** (ESP32, S3, C3): sunucu, servis, karakteristik, onWrite, notify; telefonun yazdığı metin yazılabilir ilk karakteristiğe gelir
 - **NewPing** (hc-sr04): ping_cm, ping_median, convert_cm. **Bounce2**: Bounce, attach, interval, update, fell, rose. **PID_v1**: PID(&giris, &cikis, &hedef, Kp, Ki, Kd, DIRECT), SetMode, Compute, SetOutputLimits
 - **OneWire + DallasTemperature** (DS18B20): begin, requestTemperatures, getTempCByIndex, getTempFByIndex, getDeviceCount, setResolution
+- **Adafruit_TCS34725.h**: Renk sensörü: Adafruit_TCS34725 s(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X), begin, getRawData(&r,&g,&b,&c), getRGB(&r,&g,&b), calculateLux, calculateColorTemperature
+- **Adafruit_MLX90614.h**: Temassız sıcaklık: begin, readObjectTempC, readAmbientTempC, readObjectTempF, readAmbientTempF
+- **Adafruit_VEML7700.h**: Işık şiddeti: begin, readLux, readWhite, readALS, setGain(VEML7700_GAIN_1_8), setIntegrationTime(VEML7700_IT_100MS). Benzetimde ölçüm süresi hep 100 ms sayılır
+- **Adafruit_ADXL345_U.h**: İvmeölçer: Adafruit_ADXL345_Unified ivme(12345), begin, setRange(ADXL345_RANGE_16_G), getEvent(&e) → e.acceleration.x/y/z (m/s²)
+- **QMC5883LCompass.h**: Pusula: init, read, getAzimuth (derece), getX/getY/getZ, getDirection
+- **INA226.h**: Akım ve güç: INA226 ina(0x40), begin, setMaxCurrentShunt(0.8, 0.1), getBusVoltage (V), getCurrent_mA, getPower_mW, getShuntVoltage_mV
+- **Adafruit_SHT4x.h**: SHT40: Adafruit_SHT4x s, begin, setPrecision(SHT4X_HIGH_PRECISION), getEvent(&nem, &sicaklik) → nem.relative_humidity, sicaklik.temperature
+- **Adafruit_HTU21DF.h**: HTU21D: Adafruit_HTU21DF s, begin, readTemperature, readHumidity
+- **SparkFun_SCD4x_Arduino_Library.h**: SCD41: SCD4x s, begin, readMeasurement (yeni değer varsa true, 5 sn'de bir), getCO2, getTemperature, getHumidity
+- **Adafruit_SGP30.h**: SGP30: Adafruit_SGP30 s, begin, IAQmeasure → s.eCO2 (ppm), s.TVOC (ppb)
+- **MHZ19.h**: MH-Z19: Serial1.begin(9600), MHZ19 s, begin(Serial1), getCO2 (ppm), getTemperature
+- **PMS.h**: PMS5003: Serial1.begin(9600), PMS pms(Serial1), PMS::DATA veri, pms.read(veri) ya da pms.readUntil(veri), veri.PM_AE_UG_1_0 / 2_5 / 10_0
+- **TFMPlus.h**: TFmini Plus: Serial2.begin(115200), TFMPlus lidar, begin(&Serial2), getData(mesafe) → cm; getData(mesafe, guc, sicaklik)
+- **Adafruit_MAX31855.h**: Termokupl: Adafruit_MAX31855 t(CLK, CS, DO) ya da t(CS), begin, readCelsius, readInternal, readFahrenheit
+- **Adafruit_MAX31865.h**: PT100: Adafruit_MAX31865 t(CS), begin(MAX31865_3WIRE), temperature(100.0, 430.0), readRTD, readFault
+- **ld2410.h**: LD2410 radar: ld2410 radar; Serial2.begin(256000, SERIAL_8N1, RX, TX); radar.begin(Serial2); loop içinde radar.read(); presenceDetected(), movingTargetDetected(), movingTargetDistance() cm, stationaryTargetDetected(), stationaryTargetDistance() cm, …Energy()
+- **Adafruit_ST7735.h**: ST7735 ekran: Adafruit_ST7735 tft(CS, DC, RST), initR(INITR_BLACKTAB), setRotation, fillScreen, fillRect, drawLine, drawCircle, setCursor, setTextColor, setTextSize, print. Renkler ST77XX_RED gibi
+- **Adafruit_ST7789.h**: ST7789 ekran: Adafruit_ST7789 tft(CS, DC, RST), init(240, 240, SPI_MODE3); çizim işlevleri ST7735 ile aynıdır
+- **Adafruit_ILI9341.h**: ILI9341 ekran: Adafruit_ILI9341 tft(CS, DC, RST), begin(); çizim işlevleri ST7735 ile aynıdır, renkler ILI9341_RED gibi
+- **XPT2046_Touchscreen.h**: Dokunmatik: XPT2046_Touchscreen ts(T_CS, T_IRQ), begin() ya da begin(SPIClass), setRotation(1), touched(), getPoint() → x, y ham 0-4095. Ekrana çevirmek için: x = map(p.x, 200, 3700, 0, tft.width()), y = map(p.y, 240, 3800, 0, tft.height())
+- **esp_camera.h**: ESP32-CAM kamerası: camera_config_t'yi AI Thinker pinleriyle doldur, esp_camera_init(&config) == ESP_OK, camera_fb_t *fb = esp_camera_fb_get() (fb->buf, len, width, height), sonra esp_camera_fb_return(fb). Fotoğrafı sayfada göstermek için WebServer ile: server.send_P(200, "image/jpeg", (const char *)fb->buf, fb->len) ve sayfada <img src="/foto">. Biçim: PIXFORMAT_JPEG, GRAYSCALE, RGB565
+- **MFRC522.h**: RC522: MFRC522 rfid(SS, RST), SPI.begin(), PCD_Init, PICC_IsNewCardPresent, PICC_ReadCardSerial, uid.uidByte[], uid.size, PICC_HaltA, PCD_StopCrypto1
+- **TinyGPS++.h**: GPS modülü: gps.encode(seri.read()), location.isValid/lat/lng, satellites.value, altitude.meters, speed.kmph, date.year, time.hour
+- **TMCStepper.h**: TMC2209 ayarı: TMC2209Stepper drv(&Serial2, 0.11f, 0) ya da (RX, TX, 0.11f, 0); Serial2.begin(115200, SERIAL_8N1, RX, TX); drv.begin(); toff(5); rms_current(600) mA; microsteps(16); pwm_autoscale(true); en_spreadCycle(false); shaft(true); test_connection() 0 ise tamam. Adres: MS1 + 2*MS2. Adımlar STEP/DIR ile atılır
+- **DFRobotDFPlayerMini.h**: MP3: DFRobotDFPlayerMini mp3, begin(seri), volume(0-30), play(n), next, previous, pause, start, loop(n), stop, readState, available, readType
+- **PCF8574.h**: PCF8574 (Rob Tillaart): PCF8574 g(0x20), begin, write(pin, HIGH), read(pin), write8, read8, toggle
+- **Adafruit_MCP23X17.h**: MCP23017: Adafruit_MCP23X17 g, begin_I2C(0x20), pinMode(0-15, INPUT_PULLUP), digitalWrite, digitalRead, readGPIOAB, writeGPIOAB
 - **Çekirdek**: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, millis, micros, delay, delayMicroseconds, tone, noTone, pulseIn, shiftOut, map, constrain, random, attachInterrupt, ledcSetup, ledcAttachPin, ledcAttach, ledcWrite
 
 ## Wi-Fi ve internet
 
-- Wi-Fi'li kartlar: `arduino-uno-r4`, `deneyap-kart`, `deneyap-kart-1a`, `deneyap-kart-1a-v2`, `deneyap-kart-g`, `deneyap-mini`, `deneyap-mini-v2`, `esp32-devkit`, `esp8266-nodemcu`, `esp32-s3-devkit`, `esp32-c3-supermini`, `raspberry-pico-w`, `raspberry-pi-4`, `raspberry-pi-5`, `raspberry-pi-zero2w`
-- Bağlanma, HTTPClient ile istek, ArduinoJson ile çözümleme ve WebServer/WiFiServer ile sayfa sunma çalışır. MQTT, WebSocket, UDP ve Bluetooth çalışmaz.
+- Wi-Fi'li kartlar: `arduino-uno-r4`, `arduino-nano-esp32`, `deneyap-kart`, `deneyap-kart-1a`, `deneyap-kart-1a-v2`, `deneyap-kart-g`, `deneyap-mini`, `deneyap-mini-v2`, `esp32-devkit`, `esp8266-nodemcu`, `esp32-s3-devkit`, `esp32-c3-supermini`, `wemos-d1-mini`, `esp32-devkitc-38`, `esp32-cam`, `esp32-s2-devkitm`, `esp32-c3-devkitm`, `esp32-c6-devkit`, `xiao-esp32c3`, `xiao-esp32s3`, `xiao-esp32c6`, `raspberry-pico-w`, `raspberry-pico2-w`, `raspberry-pi-4`, `raspberry-pi-5`, `raspberry-pi-zero2w`
+- Bağlanma, HTTPClient ile istek, ArduinoJson ile çözümleme ve WebServer/WiFiServer ile sayfa sunma çalışır. MQTT, WebSocket ve UDP çalışmaz.
 - Kart internete ancak kullanıcı Ağ sekmesinden izin verirse çıkar. Senaryoda yanıtı kendin ver: `internet "adres parçası" "yanıt"`. API anahtarı gerektirmeyen adresleri seç (ör. api.open-meteo.com).
+
+## Bluetooth, SMS ve arama
+
+- **Bluetooth modülü** `hc-05` (HC-06 için `model=HC-06`): SoftwareSerial, Serial1 ya da Serial2 ile 9600 hızında konuşulur. TXD kartın RX pinine, RXD kartın TX pinine gider. 5 V'luk kartta RXD ucuna 1k + 2k bölücü koy; VCC 5V hattına bağlanır.
+- **ESP32'nin kendi Bluetooth'u**: BluetoothSerial (yalnız klasik ESP32) ya da BLEDevice (ESP32, S3, C3). Ek parça gerekmez.
+- **SIM modülü** `sim800l`: AT komutlarıyla SMS (AT+CMGF=1, AT+CNMI=1,2,0,0,0, AT+CMGS), arama (ATD…;, ATA, ATH, AT+CLIP=1, AT+DDET=1) ve HTTP (AT+SAPBR, AT+HTTPINIT, AT+HTTPPARA, AT+HTTPACTION, AT+HTTPREAD). Anlık 2 A çeker: `lipo` ya da 4 V'a ayarlı `lm2596 4V` ile besle, yanına `elektrolitik 1000uF` koy, GND'yi kartla birleştir. RXD ucuna bölücü koy. Açılıştan sonra şebeke için 3-5 saniye bekle. SMS metninde Türkçe harf kullanma. TinyGSM ve Adafruit_FONA yoktur; komutları doğrudan yaz.
+- Kullanıcı bunları **Telefon** sekmesinden dener. Kodda karşılaştırılan sözcükler (`if (s == "LED AC")`) orada hazır düğme olur; komutları kısa ve anlaşılır seç, satır sonuyla ayır.
+- MicroPython'da `machine.UART`, Raspberry Pi'de `serial.Serial("/dev/serial0")` kullan.
 
 ## Python
 
@@ -413,6 +543,10 @@ pause()
 | `internet "open-meteo" "{\"t\":21}"` | Bu adrese giden isteğe verilecek yanıt |
 | `istek "/ac"` / `istek POST "/ayar" "v=5"` | Kartın web sunucusuna istek gönder |
 | `kontrol web "Açık"` / `kontrol web 200` | Son web yanıtında yazı / durum kodu |
+| `bluetooth bağlan` / `bluetooth yaz "AC\n"` / `bluetooth kes` | Telefonla Bluetooth'a bağlan, yaz, ayrıl |
+| `sms "DURUM"` / `ara` / `aramayı aç` / `tuş 5` / `aramayı kapat` | SIM modülüne SMS at, ara; kartın aramasını aç |
+| `kontrol bluetooth "Tamam"` / `kontrol sms "Tamam"` | Telefona gelen yazı |
+| `kontrol arama açık` | çalıyor, açık, yok |
 | `kontrol hata yok` | Simülasyonda hata oluşmadı |
 
 ## PCB (isteğe bağlı)
@@ -518,7 +652,7 @@ sag: 5V GND SDA=21 SCL=22 LED=2
 led: 2
 ```
 
-`mcu`: avr, esp32, esp32s2, esp32s3, esp32c3, esp8266, rp2040, stm32, ra4m1. Wi-Fi varsa `kablosuz: evet`. Pinler `ETİKET=GPIO/takma` biçimindedir; `_` boşluk bırakır. Kenarlar: sol, sag, ust, alt.
+`mcu`: avr, esp32, esp32s2, esp32s3, esp32c3, esp32c6, esp8266, rp2040, stm32, ra4m1. Wi-Fi varsa `kablosuz: evet`. Pinler `ETİKET=GPIO/takma` biçimindedir; `_` boşluk bırakır. Kenarlar: sol, sag, ust, alt. Kamerası varsa `kamera:` satırına esp_camera sırasıyla 16 pinini, flaş LED'i varsa `flas:` satırına pinini yaz.
 
 ## Listede olmayan parça
 
@@ -532,6 +666,25 @@ yuk: VCC 5mA
 ```
 
 `surgu` kullanıcıya bir ayar çubuğu verir, `cikis` pin gerilimini hesaplar (kullanılabilir: VCC, diğer pin adları, sürgü adları, t, + - * / < > ==, min, max, abs, sin, exp, eger(koşul,a,b)), `yuk` çekilen akımdır.
+
+Akıllı modül de tanımlayabilirsin. Satırların çoğu birden çok kez yazılabilir:
+
+| Satır | Ne yapar |
+|---|---|
+| `besleme: 3..5.5` | Çalıştığı gerilim aralığı; dışına çıkılınca uygulama uyarır |
+| `dugme: tus` | Basılınca 1 olan düğme (`anahtar:` basılı kalır, `ayar: ad = 5 V` parçanın ayarıdır) |
+| `kontak: COM NO = IN<1.5` | Koşul doğruyken iki pini birleştirir |
+| `direnc: A B = 1000*(1+isi)` | İki pin arasındaki direnç (ohm) |
+| `darbe: OUT = hiz*7.5` | Verilen frekansta kare dalga (Hz) |
+| `kaynak: OUT = eger(VIN>6,5,0)` | Güç çıkışı; akımı giriş ucundan çeker |
+| `i2c: 0x39` | I2C adresi. Pinler `SDA` ve `SCL` olmalı |
+| `yazmac: 0x32:2k = 256*x` | I2C yazmacı: adres, bayt sayısı, `k` küçük uçlu. Karttan yazılan yazmaç `r2d` gibi okunur |
+| `yanit: 0xFD = a:2,b:2 crc` | I2C komutuna yanıt |
+| `seri: TX 9600 1000ms = "S:{sicaklik:.1}\n"` | Seri porttan düzenli ileti; `TX 9600 RX=FF01 = FF {co2:2} {toplam}` isteğe onaltılık yanıt |
+| `dip: A1 B1 Y1 GND Y2 A2 B2 VCC` | Entegre bacakları, 1 numaradan başlayarak |
+| `cizim: cip 20,30 30,20 ABC; isik 60,40 #ff3b30 = OUT>2` | Görünüş (10 birim = 2,54 mm): `cip`, `metal`, `kutu`, `cam` x,y en,boy; `daire`, `delik` x,y yarıçap; `yazi`, `isik` x,y. `h=8` yükseklik (mm), `z=40` tabanının yerden yüksekliği |
+
+İşlevler: `ve(a,b)`, `veya(a,b)`, `degil(a)`, `bit(x,n)`, `floor`, `pow`, `sinirla(x,a,b)`; `yok` çıkışı boşta bırakır.
 
 ## Göndermeden önce denetle
 

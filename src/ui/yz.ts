@@ -64,11 +64,11 @@ export async function baglan(anahtar: string, adres: string) {
 export async function baglantiSil() { const { sag, bagli } = get(), b = { ...bagli }; delete b[sag]; await tasi.anahtar(sag, '', ''); set({ bagli: b, modeller: [], hata: null, sonuc: null }) }
 
 // ---- rehber
-/** Kurulu olmayan kart paketlerini de içeren rehber: yapay zekâ bütün kartları kullanabilir, gereken paket sonra kendiliğinden kurulur */
+/** Kurulu olmayan paketleri de içeren rehber: yapay zekâ hepsini kullanabilir, gereken paket sonra kendiliğinden kurulur. Kartlar ayrıntılı, öteki parçalar tek satır yazılır ki rehber kısa kalsın */
 export async function rehberTam(): Promise<string> {
   const s = getS(), P = [...registry.all(), ...s.customs]
-  for (const md of await Promise.all(s.index.filter(p => !registry.packs.has(p.id)).map(p => paketMetni(p).catch(() => '')))) P.push(...parsePack(md))
-  return (dil.en ? rehberEn : rehber)([...new Map(P.map(d => [d.id, d])).values()])
+  for (const md of await Promise.all(s.index.filter(p => !registry.packs.has(p.id) && p.parcalar.some(q => q.kat === 'Kartlar')).map(p => paketMetni(p).catch(() => '')))) P.push(...parsePack(md))
+  return (dil.en ? rehberEn : rehber)([...new Map(P.map(d => [d.id, d])).values()], registry.bekleyen().filter(d => d.kat !== 'Kartlar'))
 }
 
 // ---- üretim

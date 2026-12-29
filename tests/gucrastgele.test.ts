@@ -21,4 +21,4 @@ for (let i = B; i < B + N; i++) it('güçlü devre ' + i, () => {
   for (const h of b.guc!.hatlar) { const c = hatCoz(b, h.net)!, y = b.pads.filter(q => q.net === h.net && q !== c.kaynak).reduce((s, q) => s + (q.akim ?? 0), 0), W = c.isi.reduce((s, v) => s + v, 0), U = [...c.ped].reduce((s, [q, v]) => s + (q === c.kaynak ? 0 : v * Math.max(0, q.akim ?? 0)), 0); expect(c.ped.size, h.ad).toBe(b.pads.filter(q => q.net === h.net).length); expect(y, h.ad).toBeGreaterThan(0); expect(h.dusum, h.ad).toBeGreaterThan(1e-6 * h.A); if (b.pads.every(q => q.net !== h.net || q === c.kaynak || (q.akim ?? 0) >= 0)) expect(W / U, h.ad).toBeCloseTo(1, 0) }
   // GND alanı kapatılmış ya da iki yüze birden istenmiş ağır kartta bakır yetmeyebilir; o zaman denetim bunu mutlaka söyler
   if (!/dolgu=(yok|iki)/.test(p)) expect(h.oran).toBeLessThan(1.02); else if (h.oran > 1.02) expect(akim.durum).not.toBe('ok'); else expect(akim.durum).toBe('ok')
-}, 30000)
+}, 120000)

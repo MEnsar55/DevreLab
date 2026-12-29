@@ -1,13 +1,14 @@
 import type { PartDef } from './types'
 import { LIBS } from './mcu/libspec'
-import { KUTUPHANE_OZET } from './mcu/kutuphane'
+import { ekOzet, KUTUPHANE_OZET } from './mcu/kutuphane'
 import { WIRE_COLORS } from './dsl'
 import { sozEn, tipEn } from './ingilizce'
 import { t } from './ceviri'
+import type { Bekleyen } from './rehber'
 const T = '```'
-const KUT = (s: string) => ([['yalnız BME280', 'BME280 only'], ['Wire ile yazmaç okumak da çalışır', 'Reading registers with Wire works too'], ['(ir-alici)', '(ir-receiver)'], ['eski IRrecv + decode_results da çalışır', 'the old IRrecv + decode_results works too'], ['setPWM(kanal,', 'setPWM(channel,'], ['&nem, &sicaklik', '&humidity, &temperature'], ['&giris, &cikis, &hedef', '&input, &output, &setpoint']] as const).reduce((a, [x, y]) => a.replace(x, y), s)
+const KUT = (s: string) => ([["ESP32'nin kendi Bluetooth'u", "the ESP32's own Bluetooth"], ['begin("ad")', 'begin("name")'], ['sunucu, servis, karakteristik, onWrite, notify; telefonun yazdığı metin yazılabilir ilk karakteristiğe gelir', 'server, service, characteristic, onWrite, notify; text typed on the phone goes to the first writable characteristic'], ['yalnız BME280', 'BME280 only'], ['Wire ile yazmaç okumak da çalışır', 'Reading registers with Wire works too'], ['(ir-alici)', '(ir-receiver)'], ['eski IRrecv + decode_results da çalışır', 'the old IRrecv + decode_results works too'], ['setPWM(kanal,', 'setPWM(channel,'], ['&nem, &sicaklik', '&humidity, &temperature'], ['&giris, &cikis, &hedef', '&input, &output, &setpoint']] as const).reduce((a, [x, y]) => a.replace(x, y), s)
 /** İngilizce yapay zekâ rehberi; rehber.ts ile aynı içerik, İngilizce sözcüklerle */
-export function rehberEn(parts: PartDef[]): string {
+export function rehberEn(parts: PartDef[], bekleyen: Bekleyen[] = []): string {
   const pin = (d: PartDef) => d.id === 'breadboard' ? 'a1…a30, …, j1…j30, `top+` `top-` `bottom+` `bottom-`' : [...new Set(d.pins.map(p => p.g === 'GND' ? 'GND' : p.n))].join(' ')
   const kat = new Map<string, PartDef[]>(); for (const p of parts) if (!p.board) kat.set(p.kat, [...(kat.get(p.kat) ?? []), p])
   const TUR: Record<string, string> = { sayi: 'number', metin: 'text', bool: 'yes/no' }
@@ -131,19 +132,34 @@ ${[...kat].map(([k, L]) => `
 |---|---|---|---|---|
 ${L.map(d => `| \`${tipEn(d.id)}\` | ${t(d.ad)}. ${t(d.acik)} | ${pin(d)} | ${prop(d) || '-'} | ${d.inputs?.map(i => i.tip === 'surgu' ? `${sozEn(i.k)} (${i.min}…${i.max}${i.birim ? ' ' + t(i.birim) : ''})` : sozEn(i.k)).join(', ') || '-'} |`).join('\n')}`).join('\n')}
 
-## Supported Arduino libraries
+${bekleyen.length ? `### Parts installed automatically when you write them
+
+You may use these too; their package is downloaded when the file is opened. The library comes with the part.
+
+${bekleyen.map(d => `- \`${tipEn(d.id)}\`: ${d.en || d.ad}${d.pin ? '. Pins: ' + d.pin : ''}${d.girdi ? '. Inputs and settings: ' + d.girdi.split(' ').map(sozEn).join(' ') : ''}`).join('\n')}
+
+` : ''}## Supported Arduino libraries
 
 Language: classes, structs, enums, arrays, pointers, references, String, #define and interrupts (attachInterrupt) are supported. ${'`template`'}, ${'`std::vector`'} and FreeRTOS tasks are not.
 
 ${Object.entries(LIBS).map(([k, l]) => `- **${k.replace(/_$/, '')}**: ${Object.keys(l.m).join(', ')}`).join('\n')}
 ${KUT(KUTUPHANE_OZET)}
+${ekOzet(true)}
 - **Core**: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, millis, micros, delay, delayMicroseconds, tone, noTone, pulseIn, shiftOut, map, constrain, random, attachInterrupt, ledcSetup, ledcAttachPin, ledcAttach, ledcWrite
 
 ## Wi-Fi and internet
 
 - Boards with Wi-Fi: ${parts.filter(p => p.board?.kablosuz).map(p => '`' + p.id + '`').join(', ')}
-- Connecting, requests with HTTPClient, parsing with ArduinoJson and serving pages with WebServer/WiFiServer work. MQTT, WebSocket, UDP and Bluetooth do not.
+- Connecting, requests with HTTPClient, parsing with ArduinoJson and serving pages with WebServer/WiFiServer work. MQTT, WebSocket and UDP do not.
 - The board reaches the internet only if the user allows it in the Network tab. In a test, provide the response yourself: ${'`internet "part of the address" "response"`'}. Choose addresses that need no API key (such as api.open-meteo.com).
+
+## Bluetooth, SMS and calls
+
+- **Bluetooth module** ${'`hc-05`'} (${'`model=HC-06`'} for the HC-06): talk to it at 9600 baud with SoftwareSerial, Serial1 or Serial2. TXD goes to the board's RX pin and RXD to the board's TX pin. On 5 V boards put a 1k + 2k divider on RXD; VCC goes to the 5V line.
+- **The ESP32's own Bluetooth**: BluetoothSerial (classic ESP32 only) or BLEDevice (ESP32, S3, C3). No extra part is needed.
+- **SIM module** ${'`sim800l`'}: with AT commands it does SMS (AT+CMGF=1, AT+CNMI=1,2,0,0,0, AT+CMGS), calls (ATD…;, ATA, ATH, AT+CLIP=1, AT+DDET=1) and HTTP (AT+SAPBR, AT+HTTPINIT, AT+HTTPPARA, AT+HTTPACTION, AT+HTTPREAD). It draws 2 A in bursts: supply it from ${'`lipo`'} or from ${'`lm2596 4V`'}, put ${'`electrolytic 1000uF`'} next to it and join its GND with the board. Put a divider on RXD. Wait 3-5 seconds after power-up for the network. Use plain ASCII letters in SMS text. TinyGSM and Adafruit_FONA are not available; write the commands directly.
+- The user tries these in the **Phone** tab. Words compared in the code (${'`if (s == "LED ON")`'}) become ready buttons there; pick short, clear commands and separate them with a line ending.
+- Use ${'`machine.UART`'} in MicroPython and ${'`serial.Serial("/dev/serial0")`'} on a Raspberry Pi.
 
 ## Python
 
@@ -178,6 +194,10 @@ ${T}
 | ${'`internet "open-meteo" "{\\"t\\":21}"`'} | Response to a request for this address |
 | ${'`request "/on"`'} / ${'`request POST "/set" "v=5"`'} | Send a request to the board's web server |
 | ${'`check web "Open"`'} / ${'`check web 200`'} | Text / status code of the last web response |
+| ${'`bluetooth connect`'} / ${'`bluetooth send "ON\\n"`'} / ${'`bluetooth disconnect`'} | Connect to Bluetooth from the phone, write, leave |
+| ${'`sms "STATUS"`'} / ${'`call`'} / ${'`answer`'} / ${'`key 5`'} / ${'`hang up`'} | Text or call the SIM module; answer a call from the board |
+| ${'`check bluetooth "Done"`'} / ${'`check sms "Done"`'} | Text that arrived on the phone |
+| ${'`check call active`'} | ringing, active, none |
 | ${'`check no errors`'} | No error happened in the simulation |
 
 ## PCB (optional)
@@ -283,7 +303,7 @@ right: 5V GND SDA=21 SCL=22 LED=2
 led: 2
 ${T}
 
-${'`mcu`'}: avr, esp32, esp32s2, esp32s3, esp32c3, esp8266, rp2040, stm32, ra4m1. If it has Wi-Fi: ${'`wireless: yes`'}. Pins are written as ${'`LABEL=GPIO/alias`'}; ${'`_`'} leaves a gap. Sides: left, right, top, bottom.
+${'`mcu`'}: avr, esp32, esp32s2, esp32s3, esp32c3, esp32c6, esp8266, rp2040, stm32, ra4m1. If it has Wi-Fi: ${'`wireless: yes`'}. Pins are written as ${'`LABEL=GPIO/alias`'}; ${'`_`'} leaves a gap. Sides: left, right, top, bottom. If it has a camera, write its 16 pins in esp_camera order in a ${'`camera:`'} line, and the pin of a flash LED in a ${'`flash:`'} line.
 
 ## A part that is not in the list
 
@@ -297,6 +317,25 @@ load: VCC 5mA
 ${T}
 
 ${'`slider`'} gives the user an adjustment, ${'`output`'} calculates a pin voltage (available: VCC, other pin names, slider names, t, + - * / < > ==, min, max, abs, sin, exp, if(condition,a,b)), ${'`load`'} is the current it draws.
+
+You can define smart modules too. Most lines may be written more than once:
+
+| Line | What it does |
+|---|---|
+| ${'`supply: 3..5.5`'} | Working voltage range; the app warns outside it |
+| ${'`button: key`'} | A button that is 1 while pressed (${'`switch:`'} stays on, ${'`setting: name = 5 V`'} is a property of the part) |
+| ${'`contact: COM NO = IN<1.5`'} | Joins two pins while the condition is true |
+| ${'`resistance: A B = 1000*(1+heat)`'} | Resistance between two pins (ohm) |
+| ${'`pulse: OUT = speed*7.5`'} | Square wave at that frequency (Hz) |
+| ${'`source: OUT = if(VIN>6,5,0)`'} | Power output; draws its current from the input pin |
+| ${'`i2c: 0x39`'} | I2C address. The pins must be ${'`SDA`'} and ${'`SCL`'} |
+| ${'`register: 0x32:2k = 256*x`'} | I2C register: address, number of bytes, ${'`k`'} for little-endian. A register written by the board is read as ${'`r2d`'} |
+| ${'`reply: 0xFD = a:2,b:2 crc`'} | Reply to an I2C command |
+| ${'`serial: TX 9600 1000ms = "S:{temp:.1}\\n"`'} | Regular serial message; ${'`TX 9600 RX=FF01 = FF {co2:2} {toplam}`'} replies to a request in hex (${'`{toplam}`'} is the checksum) |
+| ${'`dip: A1 B1 Y1 GND Y2 A2 B2 VCC`'} | Chip pins, starting from pin 1 |
+| ${'`drawing: cip 20,30 30,20 ABC; isik 60,40 #ff3b30 = OUT>2`'} | Appearance (10 units = 2.54 mm): chip ${'`cip`'}, ${'`metal`'}, box ${'`kutu`'}, glass ${'`cam`'} x,y width,height; circle ${'`daire`'}, hole ${'`delik`'} x,y radius; text ${'`yazi`'}, light ${'`isik`'} x,y. ${'`h=8`'} is the height (mm), ${'`z=40`'} lifts its base |
+
+Functions: and ${'`ve(a,b)`'}, or ${'`veya(a,b)`'}, not ${'`degil(a)`'}, ${'`bit(x,n)`'}, ${'`floor`'}, ${'`pow`'}, ${'`clamp(x,a,b)`'}; ${'`yok`'} leaves the output unconnected.
 
 ## Check before you answer
 

@@ -54,6 +54,45 @@ public:
 };
 IRrecv IrReceiver;
 `
+const BLE = `
+class BLEServer; class BLECharacteristic;
+class BLEServerCallbacks { public: virtual void onConnect(BLEServer *s) { } virtual void onDisconnect(BLEServer *s) { } };
+class BLECharacteristicCallbacks { public: virtual void onWrite(BLECharacteristic *c) { } virtual void onRead(BLECharacteristic *c) { } };
+class BLEDescriptor { public: int _b; void setValue(String s) { } void setNotifications(bool b) { } };
+class BLE2902 : public BLEDescriptor { public: int _c; };
+class BLECharacteristic {
+public:
+  enum { PROPERTY_READ = 1, PROPERTY_WRITE = 2, PROPERTY_NOTIFY = 4, PROPERTY_BROADCAST = 8, PROPERTY_INDICATE = 16, PROPERTY_WRITE_NR = 32 };
+  String _u; String _v; uint32_t _p; BLECharacteristicCallbacks *_cb;
+  BLECharacteristic(String u = "", uint32_t p = 0) { _u = u; _p = p; _cb = nullptr; }
+  void setCallbacks(BLECharacteristicCallbacks *c) { _cb = c; } void addDescriptor(BLEDescriptor *d) { }
+  void setValue(String s) { _v = s; } void setValue(uint8_t *b, size_t n) { _v = ""; for (size_t i = 0; i < n; i++) _v += (char)b[i]; }
+  void setValue(int n) { _v = ""; for (int i = 0; i < 4; i++) _v += (char)((n >> (8 * i)) & 0xFF); } void setValue(float n) { _v = String(n, 2); }
+  String getValue() { return _v; } size_t getLength() { return _v.length(); } String getUUID() { return _u; } void notify() { _bleBildir(_v); } void indicate() { _bleBildir(_v); }
+};
+BLECharacteristic *_bleK[12]; int _bleN = 0; BLEServerCallbacks *_bleSC = nullptr;
+class BLEService {
+public:
+  String _u; BLEService(String u = "") { _u = u; }
+  BLECharacteristic *createCharacteristic(String u, uint32_t p) { BLECharacteristic *c = new BLECharacteristic(u, p); if (_bleN < 12) _bleK[_bleN++] = c; return c; }
+  void addCharacteristic(BLECharacteristic *c) { if (_bleN < 12) _bleK[_bleN++] = c; } void start() { } void stop() { }
+};
+class BLEAdvertising { public: int _a; void start() { _bleAc(1); } void stop() { _bleAc(0); } void addServiceUUID(String u) { } void setScanResponse(bool b) { } void setMinPreferred(int n) { } void setMaxPreferred(int n) { } };
+BLEAdvertising _bleAdv;
+class BLEServer {
+public:
+  int _n; BLEServer() { _n = 0; }
+  void setCallbacks(BLEServerCallbacks *c) { _bleSC = c; } BLEService *createService(String u, int n = 15) { return new BLEService(u); }
+  BLEAdvertising *getAdvertising() { return &_bleAdv; } void startAdvertising() { _bleAc(1); } int getConnectedCount() { return _n; } int getConnId() { return 0; } void disconnect(int id) { }
+};
+BLEServer *_bleSrv = nullptr;
+void _bleTik() { int k = _bleOlay(); if (k == 1) { if (_bleSrv) _bleSrv->_n = 1; if (_bleSC) _bleSC->onConnect(_bleSrv); } else if (k == 2) { if (_bleSrv) _bleSrv->_n = 0; if (_bleSC) _bleSC->onDisconnect(_bleSrv); } else if (k == 3) { for (int i = 0; i < _bleN; i++) if (_bleK[i]->_p & 34) { _bleK[i]->_v = _bleMetin(); if (_bleK[i]->_cb) _bleK[i]->_cb->onWrite(_bleK[i]); break; } } }
+class BLEDevice {
+public:
+  static void init(String ad) { _bleKur(ad, _bleTik); } static BLEServer *createServer() { _bleSrv = new BLEServer(); return _bleSrv; }
+  static BLEAdvertising *getAdvertising() { return &_bleAdv; } static void startAdvertising() { _bleAc(1); } static void stopAdvertising() { _bleAc(0); } static void setMTU(int n) { } static void deinit(bool b = false) { _bleAc(0); }
+};
+`
 const K: Record<string, string> = {
   'Adafruit_AHTX0.h': `
 #include <Adafruit_Sensor.h>
@@ -160,6 +199,7 @@ public:
   int32_t getCumulativePosition() { int32_t a = readAngle(); if (_ilk) { _ilk = false; _son = a; } int32_t d = a - _son; if (d > 2048) _tur -= 4096; else if (d < -2048) _tur += 4096; _son = a; return _tur + a; }
 };
 `,
+  'BLEDevice.h': BLE, ...Object.fromEntries(['BLEServer.h', 'BLEUtils.h', 'BLE2902.h', 'BLEService.h', 'BLECharacteristic.h', 'BLEAdvertising.h'].map(h => [h, '#include <BLEDevice.h>\n'])),
   'CAN.h': `
 class CANControllerClass {
   int rx, tx, n, k, boy; long _id, _pid; uint32_t a, c, ra, rc;
@@ -375,7 +415,11 @@ public:
 `,
 }
 export const KUTUPHANELER = Object.keys(K)
-export const kaynak = (h: string): string | undefined => K[h]
+/** Kurulan paketlerin getirdiği kütüphaneler */
+export const EK = new Map<string, { paket: string; kod: string; ad: string; ozet: string; en: string }>()
+/** Paket kütüphanelerinin rehber satırları */
+export const ekOzet = (en: boolean) => [...EK].filter(([, k]) => k.ozet).map(([h, k]) => `- **${h}**: ${en ? k.en : k.ozet}`).join('\n')
+export const kaynak = (h: string): string | undefined => K[h] ?? EK.get(h)?.kod
 
 /** Yapay zekâ rehberi için: kütüphane, bağlandığı parça ve kullanılabilecek işlevler */
 export const KUTUPHANE_OZET = `- **Adafruit_BMP280 / Adafruit_BME280**: begin(0x76), setSampling, readTemperature, readPressure (Pa), readAltitude, readHumidity (yalnız BME280)
@@ -394,5 +438,6 @@ export const KUTUPHANE_OZET = `- **Adafruit_BMP280 / Adafruit_BME280**: begin(0x
 - **Adafruit_AHTX0** (aht20): begin, getEvent(&nem, &sicaklik). **Adafruit_SHT31**: begin(0x44), readTemperature, readHumidity. **max6675.h**: MAX6675(SCK, CS, SO), readCelsius
 - **AS5600** (as5600, + Wire.h): begin, isConnected, detectMagnet, rawAngle, readAngle (0-4095), getCumulativePosition; derece = readAngle() * AS5600_RAW_TO_DEGREES
 - **CAN** (CAN.h, ESP32 + can-alici): CAN.setPins(rx, tx), begin(500E3), beginPacket(kimlik), write, endPacket, parsePacket, packetId, available, read
+- **BluetoothSerial** (ESP32'nin kendi Bluetooth'u): begin("ad"), available, read, readStringUntil, print, println, hasClient. **BLEDevice / BLEServer / BLE2902** (ESP32, S3, C3): sunucu, servis, karakteristik, onWrite, notify; telefonun yazdığı metin yazılabilir ilk karakteristiğe gelir
 - **NewPing** (hc-sr04): ping_cm, ping_median, convert_cm. **Bounce2**: Bounce, attach, interval, update, fell, rose. **PID_v1**: PID(&giris, &cikis, &hedef, Kp, Ki, Kd, DIRECT), SetMode, Compute, SetOutputLimits
 - **OneWire + DallasTemperature** (DS18B20): begin, requestTemperatures, getTempCByIndex, getTempFByIndex, getDeviceCount, setResolution`

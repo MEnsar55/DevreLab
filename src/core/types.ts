@@ -16,13 +16,24 @@ export interface Fizik { en: number; boy: number; yukseklik: number; agirlik?: n
 export interface Soket { ad: string; kenar: 'sol' | 'sag' | 'ust' | 'alt'; konum: number; gen: number; bosluk: number }
 export interface PropDef { ad: string; tip: 'sayi' | 'metin' | 'secim' | 'bool'; def: any; birim?: string; sec?: string[] }
 export interface InputDef { k: string; ad: string; tip: 'surgu' | 'dugme' | 'anahtar' | 'tuslar'; min?: number; max?: number; step?: number; def: any; birim?: string }
-export type Family = 'avr' | 'esp32' | 'esp32s2' | 'esp32s3' | 'esp32c3' | 'esp8266' | 'rp2040' | 'stm32' | 'rpi' | 'ra4m1'
+export type Family = 'avr' | 'esp32' | 'esp32s2' | 'esp32s3' | 'esp32c3' | 'esp32c6' | 'esp8266' | 'rp2040' | 'stm32' | 'rpi' | 'ra4m1'
 export interface BoardInfo {
   fam: Family; vio: number; adcBits: number; intBits: 16 | 32; mhz: number
   led?: number; ledTers?: boolean; kablosuz?: boolean; fiz?: Record<number, number>; sda?: number; scl?: number
   pwm: (g: number) => boolean; adc: (g: number) => boolean; inOnly: (g: number) => boolean
   maxMa: number; consts: Record<string, number>; notes: Record<number, string>
+  /** Karta yükleme: araç takımı ve FQBN; [] ise yüklenemez */ yukle?: string[]
+  /** USB girişinin kenarı; verilmezse aileye göre çizilir */ /** Kart üstündeki kameranın pinleri (esp_camera sırasıyla) */ kamera?: number[]; /** Kart üstündeki beyaz flaş LED'inin pini */ flas?: number; usbYer?: 'ust' | 'alt' | 'yok'; /** Kartın üstünde yazan yonga adı */ yonga?: string
 }
+/** Metinle tanımlanan parçanın davranışı */
+export interface Davranis {
+  outs: { pin: string; expr: string }[]; loads: { pin: string; ma: number }[]
+  kontak?: { a: string; b: string; expr: string }[]; direnc?: { a: string; b: string; expr: string }[]; darbe?: { pin: string; expr: string }[]; /** Güçlü gerilim çıkışı; akımını giriş ucundan çeker */ kaynak?: { pin: string; expr: string }[]; /** Anahtarlamalı çeviricinin verimi; yoksa doğrusal regülatör */ verim?: number; /** Kütüphanenin SPI ile okuduğu değerler */ okuma?: { pin: string; k: number; expr: string }[]; isik?: string[]
+  i2c?: { adres: number; kelime?: boolean; maske?: number; yazmac: { r: number; n: number; le: boolean; expr: string }[]; yanit: { k: number[]; w: { expr: string; n: number }[]; crc: boolean }[] }
+  seri?: { pin: string; rx?: string; baud: number; ms?: number; istek?: string; ileti: string }[]
+}
+/** Modülün üstündeki parça. Konum ve boy çizim birimindedir (10 = 2,54 mm), h milimetre yüksekliktir, z tabanın yerden yüksekliği */
+export interface Cizim { t: 'cip' | 'metal' | 'kutu' | 'daire' | 'cam' | 'anten' | 'yazi' | 'isik' | 'delik'; x: number; y: number; w: number; b: number; c?: string; h?: number; z?: number; m?: string; i?: number }
 export interface PartDef {
   id: string; ad: string; kat: string; alias: string[]; w: number; h: number
   pins: PinDef[]; props: Record<string, PropDef>; inputs?: InputDef[]
@@ -31,7 +42,7 @@ export interface PartDef {
   ref: string                    // PCB/şema referans öneki
   board?: BoardInfo
   renk?: string
-  behav?: { outs: { pin: string; expr: string }[]; loads: { pin: string; ma: number }[] }
+  behav?: Davranis; /** Çalıştığı besleme aralığı (V) */ besleme?: [number, number]; /** Davranışını başka bir parçadan alır */ model?: string; cizim?: Cizim[]; /** Kart zemini çizilmez */ zeminsiz?: boolean; /** İngilizce ad ve açıklama */ en?: [string, string]
   custom?: boolean
   mm?: { pins?: Record<string, [number, number]>; w: number; h: number; ox: number; oy: number }
   yukseklik?: number             // 3B gövde yüksekliği (mm)

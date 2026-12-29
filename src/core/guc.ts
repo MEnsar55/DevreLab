@@ -4,10 +4,10 @@ import { SERVO } from './parts'
 import type { Circuit, Comp, PartDef } from './types'
 /** Parçaların besleme akımı (mA): [ortalama, en yüksek]. Gerçek değer koda göre değişir; hesap güvenli tarafta kalır. */
 const AKIM: Record<string, [number, number]> = {
-  'hc-sr04': [5, 15], dht11: [1, 3], dht22: [1, 3], pir: [1, 65], 'gaz-mq2': [150, 180], mq135: [150, 180], mq3: [150, 180], mq7: [150, 180], mq4: [150, 180], mq9: [150, 180], lcd1602: [25, 60], 'lcd1602-i2c': [30, 80], oled: [15, 30], tm1637: [20, 80], 'max7219-matris': [80, 330], role: [20, 90], 'step-motor': [160, 240], hx711: [2, 10], 'can-alici': [10, 70],
+  'hc-sr04': [5, 15], dht11: [1, 3], dht22: [1, 3], pir: [1, 65], 'gaz-mq2': [150, 180], mq135: [150, 180], mq3: [150, 180], mq7: [150, 180], mq4: [150, 180], mq9: [150, 180], lcd1602: [25, 60], 'lcd1602-i2c': [30, 80], oled: [15, 30], tm1637: [20, 80], 'max7219-matris': [80, 330], role: [20, 90], 'step-motor': [160, 240], hx711: [2, 10], 'can-alici': [10, 70], 'hc-05': [20, 40], sim800l: [100, 2000],
   bmp280: [1, 2], bme280: [1, 4], mpu6050: [4, 6], bh1750: [1, 2], ds3231: [1, 3], as5600: [7, 10], 'basinc-sensoru': [5, 10], vl53l0x: [10, 40], pca9685: [6, 25], encoder: [1, 1], joystick: [1, 1], '7805': [5, 8], ne555: [5, 15], 'ir-alici': [1, 5], max6675: [1, 2], ina219: [1, 1], ads1115: [1, 1], ds18b20: [1, 2],
 }
-const KART: Record<string, [number, number]> = { avr: [45, 80], esp32: [110, 500], esp32s2: [90, 400], esp32s3: [110, 500], esp32c3: [70, 400], esp8266: [80, 400], rp2040: [35, 100], stm32: [35, 90], rpi: [600, 1500], ra4m1: [60, 150] }
+const KART: Record<string, [number, number]> = { avr: [45, 80], esp32: [110, 500], esp32s2: [90, 400], esp32s3: [110, 500], esp32c3: [70, 400], esp32c6: [80, 400], esp8266: [80, 400], rp2040: [35, 100], stm32: [35, 90], rpi: [600, 1500], ra4m1: [60, 150] }
 /** Kaynağın sürekli verebildiği akım (A) */
 const SINIR: Record<string, number> = { 'pil-9v': 0.4, 'pil-aa4': 1.5, lipo: 2, 'pil-18650x2': 5, 'pil-cr2032': 0.01, 'usb-guc': 2, lm2596: 2, xl4015: 5, mt3608: 1.2, '7805': 1, ams1117: 0.8, lm317: 1.5, l298n: 0.5, tp4056: 1 }
 const DCDC = new Set(['lm2596', 'xl4015', 'mt3608'])
@@ -24,7 +24,7 @@ export function gucHesapla(cc: Circuit, nl: Netlist): Guc {
   const gec: Gec[] = [], volt = new Map<number, number>(), kok: { c: Comp; p: string; v: number; sinir?: number }[] = [], cev: { c: Comp; p: string; g: string; v: number }[] = []
   const iki = (c: Comp, a: string, b: string) => { gec.push({ c, ust: a, alt: b, oran: () => 1 }, { c, ust: b, alt: a, oran: () => 1 }) }
   for (const c of cc.comps) {
-    const d = D(c), id = d.id
+    const d = D(c), id = d.model ?? d.id
     if (['sigorta', 'ampermetre', 'ina219', 'anahtar', 'role'].includes(id)) { if (id === 'sigorta') iki(c, '1', '2'); else if (id === 'ampermetre') iki(c, '+', '-'); else if (id === 'ina219') iki(c, 'VIN+', 'VIN-'); else for (const p of id === 'role' ? ['NO', 'NC'] : ['1', '3']) iki(c, 'COM', p) }
     else if (id === 'nmos' || id === 'pmos') gec.push({ c, ust: 'S', alt: 'D', oran: () => 1 }); else if (id === 'npn' || id === 'pnp') gec.push({ c, ust: 'E', alt: 'C', oran: () => 1 })
     else if (id === 'diyot' || id === 'schottky') gec.push({ c, ust: 'A', alt: 'K', oran: () => 1 })
@@ -48,12 +48,12 @@ export function gucHesapla(cc: Circuit, nl: Netlist): Guc {
   const yukle = (c: Comp, a: string, b: string, o: number, t: number) => { cek(at(c, a), o, t, c.id); pinEk(c, a, t); cek(at(c, b), o, t, c.id); pinEk(c, b, t) }
   // ---- yükler
   for (const c of cc.comps) {
-    const d = D(c), id = d.id, p = c.props
+    const d = D(c), id = d.model ?? d.id, p = c.props
     if (d.board) { const { v5, v3, vin } = kartRay(c), [o, t] = KART[d.board.fam], g = d.pins.find(q => q.t === 'gnd' && bagli(nl.at(c.id, q.n)) && q.g === 'GND') ?? d.pins.find(q => q.t === 'gnd'); void v3
       // kartın kendisi, dışarıdan beslenen ucundan akım çeker
       const u = [vin, v5].find(q => q && ust.has(nl.at(c.id, q.n)) && ust.get(nl.at(c.id, q.n))!.kart !== c); if (u && g) yukle(c, u.n, g.n, o / 1000, t / 1000); continue }
     if (id === 'dc-motor') { const t = p.gerilim / p.direnc; yukle(c, '1', '2', t * 0.25, t); continue }
-    if (['vana', 'yuk', 'pompa'].includes(id)) { yukle(c, '1', '2', p.akim * (id === 'pompa' ? 0.7 : 1), p.akim); continue }
+    if (['vana', 'yuk', 'pompa', 'fan'].includes(id)) { yukle(c, '1', '2', p.akim * (id === 'pompa' ? 0.7 : 1), p.akim); continue }
     if (id === 'can-motor') { yukle(c, 'V+', 'GND', p.akim * 0.3, p.akim); continue }
     if (id === 'nema17') { yukle(c, '1A', '1B', 0.5, 1); yukle(c, '2A', '2B', 0.5, 1); continue }
     if (id === 'servo') { const M = SERVO[p.model] ?? SERVO.SG90; yukle(c, 'VCC', 'GND', M.hareket * 0.5, M.zor); continue }

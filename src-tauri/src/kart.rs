@@ -14,13 +14,15 @@ const MB: u64 = 1_000_000;
 /// id, paket, mimari, dizin adresi ("" = Arduino'nun kendi dizini), indirme (MB), kurulu boyut (MB)
 struct Cip { id: &'static str, paket: &'static str, mimari: &'static str, dizin: &'static str, mb: u64, disk: u64 }
 const ESP: &str = "https://espressif.github.io/arduino-esp32/package_esp32_index.json";
-const CIPLER: [Cip; 9] = [
+const CIPLER: [Cip; 11] = [
     Cip { id: "avr", paket: "arduino", mimari: "avr", dizin: "", mb: 64, disk: 350 },
+    Cip { id: "megaavr", paket: "arduino", mimari: "megaavr", dizin: "", mb: 58, disk: 330 },
     Cip { id: "ra4m1", paket: "arduino", mimari: "renesas_uno", dizin: "", mb: 150, disk: 900 },
     Cip { id: "esp32", paket: "esp32", mimari: "esp32", dizin: ESP, mb: 580, disk: 3500 },
     Cip { id: "esp32s2", paket: "esp32", mimari: "esp32", dizin: ESP, mb: 580, disk: 3500 },
     Cip { id: "esp32s3", paket: "esp32", mimari: "esp32", dizin: ESP, mb: 620, disk: 3700 },
     Cip { id: "esp32c3", paket: "esp32", mimari: "esp32", dizin: ESP, mb: 1160, disk: 5000 },
+    Cip { id: "esp32c6", paket: "esp32", mimari: "esp32", dizin: ESP, mb: 1160, disk: 5000 },
     Cip { id: "esp8266", paket: "esp8266", mimari: "esp8266", dizin: "https://arduino.esp8266.com/stable/package_esp8266com_index.json", mb: 122, disk: 700 },
     Cip { id: "rp2040", paket: "rp2040", mimari: "rp2040", dizin: "https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json", mb: 275, disk: 1800 },
     Cip { id: "stm32", paket: "STMicroelectronics", mimari: "stm32", dizin: "https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json", mb: 412, disk: 3500 },
@@ -125,7 +127,7 @@ fn suz(j: &mut serde_json::Value, c: &Cip, cipler: &[String]) -> Result<(String,
     let p = j["packages"].as_array_mut().ok_or_else(bozuk)?; p.retain(|p| p["name"] == c.paket); let p = p.first_mut().ok_or_else(bozuk)?;
     let v = |x: &serde_json::Value| -> Option<Vec<u64>> { x["version"].as_str()?.split('.').map(|q| q.parse().ok()).collect() };
     let mut s = p["platforms"].as_array().ok_or_else(bozuk)?.iter().filter(|x| x["architecture"] == c.mimari && v(x).is_some()).max_by_key(|x| v(x)).ok_or_else(bozuk)?.clone();
-    let riscv = cipler.iter().any(|x| x == "esp32c3"); let xt = cipler.iter().any(|x| matches!(x.as_str(), "esp32" | "esp32s2" | "esp32s3"));
+    let riscv = cipler.iter().any(|x| matches!(x.as_str(), "esp32c3" | "esp32c6")); let xt = cipler.iter().any(|x| matches!(x.as_str(), "esp32" | "esp32s2" | "esp32s3"));
     let gerek = |ad: &str| -> bool { match c.paket {
         "esp32" => if ad.contains("gdb") || ad.contains("openocd") || ad.contains("dfu-util") { false } else if let Some(q) = ad.strip_suffix("-libs") { !q.starts_with("esp32") || cipler.iter().any(|x| x == q) } else if ad.contains("rv32") || ad.contains("riscv32") { riscv } else if ad.contains("esp-x32") || ad.contains("xtensa") { xt } else { true },
         "rp2040" => !ad.contains("riscv") && !ad.contains("openocd"),

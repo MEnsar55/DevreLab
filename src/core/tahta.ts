@@ -16,7 +16,7 @@ interface Bicim { pins: PinDef[]; /** Gövdenin gerçek boyu: yanına parça bu 
 const HATVE = 10, EN = 320, ARA = 30, TAHTA = PARTS.find(p => p.id === 'breadboard')!, ND = TAHTA.pins.length
 /** Pinleri tek sırada olsa da breadboard'a oturmayan modüller: vidalı ucu ya da arkada başlığı olanlar */
 const UZAK = new Set(['irf520-modul', 'ina219', 'can-alici', 'l9110s', 'max7219-matris', 'lcd1602-i2c', 'pil-cr2032', 'keypad', 'l298n', 'joystick', 'pir'])
-const DISI = new Set(['servo', 'pil-9v', 'pil-aa4', 'lipo', 'pil-18650x2', 'usb-guc', 'adaptor-12v', 'adaptor-24v', 'guc-kaynagi', 'dc-motor', 'nema17', 'vana', 'pompa', 'yuk', 'neopixel', 'sinyal-uretec', 'voltmetre', 'ampermetre', 'basinc-sensoru', 'can-motor', 'l298n', 'ina219', 'lm2596', 'xl4015', 'mt3608', 'tp4056'])
+const DISI = new Set(['servo', 'pil-9v', 'pil-aa4', 'lipo', 'pil-18650x2', 'usb-guc', 'adaptor-12v', 'adaptor-24v', 'guc-kaynagi', 'dc-motor', 'fan', 'nema17', 'vana', 'pompa', 'yuk', 'neopixel', 'sinyal-uretec', 'voltmetre', 'ampermetre', 'basinc-sensoru', 'can-motor', 'l298n', 'ina219', 'lm2596', 'xl4015', 'mt3608', 'tp4056'])
 const yay = (d: PartDef, y: number, ara: number, ox = 20): PinDef[] => d.pins.map((p, i) => ({ ...p, x: ox + (i ? ara : -ara) / 2, y }))
 /** Parçanın breadboard üstündeki ayak izi: gövdenin gerçekte kapladığı yer ve bacakların açılabildiği aralıklar */
 function bicimler(d: PartDef, props: Record<string, any>, buyuk: boolean): Bicim[] {

@@ -1,6 +1,6 @@
 ---
 ad: Ek Sensörler
-surum: 1.2.0
+surum: 1.2.1
 aciklama: Alev, ses, engel, çizgi, yağmur, gaz, ışık, dokunmatik, nabız, pH ve benzeri modüller
 ---
 
@@ -20,7 +20,7 @@ yuk: VCC 15mA
 ```parca
 id: ses-sensoru
 ad: Ses Sensörü (KY-038)
-takma: ky-038 mikrofon sound
+takma: ky-038 sound
 kategori: Sensörler
 aciklama: Ses şiddeti. Gürültüde DO LOW olur, AO dalgalanır.
 ust: VCC GND DO AO

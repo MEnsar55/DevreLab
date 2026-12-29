@@ -1,10 +1,11 @@
 import type { PartDef } from './types'
 import { LIBS } from './mcu/libspec'
-import { KUTUPHANE_OZET } from './mcu/kutuphane'
+import { ekOzet, KUTUPHANE_OZET } from './mcu/kutuphane'
 import { WIRE_COLORS } from './dsl'
+export interface Bekleyen { id: string; ad: string; en?: string; pin?: string; girdi?: string }
 const T = '```'
 /** Yapay zekâya verilecek rehber. Kurulu parça kütüphanesinden üretildiği için hep günceldir. */
-export function rehber(parts: PartDef[]): string {
+export function rehber(parts: PartDef[], bekleyen: Bekleyen[] = []): string {
   const pin = (d: PartDef) => d.id === 'breadboard' ? 'a1…a30, …, j1…j30, `ust+` `ust-` `alt+` `alt-`' : [...new Set(d.pins.map(p => p.g === 'GND' ? 'GND' : p.n))].join(' ')
   const kat = new Map<string, PartDef[]>(); for (const p of parts) if (!p.board) kat.set(p.kat, [...(kat.get(p.kat) ?? []), p])
   const prop = (d: PartDef) => Object.entries(d.props).map(([k, p]) => p.tip === 'secim' ? `${k}=${p.sec!.join('/')}` : `${k} (${p.birim || p.tip}, varsayılan ${p.def})`).join('; ')
@@ -127,19 +128,34 @@ ${[...kat].map(([k, L]) => `
 |---|---|---|---|---|
 ${L.map(d => `| \`${d.id}\` | ${d.ad}. ${d.acik} | ${pin(d)} | ${prop(d) || '-'} | ${d.inputs?.map(i => i.tip === 'surgu' ? `${i.k} (${i.min}…${i.max}${i.birim ? ' ' + i.birim : ''})` : i.k).join(', ') || '-'} |`).join('\n')}`).join('\n')}
 
-## Desteklenen Arduino kütüphaneleri
+${bekleyen.length ? `### Yazınca kendiliğinden kurulan parçalar
+
+Bunları da kullanabilirsin; dosya açılınca paketi kendiliğinden iner. Kütüphanesi parçayla birlikte gelir.
+
+${bekleyen.map(d => `- \`${d.id}\`: ${d.ad}${d.pin ? '. Pinler: ' + d.pin : ''}${d.girdi ? '. Girdi ve ayarlar: ' + d.girdi : ''}`).join('\n')}
+
+` : ''}## Desteklenen Arduino kütüphaneleri
 
 Dil: sınıf, struct, enum, dizi, işaretçi, referans, String, #define, kesme (attachInterrupt) desteklenir. ${'`template`'}, ${'`std::vector`'} ve FreeRTOS görevleri desteklenmez.
 
 ${Object.entries(LIBS).map(([k, l]) => `- **${k.replace(/_$/, '')}**: ${Object.keys(l.m).join(', ')}`).join('\n')}
 ${KUTUPHANE_OZET}
+${ekOzet(false)}
 - **Çekirdek**: pinMode, digitalWrite, digitalRead, analogRead, analogWrite, millis, micros, delay, delayMicroseconds, tone, noTone, pulseIn, shiftOut, map, constrain, random, attachInterrupt, ledcSetup, ledcAttachPin, ledcAttach, ledcWrite
 
 ## Wi-Fi ve internet
 
 - Wi-Fi'li kartlar: ${parts.filter(p => p.board?.kablosuz).map(p => '`' + p.id + '`').join(', ')}
-- Bağlanma, HTTPClient ile istek, ArduinoJson ile çözümleme ve WebServer/WiFiServer ile sayfa sunma çalışır. MQTT, WebSocket, UDP ve Bluetooth çalışmaz.
+- Bağlanma, HTTPClient ile istek, ArduinoJson ile çözümleme ve WebServer/WiFiServer ile sayfa sunma çalışır. MQTT, WebSocket ve UDP çalışmaz.
 - Kart internete ancak kullanıcı Ağ sekmesinden izin verirse çıkar. Senaryoda yanıtı kendin ver: ${'`internet "adres parçası" "yanıt"`'}. API anahtarı gerektirmeyen adresleri seç (ör. api.open-meteo.com).
+
+## Bluetooth, SMS ve arama
+
+- **Bluetooth modülü** ${'`hc-05`'} (HC-06 için ${'`model=HC-06`'}): SoftwareSerial, Serial1 ya da Serial2 ile 9600 hızında konuşulur. TXD kartın RX pinine, RXD kartın TX pinine gider. 5 V'luk kartta RXD ucuna 1k + 2k bölücü koy; VCC 5V hattına bağlanır.
+- **ESP32'nin kendi Bluetooth'u**: BluetoothSerial (yalnız klasik ESP32) ya da BLEDevice (ESP32, S3, C3). Ek parça gerekmez.
+- **SIM modülü** ${'`sim800l`'}: AT komutlarıyla SMS (AT+CMGF=1, AT+CNMI=1,2,0,0,0, AT+CMGS), arama (ATD…;, ATA, ATH, AT+CLIP=1, AT+DDET=1) ve HTTP (AT+SAPBR, AT+HTTPINIT, AT+HTTPPARA, AT+HTTPACTION, AT+HTTPREAD). Anlık 2 A çeker: ${'`lipo`'} ya da 4 V'a ayarlı ${'`lm2596 4V`'} ile besle, yanına ${'`elektrolitik 1000uF`'} koy, GND'yi kartla birleştir. RXD ucuna bölücü koy. Açılıştan sonra şebeke için 3-5 saniye bekle. SMS metninde Türkçe harf kullanma. TinyGSM ve Adafruit_FONA yoktur; komutları doğrudan yaz.
+- Kullanıcı bunları **Telefon** sekmesinden dener. Kodda karşılaştırılan sözcükler (${'`if (s == "LED AC")`'}) orada hazır düğme olur; komutları kısa ve anlaşılır seç, satır sonuyla ayır.
+- MicroPython'da ${'`machine.UART`'}, Raspberry Pi'de ${'`serial.Serial("/dev/serial0")`'} kullan.
 
 ## Python
 
@@ -174,6 +190,10 @@ ${T}
 | ${'`internet "open-meteo" "{\\"t\\":21}"`'} | Bu adrese giden isteğe verilecek yanıt |
 | ${'`istek "/ac"`'} / ${'`istek POST "/ayar" "v=5"`'} | Kartın web sunucusuna istek gönder |
 | ${'`kontrol web "Açık"`'} / ${'`kontrol web 200`'} | Son web yanıtında yazı / durum kodu |
+| ${'`bluetooth bağlan`'} / ${'`bluetooth yaz "AC\\n"`'} / ${'`bluetooth kes`'} | Telefonla Bluetooth'a bağlan, yaz, ayrıl |
+| ${'`sms "DURUM"`'} / ${'`ara`'} / ${'`aramayı aç`'} / ${'`tuş 5`'} / ${'`aramayı kapat`'} | SIM modülüne SMS at, ara; kartın aramasını aç |
+| ${'`kontrol bluetooth "Tamam"`'} / ${'`kontrol sms "Tamam"`'} | Telefona gelen yazı |
+| ${'`kontrol arama açık`'} | çalıyor, açık, yok |
 | ${'`kontrol hata yok`'} | Simülasyonda hata oluşmadı |
 
 ## PCB (isteğe bağlı)
@@ -279,7 +299,7 @@ sag: 5V GND SDA=21 SCL=22 LED=2
 led: 2
 ${T}
 
-${'`mcu`'}: avr, esp32, esp32s2, esp32s3, esp32c3, esp8266, rp2040, stm32, ra4m1. Wi-Fi varsa ${'`kablosuz: evet`'}. Pinler ${'`ETİKET=GPIO/takma`'} biçimindedir; ${'`_`'} boşluk bırakır. Kenarlar: sol, sag, ust, alt.
+${'`mcu`'}: avr, esp32, esp32s2, esp32s3, esp32c3, esp32c6, esp8266, rp2040, stm32, ra4m1. Wi-Fi varsa ${'`kablosuz: evet`'}. Pinler ${'`ETİKET=GPIO/takma`'} biçimindedir; ${'`_`'} boşluk bırakır. Kenarlar: sol, sag, ust, alt. Kamerası varsa ${'`kamera:`'} satırına esp_camera sırasıyla 16 pinini, flaş LED'i varsa ${'`flas:`'} satırına pinini yaz.
 
 ## Listede olmayan parça
 
@@ -293,6 +313,25 @@ yuk: VCC 5mA
 ${T}
 
 ${'`surgu`'} kullanıcıya bir ayar çubuğu verir, ${'`cikis`'} pin gerilimini hesaplar (kullanılabilir: VCC, diğer pin adları, sürgü adları, t, + - * / < > ==, min, max, abs, sin, exp, eger(koşul,a,b)), ${'`yuk`'} çekilen akımdır.
+
+Akıllı modül de tanımlayabilirsin. Satırların çoğu birden çok kez yazılabilir:
+
+| Satır | Ne yapar |
+|---|---|
+| ${'`besleme: 3..5.5`'} | Çalıştığı gerilim aralığı; dışına çıkılınca uygulama uyarır |
+| ${'`dugme: tus`'} | Basılınca 1 olan düğme (${'`anahtar:`'} basılı kalır, ${'`ayar: ad = 5 V`'} parçanın ayarıdır) |
+| ${'`kontak: COM NO = IN<1.5`'} | Koşul doğruyken iki pini birleştirir |
+| ${'`direnc: A B = 1000*(1+isi)`'} | İki pin arasındaki direnç (ohm) |
+| ${'`darbe: OUT = hiz*7.5`'} | Verilen frekansta kare dalga (Hz) |
+| ${'`kaynak: OUT = eger(VIN>6,5,0)`'} | Güç çıkışı; akımı giriş ucundan çeker |
+| ${'`i2c: 0x39`'} | I2C adresi. Pinler ${'`SDA`'} ve ${'`SCL`'} olmalı |
+| ${'`yazmac: 0x32:2k = 256*x`'} | I2C yazmacı: adres, bayt sayısı, ${'`k`'} küçük uçlu. Karttan yazılan yazmaç ${'`r2d`'} gibi okunur |
+| ${'`yanit: 0xFD = a:2,b:2 crc`'} | I2C komutuna yanıt |
+| ${'`seri: TX 9600 1000ms = "S:{sicaklik:.1}\\n"`'} | Seri porttan düzenli ileti; ${'`TX 9600 RX=FF01 = FF {co2:2} {toplam}`'} isteğe onaltılık yanıt |
+| ${'`dip: A1 B1 Y1 GND Y2 A2 B2 VCC`'} | Entegre bacakları, 1 numaradan başlayarak |
+| ${'`cizim: cip 20,30 30,20 ABC; isik 60,40 #ff3b30 = OUT>2`'} | Görünüş (10 birim = 2,54 mm): ${'`cip`'}, ${'`metal`'}, ${'`kutu`'}, ${'`cam`'} x,y en,boy; ${'`daire`'}, ${'`delik`'} x,y yarıçap; ${'`yazi`'}, ${'`isik`'} x,y. ${'`h=8`'} yükseklik (mm), ${'`z=40`'} tabanının yerden yüksekliği |
+
+İşlevler: ${'`ve(a,b)`'}, ${'`veya(a,b)`'}, ${'`degil(a)`'}, ${'`bit(x,n)`'}, ${'`floor`'}, ${'`pow`'}, ${'`sinirla(x,a,b)`'}; ${'`yok`'} çıkışı boşta bırakır.
 
 ## Göndermeden önce denetle
 

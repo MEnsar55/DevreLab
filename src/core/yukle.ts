@@ -1,4 +1,5 @@
 /** Benzetilen kartın gerçek karşılığı: derleyici tanımı, kütüphane adları ve derleme hatalarının Türkçesi. Arayüzden bağımsızdır. */
+import { EK } from './mcu/kutuphane'
 import type { Diag, PartDef } from './types'
 export interface Hedef { ad: string; fqbn: string; not?: string }
 export interface KartHedef { cip: string; hedefler: Hedef[]; /** Seri bağlantı noktası yerine ST-Link kullanır */ stlink?: boolean }
@@ -26,18 +27,18 @@ const K: Record<string, [string, ...[string, string, string?][]]> = {
 const GENEL: Partial<Record<string, [string, string]>> = { avr: ['avr', 'arduino-uno'], ra4m1: ['ra4m1', 'arduino-uno-r4'], esp8266: ['esp8266', 'esp8266-nodemcu'], rp2040: ['rp2040', 'raspberry-pico'] }
 /** Kart tanımının yüklenebileceği hedefler; Raspberry Pi gibi bilgisayarlarda null */
 export function hedefBul(d: PartDef): KartHedef | null {
-  const f = d.board?.fam; if (!f || f === 'rpi') return null
+  const f = d.board?.fam; if (!f || f === 'rpi') return null; const y = d.board!.yukle; if (y) return y.length < 2 ? null : { cip: y[0], hedefler: y.slice(1).map(fqbn => ({ ad: d.ad, fqbn, ...(/^esp32:/.test(fqbn) ? { not: ESP } : {}) })), ...(y[0] === 'stm32' ? { stlink: true } : {}) }
   const k = K[d.id] ?? (/^esp32/.test(f) ? [f, [`Genel ${f.toUpperCase()}`, `esp32:esp32:${f}`, ESP]] as (typeof K)[string] : GENEL[f] ? K[GENEL[f][1]] : undefined); if (!k) return null
   const [cip, ...h] = k; return { cip, hedefler: h.map(([ad, fqbn, not]) => ({ ad, fqbn, not })), ...(cip === 'stm32' ? { stlink: true } : {}) }
 }
 const LIB: Record<string, string> = {
   'Servo.h': 'Servo', 'ESP32Servo.h': 'ESP32Servo', 'LiquidCrystal.h': 'LiquidCrystal', 'LiquidCrystal_I2C.h': 'LiquidCrystal I2C', 'Adafruit_SSD1306.h': 'Adafruit SSD1306', 'Adafruit_GFX.h': 'Adafruit GFX Library', 'Adafruit_NeoPixel.h': 'Adafruit NeoPixel', 'DHT.h': 'DHT sensor library', 'Adafruit_Sensor.h': 'Adafruit Unified Sensor', 'Stepper.h': 'Stepper', 'Keypad.h': 'Keypad', 'OneWire.h': 'OneWire', 'DallasTemperature.h': 'DallasTemperature', 'ArduinoJson.h': 'ArduinoJson',
   'Adafruit_BMP280.h': 'Adafruit BMP280 Library', 'Adafruit_BME280.h': 'Adafruit BME280 Library', 'Adafruit_MPU6050.h': 'Adafruit MPU6050', 'MPU6050.h': 'MPU6050', 'RTClib.h': 'RTClib', 'BH1750.h': 'BH1750', 'HX711.h': 'HX711 Arduino Library', 'TM1637Display.h': 'TM1637', 'LedControl.h': 'LedControl', 'AccelStepper.h': 'AccelStepper',
-  'NewPing.h': 'NewPing', 'AS5600.h': 'AS5600', 'CAN.h': 'CAN', 'Adafruit_ADS1X15.h': 'Adafruit ADS1X15', 'Adafruit_INA219.h': 'Adafruit INA219', 'Adafruit_PWMServoDriver.h': 'Adafruit PWM Servo Driver Library', 'VL53L0X.h': 'VL53L0X', 'Adafruit_AHTX0.h': 'Adafruit AHTX0', 'Adafruit_SHT31.h': 'Adafruit SHT31 Library', 'PubSubClient.h': 'PubSubClient', 'IRremote.h': 'IRremote', 'IRremote.hpp': 'IRremote', 'MFRC522.h': 'MFRC522', 'max6675.h': 'MAX6675 library', 'PID_v1.h': 'PID', 'Adafruit_VL53L0X.h': 'Adafruit_VL53L0X', 'Encoder.h': 'Encoder', 'Bounce2.h': 'Bounce2',
+  'NewPing.h': 'NewPing', 'RF24.h': 'RF24', 'nRF24L01.h': 'RF24', 'LoRa.h': 'LoRa', 'AS5600.h': 'AS5600', 'CAN.h': 'CAN', 'Adafruit_ADS1X15.h': 'Adafruit ADS1X15', 'Adafruit_INA219.h': 'Adafruit INA219', 'Adafruit_PWMServoDriver.h': 'Adafruit PWM Servo Driver Library', 'VL53L0X.h': 'VL53L0X', 'Adafruit_AHTX0.h': 'Adafruit AHTX0', 'Adafruit_SHT31.h': 'Adafruit SHT31 Library', 'PubSubClient.h': 'PubSubClient', 'IRremote.h': 'IRremote', 'IRremote.hpp': 'IRremote', 'MFRC522.h': 'MFRC522', 'max6675.h': 'MAX6675 library', 'PID_v1.h': 'PID', 'Adafruit_VL53L0X.h': 'Adafruit_VL53L0X', 'Encoder.h': 'Encoder', 'Bounce2.h': 'Bounce2',
 }
 export const basliklar = (kod: string) => [...kod.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/^[ \t]*#\s*include\s*[<"]([^>"]+)[>"]/gm)].map(m => m[1])
 /** Kodun istediği, derleyiciyle gelmeyen kütüphaneler */
-export const kutuphaneler = (kod: string, cip: string) => [...new Set(basliklar(kod).filter(h => !(h === 'Servo.h' && /^(esp8266|rp2040|stm32)$/.test(cip))).map(h => LIB[h]).filter(Boolean))]
+export const kutuphaneler = (kod: string, cip: string) => [...new Set(basliklar(kod).filter(h => !(h === 'Servo.h' && /^(esp8266|rp2040|stm32)$/.test(cip))).map(h => LIB[h] ?? EK.get(h)?.ad).filter(Boolean))]
 const TUR = String.raw`(?:const|static|volatile|unsigned|signed|int|long|short|byte|char|bool|boolean|float|double|word|size_t|auto|u?int(?:8|16|32|64)_t)`
 /** Kartın üstünde yazan ama derleyicinin bilmediği pin adlarını (D23 gibi) sayıya çevirir; satır numaraları değişmez */
 export function gercekKod(kod: string, d: PartDef): string {

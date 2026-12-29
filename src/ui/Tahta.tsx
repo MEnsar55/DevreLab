@@ -6,7 +6,7 @@ import { fmtVal, PARTS } from '../core/parts'
 import { elkoBoy } from '../core/pcb/kilif'
 import type { Netlist } from '../core/netlist'
 import type { Circuit, Comp, PartDef } from '../core/types'
-import { dim, ozelCizim, led, LEDC, Part, type DP } from './draw'
+import { dim, ozelCizim, led, LEDC, Part, type DP, dalga } from './draw'
 import { roundPath, tf, useView, Zoom } from './Canvas'
 import { bounds } from '../core/layout'
 import { pinPos } from '../core/geom'
@@ -26,7 +26,7 @@ const UST: Record<string, (P: TP) => ReactNode> = {
   elektrolitik: P => <g transform={`translate(15 40) scale(${elkoBoy(P.p.deger, P.p.gerilim)[0] / 6.3}) translate(-15 -40)`}><circle cx={15} cy={40} r={12.2} fill="#1e3a6e" stroke="#142848" /><path d="M21.5 29.6a12.2 12.2 0 0 1 0 20.8z" fill="#c8d0dc" /><circle cx={15} cy={40} r={8.6} fill="url(#metal)" />{Y(P, 15, 42, fmtVal(P.p.deger, 'F'), 5, '#22262c')}{Y(P, 24.4, 42, '−', 7, '#1e3a6e')}</g>,
   led: P => <>{led(P.v.dead ? '#55433f' : P.d.id === 'ir-led' ? '#7c4dcc' : LEDC[P.p.renk] ?? '#ff3b30', dim(P.v), 15, 40, 9.3)}<path d="M23.6 35.5v9" stroke="#fff" strokeOpacity={0.6} strokeWidth={1.6} />{Y(P, 10, 42.4, '+', 7.5, '#fff')}{P.v.dead && <path d="M9 34l12 12M21 34L9 46" stroke="#ff3b30" strokeWidth={2.4} strokeLinecap="round" />}</>,
   'rgb-led': P => { const r = P.v.on_R ?? 0, g = P.v.on_G ?? 0, b = P.v.on_B ?? 0, m = Math.max(r, g, b); return <>{cizgi(P)}{led(m > 0.02 ? `rgb(${[r, g, b].map(q => Math.round(255 * q / m)).join()})` : '#dfe3ea', m, 25, 40, 9.3)}</> },
-  buzzer: P => <><circle cx={25} cy={22} r={22.5} fill="#1b1c1f" stroke="#3a3e44" /><circle cx={25} cy={22} r={4.5} fill="#050506" />{Y(P, 10, 25, '+', 11, '#fff')}{P.v.freq > 0 && [28, 33].map((r, i) => <circle key={r} cx={25} cy={22} r={r} fill="none" stroke="#d9822b" strokeWidth={2} opacity={0.7 - i * 0.3} />)}</>,
+  buzzer: P => <><circle cx={25} cy={22} r={22.5} fill="#1b1c1f" stroke="#3a3e44" /><circle cx={25} cy={22} r={4.5} fill="#050506" />{Y(P, 10, 25, '+', 11, '#fff')}{dalga(P.v, 25, 22, 23, 40)}</>,
   buton: P => <>{P.d.pins.map(p => <line key={p.n} x1={p.x} x2={p.x} y1={p.y} y2={p.y < 20 ? 9 : 31} stroke={M} strokeWidth={2.4} strokeLinecap="round" />)}<g transform="translate(20 20) scale(.78) translate(-20 -20)">{kes(P, 2, 3, 36, 34)}</g></>,
   'yedi-segment': P => <g transform="translate(0 4) scale(1 .9)">{kes(P, 0, -2, 60, 84)}</g>,
 }
@@ -34,7 +34,7 @@ UST['ir-led'] = UST.led
 const Govde = (P: TP & { g?: [number, number, number, number] }) => { const f = UST[P.d.id]; if (f) return <>{f(P)}</>; const g = P.g; if (!g || g[0] <= 0 && g[1] <= 0 && g[2] >= P.d.w && g[3] >= P.d.h) return <Part {...P} />; const x0 = g[0] > 0 ? g[0] : -30, y0 = g[1] > 0 ? g[1] : -30, x1 = g[2] < P.d.w ? g[2] : P.d.w + 30, y1 = g[3] < P.d.h ? g[3] : P.d.h + 30; return kes(P, x0, y0, x1 - x0, y1 - y0) }
 /** Mutlak kutuyu parçanın kendi koordinatına çevirir */
 const yerel = (k: number[], c: Comp, d: PartDef): [number, number, number, number] => { const f = (X: number, Y: number) => { const x = X - c.x, y = Y - c.y; return c.rot === 90 ? [y, d.h - x] : c.rot === 180 ? [d.w - x, d.h - y] : c.rot === 270 ? [d.w - y, x] : [x, y] }, a = f(k[0], k[1]), b = f(k[2], k[3]); return [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])] }
-const Canli = ({ c, d, k }: { c: Comp; d: PartDef; k?: number[] }) => { useS(s => s.running ? s.tick : 0); const inp = useS(s => s.inputs[c.id]), run = useS(s => s.running); return <Govde d={d} p={c.props} v={viewOf(c.id)} inp={q => inp?.[q] ?? d.inputs?.find(i => i.k === q)?.def} live={run} set={(q, v) => setInput(c.id, q, v)} g={k && yerel(k, c, d)} r={c.rot} /> }
+const Canli = ({ c, d, k }: { c: Comp; d: PartDef; k?: number[] }) => { useS(s => s.running ? s.tick : s.don); const inp = useS(s => s.inputs[c.id]), run = useS(s => s.running); return <Govde d={d} p={c.props} v={viewOf(c.id)} inp={q => inp?.[q] ?? d.inputs?.find(i => i.k === q)?.def} live={run} set={(q, v) => setInput(c.id, q, v)} g={k && yerel(k, c, d)} r={c.rot} /> }
 export function Tahta() { const T = useTahta(); return !T ? <p className="bos">Yükleniyor…</p> : T.hata ? <p className="bos">{T.hata}</p> : !T.cc.comps.length ? <p className="bos">Devreye parça ekleyince breadboard kurulumu burada görünür.</p> : <Gorunum T={T} /> }
 function Gorunum({ T }: { T: Kurulum }) {
   const V = useView(bounds(T.cc, T.routes.map(r => r.pts)), T), z = V.v, nl = useS(s => s.nl), sel = useS(s => s.sel), [adim, setAdim] = useState(-1), [odak, setOdak] = useState(-1), [net, setNet] = useState(-1), [tip, setTip] = useState<{ x: number; y: number; a: string; b: string } | null>(null)

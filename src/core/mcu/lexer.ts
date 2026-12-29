@@ -27,7 +27,7 @@ export function lex(s: string, line = 1): Tok[] {
 }
 /** Yorumları siler (satır sayısı korunur), #define/#if/#include işler, makroları açar. */
 export function preprocess(src: string, defs0: Record<string, string>, alinan = new Set<string>()): { toks: Tok[]; includes: { name: string; line: number }[]; mac: Map<string, { args?: string[]; body: Tok[] }> } {
-  src = src.replace(/\r\n?/g, '\n').replace(/\bR"([^()\\\s]{0,16})\(([\s\S]*?)\)\1"/g, (_, _d, t: string) => '"' + t.replace(/[\\"]/g, '\\$&').replace(/\n/g, '\\n') + '"' + '\n'.repeat(t.split('\n').length - 1))
+  src = src.replace(/\r\n?/g, '\n').replace(/\bstd::string\b/g, 'String').replace(/\bR"([^()\\\s]{0,16})\(([\s\S]*?)\)\1"/g, (_, _d, t: string) => '"' + t.replace(/[\\"]/g, '\\$&').replace(/\n/g, '\\n') + '"' + '\n'.repeat(t.split('\n').length - 1))
   let s = '', i = 0; let ln = 1
   while (i < src.length) {
     const c = src[i]

@@ -4,7 +4,7 @@ export const SUNUCU: string = (import.meta.env.VITE_PAKET_URL as string | undefi
 const K = 'devrelab:paket:'
 export function yukluPaketler(): { id: string; surum: string }[] { const o = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k.startsWith(K)) { try { const p = JSON.parse(localStorage.getItem(k)!); registry.install(k.slice(K.length), p.md); o.push({ id: k.slice(K.length), surum: p.surum }) } catch { localStorage.removeItem(k) } } } return o }
 export async function dizinAl(): Promise<PaketBilgi[]> {
-  try { const r = await fetch(SUNUCU + 'index.json', { cache: 'no-cache' }); if (!r.ok) throw Error('HTTP ' + r.status); const j = await r.json(); registry.index = j.paketler; localStorage.setItem('devrelab:dizin', JSON.stringify(j.paketler)); return j.paketler } catch (e) { const c = localStorage.getItem('devrelab:dizin'); if (c) return registry.index = JSON.parse(c); throw e }
+  try { const r = await fetch(SUNUCU + 'index.json', { cache: 'no-cache' }); if (!r.ok) throw Error('HTTP ' + r.status); const j = await r.json(); registry.dizin(j.paketler); localStorage.setItem('devrelab:dizin', JSON.stringify(j.paketler)); return j.paketler } catch (e) { const c = localStorage.getItem('devrelab:dizin'); if (c) return registry.index = JSON.parse(c); throw e }
 }
 /** Paketin doğrulanmış metni */
 export async function paketMetni(p: PaketBilgi): Promise<string> {

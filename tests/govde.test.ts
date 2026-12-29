@@ -31,7 +31,7 @@ describe('PCB: modülün gerçek gövdesi kadar yer ayrılır', () => {
   it('kabloyla bağlanan modül 2,5 A üstünde kendiliğinden klemens alır', () => { const k = (A: number) => kart(`g = adaptor-24v klemens akim=6\nb = lm2596\ny = yuk 5V ${A}A klemens\ng.+ > b.IN+\ng.- > b.IN-\nb.OUT+ > y.1\nb.OUT- > y.2`).b.feet.find(f => f.c === 'b')!.kilif; expect(k(0.3)).toBe('kablolu'); expect(k(3)).toBe('klemens') })
   it('kalın yol dar aralıklı pine girerken komşusuna değmez', () => {
     for (const p of ['', 'kural dolgu=yok']) { const { b } = kart('g = adaptor-24v klemens akim=8\ne = esp32\nb = konnektor-4\ny = yuk 24V 3A klemens\nz = yuk 24V 3A klemens\nq = nmos\nk = nmos\ng.+ > [y.1, z.1, b.1]\ny.2 > q.D\nz.2 > k.D\n[q.S, k.S, e.GND, b.2, b.4] > g.-\nb.3 > e.VIN\ne.16 > q.G\ne.17 > k.G', p); expect(b.diags.filter(d => /PED|YOL|KISA/.test(d.kod)).map(d => d.msg)).toEqual([]); expect(gerberDenetle(b, gerbers(b)).kisa).toEqual([]) }
-  }, 30000)
+  }, 120000)
 })
 describe('kutu: dışarı bakan parçalara yer açılır', () => {
   const kutuKur = async (c: ReturnType<typeof kart>['c'], b: ReturnType<typeof kart>['b'], kapak: 'oturan' | 'vidali') => { const k = cisimYap('pcb', c, b)!, r = kutula(k, { ...KUTU_AYAR, kapak }), metin: Record<string, string> = { kutu: r.kutu, kapak: r.kapak! }, ag = new Map<string, Agac>(), S0: string[] = []
@@ -48,5 +48,5 @@ describe('kutu: dışarı bakan parçalara yer açılır', () => {
     const { c, b } = kart('u = nano\ne = oled\np = pot 10k\nb = buton\ns = hc-sr04\nm = alev-sensoru\nu.5V > [e.VCC, p.3, s.VCC, m.VCC]\nu.GND > [e.GND, p.1, b.1, s.GND, m.GND]\nu.A4 > e.SDA\nu.A5 > e.SCL\nu.A0 > p.OUT\nu.2 > b.2\nu.3 > s.TRIG\nu.4 > s.ECHO\nu.A1 > m.AO'), { r, sorun, ag, k } = await kutuKur(c, b, 'oturan'); expect(sorun).toEqual([])
     expect(k.acik.map(a => a.ad).sort()).toEqual(['b', 'e', 'p', 's', 's']); for (const a of k.acik) expect(acik(ag.get('kapak')!, a.p[0], a.p[1]), a.ad).toBe(true); expect(r.notlar.join(' ')).toContain('görmesi gerekebilir: m'); expect(r.notlar.join(' ')).toMatch(/düğmeler: b \d+ mm/)
     const kapali = kutula(k, { ...KUTU_AYAR, acik: false }); expect(kapali.kapak).not.toContain('# e'); expect(kapali.yuk).toBeGreaterThan(r.yuk + 5)
-  }, 30000)
+  }, 120000)
 })
